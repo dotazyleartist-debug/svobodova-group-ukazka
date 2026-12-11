@@ -2,200 +2,208 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SVOBODOVA. GROUP – reality na vyšší úrovni</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SVOBODOVA. GROUP – reality s vyšším standardem, Ostrava a okolí</title>
 <meta name="description" content="Realitní společnost SVOBODOVA. GROUP: prodej a pronájem bytů, domů a výjimečných nemovitostí s osobním přístupem. Bezplatné ocenění nemovitosti.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0e0e0e">
-<meta property="og:title" content="SVOBODOVA. GROUP – reality na vyšší úrovni">
-<meta property="og:description" content="Prodej a pronájem nemovitostí s osobním přístupem.">
+<meta property="og:title" content="SVOBODOVA. GROUP – reality s vyšším standardem">
+<meta property="og:description" content="Prodej a pronájem nemovitostí s osobním přístupem. Ocenění zdarma.">
 <meta property="og:image" content="assets/img/hero.jpg">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Jost:wght@300;400;500&display=swap&subset=latin-ext" rel="stylesheet">
-<link rel="preload" as="image" href="assets/img/hero.jpg" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Jost:wght@400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero.jpg" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/hero-mobil.jpg" media="(max-width:760px)" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
-<a class="sr" href="#nabidka">Přeskočit na nabídku</a>
+<!-- Wordmark z brandu (SVG; šířka zamčená přes textLength, ne písmem webu) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wm" viewBox="0 0 236 44">
+    <text x="0" y="22" font-family="Jost,Futura,'Century Gothic',sans-serif" font-size="24" font-weight="400" textLength="212" lengthAdjust="spacing" fill="currentColor">SVOBODOVA</text>
+    <circle cx="226" cy="20" r="2.6" fill="currentColor"/>
+    <text x="1" y="41" font-family="Jost,Futura,'Century Gothic',sans-serif" font-size="10.5" font-weight="400" textLength="84" lengthAdjust="spacing" fill="currentColor">GROUP</text>
+  </symbol>
+  <symbol id="wm-sig" viewBox="0 0 236 44">
+    <text x="0" y="22" font-family="Jost,Futura,'Century Gothic',sans-serif" font-size="24" font-weight="400" textLength="212" lengthAdjust="spacing" fill="currentColor">SVOBODOVA</text>
+    <circle cx="226" cy="20" r="2.6" fill="currentColor"/>
+    <text x="1" y="41" font-family="Jost,Futura,'Century Gothic',sans-serif" font-size="10.5" font-weight="400" textLength="130" lengthAdjust="spacing" fill="currentColor">SIGNATURE</text>
+  </symbol>
+</svg>
+
+<a class="skip" href="#nabidka">Přeskočit na nabídku</a>
 
 <header class="top" id="top">
-  <div class="wrap">
-    <a class="wordmark" href="#" aria-label="SVOBODOVA. GROUP – úvod"><b>SVOBODOVA<span class="dot"></span></b><small>GROUP</small></a>
-    <nav class="nav" id="nav" aria-label="Hlavní">
-      <a href="#nabidka">Nabídka</a>
-      <a href="#prodej">Prodat nemovitost</a>
-      <a href="#signature">Signature</a>
-      <a href="#o-nas">O nás</a>
-      <a href="#kontakt">Kontakt</a>
-    </nav>
-    <a class="tel" href="tel:+420778033655">+420 778 033 655</a>
-    <a class="btn" href="#prodej"><span>Ocenit nemovitost</span></a>
-    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
-  </div>
+  <a class="logo" href="#" aria-label="SVOBODOVA. GROUP – úvod"><svg><use href="#wm"/></svg></a>
+  <nav class="nav" id="nav" aria-label="Hlavní">
+    <a href="#nabidka">Nabídka</a>
+    <a href="#prodej">Prodat</a>
+    <a href="#signature">Signature</a>
+    <a href="#o-nas">O nás</a>
+    <a href="#kontakt">Kontakt</a>
+    <a class="nav-tel" href="tel:+420778033655">+420 778 033 655</a>
+  </nav>
+  <a class="top-tel" href="tel:+420778033655"><span class="tel-ico" aria-hidden="true"></span><span class="tel-txt">+420 778 033 655</span><span class="sr">Zavolat</span></a>
+  <a class="btn btn--w top-cta" href="#odhad">Ocenit nemovitost</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 
 <main>
-<section class="hero">
-  <picture>
-    <source media="(max-width:680px)" srcset="assets/img/hero-mobil.jpg">
-    <img src="assets/img/hero.jpg" alt="Moderní vila s prosklenou fasádou a vodní hladinou za soumraku" fetchpriority="high">
-  </picture>
-  <div class="wrap">
-    <p class="eyebrow" style="color:#e2e1dd">Real estate for a higher standard</p>
-    <h1 class="h-xl" style="margin-top:18px">Domov, který si zaslouží víc<span class="dot"></span></h1>
-    <p class="lead">Prodáváme a pronajímáme byty, domy a výjimečné nemovitosti. Osobně, diskrétně a s přípravou, jakou čekáte od nejlepších.</p>
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-ph">
+    <picture>
+      <source media="(max-width:760px)" srcset="assets/img/hero-mobil.jpg" width="900" height="1452">
+      <img src="assets/img/hero.jpg" width="1672" height="942" alt="Betonová vila s prosklenou fasádou mezi břízami za soumraku" fetchpriority="high">
+    </picture>
+    <h1 id="h1" class="h1">
+      <span class="ln"><span>Reality</span></span>
+      <span class="ln"><span>s vyšším</span></span>
+      <span class="ln"><span>standardem<i class="sq" aria-hidden="true"></i></span></span>
+    </h1>
+  </div>
 
-    <div class="finder">
-      <div class="tabs" role="tablist" aria-label="Co hledáte">
-        <button role="tab" aria-selected="true" data-mode="prodej">Koupit</button>
-        <button role="tab" aria-selected="false" data-mode="pronajem">Pronajmout</button>
-        <button role="tab" aria-selected="false" data-mode="prodat">Prodat</button>
+  <aside class="hero-pick" aria-label="Vybraná nemovitost">
+    <p class="hp-tag">Signature.</p>
+    <p class="hp-name">Penthouse 4+kk, Ostrava – centrum</p>
+    <p class="hp-price">18 750 000 Kč</p>
+    <button class="hp-go" type="button" data-id="3">Detail <span aria-hidden="true">→</span></button>
+  </aside>
+
+  <div class="band">
+    <div class="tabs" role="tablist" aria-label="Co chcete udělat">
+      <button role="tab" id="tab-koupit" aria-selected="true" aria-controls="search" data-mode="prodej">Koupit</button>
+      <button role="tab" id="tab-pronajmout" aria-selected="false" aria-controls="search" data-mode="pronajem" tabindex="-1">Pronajmout</button>
+      <button role="tab" id="tab-prodat" aria-selected="false" aria-controls="search" data-mode="prodat" tabindex="-1">Prodat</button>
+    </div>
+    <form class="search" id="search" role="tabpanel" aria-labelledby="tab-koupit" data-mode="prodej">
+      <label class="f-q"><span class="sr" id="q-lab">Lokalita</span><span class="mag" aria-hidden="true"></span><input id="q" type="search" placeholder="Město, čtvrť nebo ulice" autocomplete="off"></label>
+      <label class="f-t"><span class="t-lab">Typ:</span>
+        <select id="qtype" aria-label="Typ nemovitosti"><option value="vse">Vše</option><option value="byt">Byt</option><option value="dum">Dům</option><option value="rekreace">Rekreační</option></select>
+      </label>
+      <button class="btn btn--w f-go" type="submit" id="go">Hledat</button>
+    </form>
+    <p class="facts"><span>Ocenění do 48 hodin</span><span>Exkluzivní zastoupení</span><a href="tel:+420778033655">+420 778 033 655</a></p>
+  </div>
+</section>
+
+<section class="offer" id="nabidka" aria-labelledby="h-nab">
+  <div class="offer-head">
+    <h2 class="h2" id="h-nab">Nabídka.</h2>
+    <div class="filters" role="group" aria-label="Filtr nabídky">
+      <button type="button" aria-pressed="true" data-f="vse">Vše</button>
+      <button type="button" aria-pressed="false" data-f="byt">Byty</button>
+      <button type="button" aria-pressed="false" data-f="dum">Domy</button>
+      <button type="button" aria-pressed="false" data-f="rekreace">Rekreační</button>
+      <button type="button" aria-pressed="false" data-f="pronajem">Pronájem</button>
+    </div>
+  </div>
+  <div id="grid" aria-live="polite"></div>
+  <div class="offer-foot">
+    <p class="demo-note">Ukázková nabídka pro návrh webu. Na ostrém webu se inzeráty načítají automaticky z realitního systému Urbio.</p>
+    <a class="more" href="#kontakt">Celá nabídka z Urbio <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section class="sell" id="prodej" aria-labelledby="h-sell">
+  <div class="sell-copy">
+    <h2 class="h2" id="h-sell">Prodáme váš byt za správnou cenu.</h2>
+    <p class="lead">Nemovitost ocením podle skutečných prodejů v okolí, ne podle inzerátů. Pak ji připravím tak, aby zaujala ty správné kupce, a prohlídky vedu osobně.</p>
+    <ol class="flow" aria-label="Postup prodeje">
+      <li>Ocenění</li><li>Prezentace</li><li>Prohlídky</li><li>Převod</li>
+    </ol>
+  </div>
+  <div class="sell-form" id="odhad">
+    <form id="estimate" novalidate>
+      <h3>Kolik má vaše nemovitost cenu?</h3>
+      <p class="small">Vyplnění zabere minutu. Ozvu se vám do 24 hodin.</p>
+      <div class="row2">
+        <label class="field"><span>Typ nemovitosti</span><select name="typ" required><option>Byt</option><option>Rodinný dům</option><option>Pozemek</option><option>Rekreační objekt</option><option>Komerční</option></select></label>
+        <label class="field"><span>Plocha (m²)</span><input name="plocha" inputmode="numeric" placeholder="např. 78"></label>
       </div>
-      <form class="search" id="search">
-        <label><span>Lokalita</span><input id="q" type="search" placeholder="Město, čtvrť nebo ulice" autocomplete="off"></label>
-        <label><span>Typ</span>
-          <select id="qtype"><option value="vse">Všechny nemovitosti</option><option value="byt">Byty</option><option value="dum">Domy</option><option value="rekreace">Rekreační</option></select>
-        </label>
-        <button class="btn" type="submit">Hledat <i class="arr"></i></button>
-      </form>
-      <div class="hero-note"><span>Bezplatné ocenění do 48 hodin</span><span>Exkluzivní zastoupení</span><span>Právní servis v ceně</span></div>
+      <label class="field"><span>Adresa nemovitosti</span><input name="lokalita" required placeholder="Ulice, město"></label>
+      <div class="row2">
+        <label class="field"><span>Jméno</span><input name="jmeno" required autocomplete="name"></label>
+        <label class="field"><span>Telefon</span><input name="telefon" required type="tel" autocomplete="tel" placeholder="+420"></label>
+      </div>
+      <label class="check"><input type="checkbox" required> <span>Souhlasím se zpracováním osobních údajů za účelem ocenění nemovitosti.</span></label>
+      <button class="btn btn--w btn--full" type="submit">Chci ocenění zdarma</button>
+    </form>
+    <div class="thanks" role="status" tabindex="-1">
+      <p class="thanks-h">Děkujeme<i class="sq" aria-hidden="true"></i></p>
+      <p>Poptávka je přijatá. V této ukázce se nic neodesílá; na ostrém webu přijde e-mailem a rovnou do Urbia.</p>
+      <a class="btn btn--o" href="tel:+420778033655">Raději hned zavolat</a>
     </div>
   </div>
 </section>
 
-<section class="sec" id="nabidka">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="eyebrow">Aktuální nabídka</span>
-        <h2 class="h-l">Vybrané nemovitosti<span class="dot"></span></h2>
-      </div>
-      <div class="chips" role="group" aria-label="Filtr nabídky">
-        <button aria-pressed="true" data-f="vse">Vše</button>
-        <button aria-pressed="false" data-f="byt">Byty</button>
-        <button aria-pressed="false" data-f="dum">Domy</button>
-        <button aria-pressed="false" data-f="rekreace">Rekreační</button>
-        <button aria-pressed="false" data-f="pronajem">Pronájem</button>
-      </div>
-    </div>
-    <div class="grid" id="grid" aria-live="polite"></div>
-    <p class="demo-note">Ukázková nabídka pro návrh webu. Ve finální verzi se inzeráty načítají automaticky z realitního systému Urbio.</p>
+<section class="sig" id="signature" aria-labelledby="h-sig">
+  <div class="sig-copy">
+    <h2 class="sig-wm" id="h-sig"><svg role="img" aria-label="SVOBODOVA. SIGNATURE"><use href="#wm-sig"/></svg></h2>
+    <p>Diskrétní prodej výjimečných nemovitostí. Pro majitele, kteří nechtějí svůj dům na každém portálu.</p>
+    <p>Neveřejnou nabídku vidí jen ověření kupci a prohlídky probíhají pouze s prověřenými zájemci.</p>
+    <p>Mlčenlivost platí od první schůzky po předání klíčů.</p>
+    <a class="btn btn--o" href="#kontakt">Domluvit diskrétní schůzku</a>
   </div>
+  <figure class="sig-dot">
+    <img src="assets/img/interier-signature.jpg" width="1600" height="900" alt="Tmavý obývací pokoj s pohledem na noční město" loading="lazy">
+  </figure>
 </section>
 
-<section class="sec on-dark" id="prodej">
-  <div class="wrap sell">
-    <div class="rv">
-      <span class="eyebrow">Prodáváte?</span>
-      <h2 class="h-l" style="margin-top:18px">Prodej, který začíná správnou cenou<span class="dot"></span></h2>
-      <p class="lead" style="margin-top:22px">Nemovitost ocením podle skutečných prodejů v okolí, ne podle inzerátů. Pak ji připravím tak, aby zaujala ty správné kupce.</p>
-      <ol class="steps">
-        <li><b>Ocenění zdarma</b><p>Prohlídka, srovnání s reálnými prodeji a doporučená cena do 48 hodin.</p></li>
-        <li><b>Příprava a prezentace</b><p>Profesionální fotografie, video, půdorysy a home staging tam, kde se vyplatí.</p></li>
-        <li><b>Marketing a prohlídky</b><p>Realitní portály, vlastní databáze klientů a prohlídky, které vedu osobně.</p></li>
-        <li><b>Bezpečný převod</b><p>Rezervace, kupní smlouva, úschova a katastr. Vše pohlídáme za vás.</p></li>
-      </ol>
-    </div>
-    <div class="form rv" id="odhad">
-      <form id="estimate" novalidate>
-        <h3>Kolik má vaše nemovitost cenu?</h3>
-        <p class="small">Vyplnění zabere minutu. Ozvu se vám do 24 hodin.</p>
-        <div class="row2">
-          <label class="field"><span>Typ nemovitosti</span><select name="typ" required><option>Byt</option><option>Rodinný dům</option><option>Pozemek</option><option>Rekreační objekt</option><option>Komerční</option></select></label>
-          <label class="field"><span>Plocha (m²)</span><input name="plocha" inputmode="numeric" placeholder="např. 78"></label>
-        </div>
-        <label class="field"><span>Adresa nebo lokalita</span><input name="lokalita" required placeholder="Ulice, město"></label>
-        <div class="row2">
-          <label class="field"><span>Jméno</span><input name="jmeno" required autocomplete="name"></label>
-          <label class="field"><span>Telefon</span><input name="telefon" required type="tel" autocomplete="tel" placeholder="+420"></label>
-        </div>
-        <label class="check"><input type="checkbox" required> <span>Souhlasím se zpracováním osobních údajů za účelem ocenění nemovitosti.</span></label>
-        <button class="btn" type="submit">Chci ocenění zdarma <i class="arr"></i></button>
-      </form>
-      <div class="thanks" role="status">
-        <span class="eyebrow">Děkujeme</span>
-        <h3 style="margin-top:16px">Poptávka je odeslaná<span class="dot"></span></h3>
-        <p class="small" style="margin-top:14px">V ukázce se nic neodesílá. Na ostrém webu přijde poptávka e-mailem a rovnou do Urbia.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sig" id="signature">
-  <img src="assets/img/interier-signature.jpg" alt="Tmavý luxusní obývací pokoj s pohledem na noční město" loading="lazy">
-  <div class="wrap rv">
-    <span class="wordmark"><b>SVOBODOVA<span class="dot"></span></b><small>SIGNATURE</small></span>
-    <p class="lead">Diskrétní prodej výjimečných nemovitostí. Pro majitele, kteří nechtějí svůj dům na každém portálu, a kupce, kteří hledají to, co se běžně nenabízí.</p>
-    <ul>
-      <li>Neveřejná nabídka jen pro ověřené klienty</li>
-      <li>Prohlídky pouze s prověřenými zájemci</li>
-      <li>Mlčenlivost od první schůzky po předání klíčů</li>
-    </ul>
-    <a class="btn btn--light" href="#kontakt">Domluvit diskrétní schůzku <i class="arr"></i></a>
-  </div>
-</section>
-
-<section class="sec" id="o-nas">
-  <div class="wrap about">
-    <figure class="portrait rv" style="margin:0">
-      <span class="mono" aria-hidden="true">SS<span class="dot"></span></span>
-      <figcaption>Sem přijde portrétní fotografie z focení (zadání v brand guide).</figcaption>
+<section class="about" id="o-nas" aria-labelledby="h-about">
+  <h2 class="sr" id="h-about">O nás</h2>
+  <blockquote class="quote">
+    <p>„Každou nemovitost prodávám, jako by byla moje.“</p>
+    <footer>Ing. Simona Svobodová, CEO</footer>
+  </blockquote>
+  <div class="about-grid">
+    <figure class="portrait">
+      <span class="mono" aria-hidden="true"><span>SS<i class="sq"></i></span></span>
+      <figcaption>Místo pro portrét Simony z focení.</figcaption>
     </figure>
-    <div class="rv">
-      <span class="eyebrow">O nás</span>
-      <h2 class="h-l" style="margin-top:18px">Malá kancelář. Velké nároky<span class="dot"></span></h2>
-      <blockquote>„Každou nemovitost prodávám, jako by byla moje. Proto jich beru jen tolik, kolik dokážu osobně pohlídat.“</blockquote>
-      <div class="sign"><b>Ing. Simona Svobodová</b><span>CEO</span></div>
-      <div class="values">
-        <div><b>Osobně</b><p>Jeden makléř od ocenění po předání. Žádné přehazování mezi kolegy.</p></div>
-        <div><b>Pravdivě</b><p>Cena podle reálných prodejů. Raději řeknu nepříjemnou pravdu hned.</p></div>
-        <div><b>Do detailu</b><p>Fotky, texty i smlouvy na úrovni, kterou čekáte od prémiové značky.</p></div>
-      </div>
+    <div class="values">
+      <div><h3>Osobně</h3><p>Jeden makléř od ocenění po předání. Žádné přehazování mezi kolegy.</p></div>
+      <div><h3>Pravdivě</h3><p>Cena podle reálných prodejů. Raději řeknu nepříjemnou pravdu hned.</p></div>
+      <div><h3>Do detailu</h3><p>Fotky, texty i smlouvy na úrovni, kterou čekáte od prémiové značky.</p></div>
     </div>
   </div>
 </section>
 
-<section class="sec on-dark" id="kontakt">
-  <div class="wrap contact">
-    <div>
-      <span class="eyebrow">Kontakt</span>
-      <h2 class="h-l" style="margin:18px 0 40px">Pojďme se potkat<span class="dot"></span></h2>
-      <a class="big" href="tel:+420778033655">+420 778 033 655</a>
-      <a class="big" href="mailto:simona@svobodovagroup.cz">simona@svobodovagroup.cz</a>
-    </div>
-    <div>
-      <p class="lead">Ozvěte se, i když teprve zvažujete prodej nebo koupi. První konzultace i ocenění jsou zdarma a k ničemu vás nezavazují.</p>
-      <a class="btn btn--light" style="margin-top:26px" href="#odhad">Ocenit nemovitost <i class="arr"></i></a>
-    </div>
+<section class="contact" id="kontakt" aria-labelledby="h-kontakt">
+  <h2 class="sr" id="h-kontakt">Kontakt</h2>
+  <a class="giant" href="tel:+420778033655">+420&nbsp;778&nbsp;033&nbsp;655</a>
+  <div class="contact-row">
+    <a class="mail" href="mailto:simona@svobodovagroup.cz">simona@svobodovagroup.cz</a>
+    <p>Ozvěte se, i když teprve zvažujete prodej nebo koupi. První konzultace i ocenění jsou zdarma a k ničemu nezavazují.</p>
+    <a class="btn btn--w call" href="tel:+420778033655">Zavolat</a>
   </div>
-  <div class="foot">
-    <div class="wrap">
-      <span class="wordmark" style="color:#fff"><b>SVOBODOVA<span class="dot"></span></b><small>GROUP</small></span>
-      <span class="claim">Real estate for a higher standard</span>
-      <span>© 2027 SVOBODOVA. GROUP · <a href="brand-guide.html">Brand guide</a></span>
-    </div>
-  </div>
+  <footer class="foot">
+    <svg class="foot-wm" role="img" aria-label="SVOBODOVA. GROUP"><use href="#wm"/></svg>
+    <span>© 2027 SVOBODOVA. GROUP</span>
+    <a href="brand-guide.html">Brand guide</a>
+  </footer>
 </section>
 </main>
 
 <nav class="mbar" aria-label="Rychlý kontakt">
   <a href="tel:+420778033655">Zavolat</a>
-  <a href="#odhad">Ocenit zdarma</a>
+  <a href="#odhad">Ocenit</a>
 </nav>
 
+<div class="cursor" aria-hidden="true">Detail.</div>
+
 <dialog class="detail" id="detail" aria-labelledby="d-title">
-  <button class="close" aria-label="Zavřít">×</button>
+  <button class="close" type="button" aria-label="Zavřít">×</button>
   <div class="detail-in">
-    <img id="d-img" src="" alt="">
+    <img id="d-img" src="data:," alt="">
     <div class="detail-body">
-      <span class="eyebrow" id="d-status"></span>
-      <h3 class="h-m" id="d-title"></h3>
-      <div class="price" id="d-price"></div>
-      <p id="d-text" style="margin:0;color:var(--graphite)"></p>
+      <p class="d-status" id="d-status"></p>
+      <h3 id="d-title"></h3>
+      <p class="d-price" id="d-price"></p>
+      <p id="d-text"></p>
       <dl id="d-specs"></dl>
-      <a class="btn" href="#kontakt" id="d-cta">Domluvit prohlídku <i class="arr"></i></a>
+      <a class="btn btn--k btn--full" href="#kontakt" id="d-cta">Domluvit prohlídku</a>
     </div>
   </div>
 </dialog>
