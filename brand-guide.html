@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brand guide – SVOBODOVA. GROUP</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Jost:wght@300;400;500&display=swap&subset=latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .bg-top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+  .bg-top .wrap{display:flex;justify-content:space-between;align-items:center;height:76px;gap:24px}
+  .bg-top nav{display:flex;gap:22px;font:400 14px/1 var(--display);letter-spacing:.06em}
+  .bg-top nav a{text-decoration:none}
+  .cover{background:var(--ink);color:#fff;padding:clamp(90px,12vw,180px) 0 clamp(60px,8vw,110px)}
+  .cover .wordmark{align-items:flex-start}
+  .cover .wordmark b{font-size:clamp(40px,7vw,104px)}
+  .cover .wordmark small{font-size:clamp(12px,1.4vw,20px);letter-spacing:.62em;margin-top:18px}
+  .cover p{margin-top:56px;max-width:38em;color:#c9c8c4}
+  .chapter{padding:clamp(70px,8vw,120px) 0;border-bottom:1px solid var(--line)}
+  .ch-head{display:grid;grid-template-columns:200px 1fr;gap:24px;margin-bottom:48px}
+  .ch-head .num{font:300 64px/1 var(--display);color:var(--stone)}
+  .ch-head p{color:var(--graphite);max-width:40em;margin:14px 0 0}
+  .logos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .logos div{aspect-ratio:3/2;display:grid;place-items:center;border:1px solid var(--line)}
+  .logos .k{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .logos .m{background:var(--mist)}
+  .logos .wordmark b{font-size:clamp(20px,2.2vw,30px)}
+  .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px;font-size:15px}
+  .rules b{display:block;font:400 17px/1.2 var(--display);margin-bottom:6px}
+  .rules p{margin:0;color:var(--graphite)}
+  .sw{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:12px}
+  .sw div{min-height:240px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line);font-size:14px}
+  .sw b{font:400 19px/1.2 var(--display)}
+  .sw code{font:400 13px/1.5 ui-monospace,Consolas,monospace;opacity:.8}
+  .ratio{margin-top:22px;color:var(--stone);font-size:14px}
+  .type-row{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--line);align-items:baseline}
+  .type-row small{color:var(--stone);font-size:13px;line-height:1.5}
+  .alpha{font:300 clamp(48px,7vw,110px)/1 var(--display);letter-spacing:-.02em;margin:10px 0 30px}
+  .comp{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .stack{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .demo-dark{background:var(--ink);padding:28px;display:flex;gap:12px;flex-wrap:wrap}
+  .voice{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .voice div{padding:24px;border:1px solid var(--line)}
+  .voice .no{background:var(--mist)}
+  .voice b{font:500 11px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--stone);display:block;margin-bottom:12px}
+  .photo{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+  .photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+  .photo img:first-child{grid-row:span 2;aspect-ratio:auto}
+  .list{columns:2;gap:40px;padding-left:18px;color:var(--graphite)}
+  .list li{margin-bottom:10px;break-inside:avoid}
+  @media (max-width:860px){
+    .bg-top nav{display:none}
+    .ch-head,.type-row,.comp,.voice{grid-template-columns:1fr}
+    .logos,.rules{grid-template-columns:1fr}
+    .sw{grid-template-columns:1fr 1fr}
+    .sw div:first-child{grid-column:span 2}
+    .photo{grid-template-columns:1fr 1fr}
+    .photo img:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:16/10}
+    .list{columns:1}
+  }
+</style>
+</head>
+<body>
+<header class="bg-top">
+  <div class="wrap">
+    <a class="wordmark" href="index.html"><b>SVOBODOVA<span class="dot"></span></b><small>GROUP</small></a>
+    <nav><a href="#logo">Logo</a><a href="#barvy">Barvy</a><a href="#pismo">Písmo</a><a href="#prvky">Prvky</a><a href="#hlas">Hlas</a><a href="#foto">Fotografie</a></nav>
+    <a class="btn btn--ghost" style="min-height:42px;font-size:12px" href="index.html">Ukázka webu</a>
+  </div>
+</header>
+
+<section class="cover">
+  <div class="wrap">
+    <span class="eyebrow">Brand guide · verze 0.1 · prosinec 2026</span>
+    <div style="margin-top:40px"><span class="wordmark"><b>SVOBODOVA<span class="dot"></span></b><small>GROUP</small></span></div>
+    <p class="lead">Pravidla, podle kterých SVOBODOVA. GROUP vypadá a mluví stejně na webu, vizitce, v inzerátu i na sociálních sítích. Vychází z vizitky a mobilního profilu, které značka už má. Ty definují černobílou paletu a široké geometrické písmo. Claim: <em>Real estate for a higher standard.</em></p>
+  </div>
+</section>
+
+<main>
+<section class="chapter" id="logo">
+  <div class="wrap">
+    <div class="ch-head"><span class="num">01</span><div><h2 class="h-l">Logo<span class="dot"></span></h2><p>Slovní značka s tečkou. Tečka je jediný grafický prvek značky a nese význam „tečka, hotovo, vyřízeno“. Na webu se vrací na konci nadpisů. Nikdy ji nebarvíme jinak než text.</p></div></div>
+    <div class="logos">
+      <div><span class="wordmark"><b>SVOBODOVA<span class="dot"></span></b><small>GROUP</small></span></div>
+      <div class="k"><span class="wordmark"><b>SVOBODOVA<span class="dot"></span></b><small>GROUP</small></span></div>
+      <div class="m"><span class="wordmark"><b>SVOBODOVA<span class="dot"></span></b><small>SIGNATURE</small></span></div>
+    </div>
+    <div class="rules">
+      <div><b>Ochranná zóna</b><p>Kolem loga vždy volné místo o výšce písmene „S“. Nejmenší šířka 120 px na obrazovce, 30 mm v tisku.</p></div>
+      <div><b>Dvě barvy, nic víc</b><p>Černé logo na světlém, bílé na černé nebo na tmavé fotografii. Žádné přechody, stíny ani obrysy.</p></div>
+      <div><b>Podznačka Signature</b><p>Pro diskrétní prodej výjimečných nemovitostí. Stejná stavba, místo GROUP stojí SIGNATURE.</p></div>
+    </div>
+    <p class="ratio">Pozn.: na webu je logo zatím vysázené písmem Jost. Finální logo dodáme jako vektor (SVG/PDF), včetně specifického tvaru „B“ z vizitky.</p>
+  </div>
+</section>
+
+<section class="chapter" id="barvy">
+  <div class="wrap">
+    <div class="ch-head"><span class="num">02</span><div><h2 class="h-l">Barvy<span class="dot"></span></h2><p>Výhradně černá, bílá a tři odstíny šedi. Barvu do stránky přináší fotografie nemovitostí. Grafika jí nikdy nekonkuruje. Poměr: 60 % bílá, 30 % černá, 10 % šedé.</p></div></div>
+    <div class="sw">
+      <div style="background:#0e0e0e;color:#fff;border-color:#0e0e0e"><b>Ink</b><code>#0E0E0E · rgb 14 14 14</code><code>Text, tlačítka, tmavé sekce</code></div>
+      <div style="background:#2b2b2a;color:#fff;border-color:#2b2b2a"><b>Grafit</b><code>#2B2B2A</code><code>Delší texty</code></div>
+      <div style="background:#8a8984;color:#fff;border-color:#8a8984"><b>Kámen</b><code>#8A8984</code><code>Popisky, metadata</code></div>
+      <div style="background:#efeeeb"><b>Mlha</b><code>#EFEEEB</code><code>Podklady, plochy</code></div>
+      <div><b>Papír</b><code>#FFFFFF</code><code>Hlavní plocha</code></div>
+    </div>
+    <p class="ratio">Kontrast: Ink na bílé 19,3 : 1 · Grafit na bílé 14,2 : 1 · Kámen na bílé 3,5 : 1 (jen pro text od 18 px nebo popisky, ne pro odstavce).</p>
+  </div>
+</section>
+
+<section class="chapter" id="pismo">
+  <div class="wrap">
+    <div class="ch-head"><span class="num">03</span><div><h2 class="h-l">Písmo<span class="dot"></span></h2><p>Dvě rodiny, obě zdarma (Google Fonts, licence OFL) a s plnou češtinou. <b>Jost</b> má geometrické tvary jako slovní značka na vizitce, proto nese logo, nadpisy a tlačítka. <b>Hanken Grotesk</b> je klidný a dobře čitelný, používáme ho na texty.</p></div></div>
+    <div class="alpha">Aa Čč Řř Žž 0123<span class="dot"></span></div>
+    <div class="type-row"><small>Display · Jost 400<br>72–112 px / 0,98 / −2,5 %</small><div class="h-xl" style="font-size:clamp(40px,6vw,88px)">Domov, který si zaslouží víc<span class="dot"></span></div></div>
+    <div class="type-row"><small>Nadpis sekce · Jost 400<br>34–64 px / 1,04 / −2 %</small><div class="h-l">Vybrané nemovitosti<span class="dot"></span></div></div>
+    <div class="type-row"><small>Cena · Jost 400<br>26 px</small><div style="font:400 26px/1 var(--display)">12 900 000 Kč</div></div>
+    <div class="type-row"><small>Nadpopisek · Jost 500<br>12 px / verzálky / +28 %</small><div class="eyebrow" style="color:var(--ink)">Aktuální nabídka</div></div>
+    <div class="type-row"><small>Text · Hanken Grotesk 400<br>17 px / 1,6</small><p class="lead" style="margin:0">Nemovitost ocením podle skutečných prodejů v okolí, ne podle inzerátů. Pak ji připravím tak, aby zaujala ty správné kupce.</p></div>
+  </div>
+</section>
+
+<section class="chapter" id="prvky">
+  <div class="wrap">
+    <div class="ch-head"><span class="num">04</span><div><h2 class="h-l">Prvky webu<span class="dot"></span></h2><p>Ostré rohy (2 px), tenké linky místo stínů a karet. Tlačítka mají jednu hlavní podobu: černá plocha, verzálky Jost, šipka. Velké fotky, málo ozdob.</p></div></div>
+    <div class="comp">
+      <div>
+        <span class="eyebrow">Tlačítka</span>
+        <div class="stack" style="margin:18px 0 28px"><a class="btn" href="#">Ocenit nemovitost <i class="arr"></i></a><a class="btn btn--ghost" href="#">Zobrazit nabídku</a></div>
+        <div class="demo-dark"><a class="btn btn--light" href="#">Domluvit schůzku <i class="arr"></i></a><a class="btn" style="border-color:#fff" href="#">Zavolat</a></div>
+        <span class="eyebrow" style="display:block;margin-top:36px">Štítky</span>
+        <div class="stack" style="margin-top:16px;position:relative;height:40px"><span class="tag" style="position:static;border:1px solid var(--line)">Prodej</span><span class="tag" style="position:static;border:1px solid var(--line)">Pronájem</span><span class="tag tag--dark" style="position:static">Signature</span></div>
+      </div>
+      <article class="card" style="max-width:440px;cursor:default">
+        <div class="ph"><img src="assets/img/dum-rodinny.jpg" alt="Ukázka karty nemovitosti" loading="lazy"><span class="tag">Prodej</span></div>
+        <div class="meta"><div class="price">12 900 000 Kč</div><h3>Rodinný dům 5+kk, Šenov</h3><div class="specs"><span>5+kk</span><span>168 m²</span><span>Novostavba 2024</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="hlas">
+  <div class="wrap">
+    <div class="ch-head"><span class="num">05</span><div><h2 class="h-l">Hlas značky<span class="dot"></span></h2><p>Mluvíme jako zkušená makléřka, která si váží času klienta: krátce, konkrétně, vykáme. Slibujeme jen to, co doložíme. Luxus ukazujeme fotkou a péčí, ne přívlastky.</p></div></div>
+    <div class="voice">
+      <div><b>Takhle ano</b><p style="margin:0">„Nemovitost ocením podle skutečných prodejů v okolí. Doporučenou cenu máte do 48 hodin.“</p></div>
+      <div class="no"><b>Takhle ne</b><p style="margin:0">„Jsme lídr na trhu s luxusními nemovitostmi a s vášní pro dokonalost nabízíme jedinečné služby.“</p></div>
+    </div>
+    <ul class="list" style="margin-top:36px">
+      <li>Nadpis je tvrzení s tečkou na konci, ne otázka ani výkřik.</li>
+      <li>Čísla jen ověřená: počet prodaných nemovitostí, recenze a ocenění až po doložení.</li>
+      <li>Cena vždy celá, s mezerami a „Kč“: 12 900 000 Kč.</li>
+      <li>Dispozice dle zvyklosti trhu: 3+kk, 4+1. Plocha v m².</li>
+      <li>Anglický claim jen jako podpis značky. Všechno ostatní česky.</li>
+      <li>Žádné emoji, vykřičníky ani „TOP nabídka“.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="foto">
+  <div class="wrap">
+    <div class="ch-head"><span class="num">06</span><div><h2 class="h-l">Fotografie<span class="dot"></span></h2><p>Fotka je hlavní obsah webu. Široký záběr ve výšce očí, rovné svislice, denní světlo nebo modrá hodinka, uklizený interiér bez osobních věcí. Barvy přirozené, mírně studené. Na tmavých plochách tlumené.</p></div></div>
+    <div class="photo">
+      <img src="assets/img/hero.jpg" alt="Vila za soumraku" loading="lazy">
+      <img src="assets/img/byt-ostrava.jpg" alt="Světlý obývací pokoj" loading="lazy">
+      <img src="assets/img/chalupa.jpg" alt="Chalupa v zimě" loading="lazy">
+      <img src="assets/img/penthouse.jpg" alt="Penthouse s výhledem" loading="lazy">
+      <img src="assets/img/novostavba.jpg" alt="Bytový dům" loading="lazy">
+    </div>
+    <ul class="list" style="margin-top:36px">
+      <li>Každá zakázka: profesionální focení, ideálně i video a půdorys.</li>
+      <li>Portrét Simony: černobílé pozadí, přirozené světlo, výška do pasu, formát 4 : 5.</li>
+      <li>Ilustrační fotografie v této ukázce jsou vygenerované a na ostrém webu je nahradí skutečné fotky zakázek.</li>
+      <li>Na webu WebP, šířka 2400 px pro hero, 1200 px pro karty.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot on-dark">
+  <div class="wrap">
+    <span class="wordmark" style="color:#fff"><b>SVOBODOVA<span class="dot"></span></b><small>GROUP</small></span>
+    <span class="claim">Real estate for a higher standard</span>
+    <span>Připravil Le Artist · prosinec 2026</span>
+  </div>
+</footer>
+</body>
+</html>
