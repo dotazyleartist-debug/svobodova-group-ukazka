@@ -1,4 +1,4 @@
-// SVOBODOVA. GROUP – ukázka v3 (Le Artist). Data nabídky i ceny za m² jsou DEMO; na ostrém webu je dodá Urbio.
+// SVOBODOVA. GROUP – v5 (Le Artist). Data nabídky i ceny za m² jsou DEMO; na ostrém webu je dodá Urbio.
 document.documentElement.classList.add("js");
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -6,17 +6,17 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 /* ---------- DEMO data ---------- */
 const LOK = { "ostrava-centrum": "Ostrava – centrum", poruba: "Ostrava – Poruba", zabreh: "Ostrava – Zábřeh a Hrabůvka", "ostrava-jih": "Ostrava – ostatní části", frydek: "Frýdek-Místek", havirov: "Havířov a Karviná", opava: "Opava", okoli: "Obce v okolí Ostravy", beskydy: "Beskydy" };
 const L = [
-  { id: 1, typ: "byt", rezim: "prodej", img: "penthouse", title: "Penthouse 4+kk s terasou", lok: "ostrava-centrum", price: 18750000, m2: 142, disp: "4+kk", extra: "Terasa 60 m², 2 garážová stání", stav: "Novostavba", text: "Poslední podlaží s výhledem na město, terasou na tři světové strany a kuchyní na míru. Výtah přímo do bytu." },
-  { id: 2, typ: "byt", rezim: "prodej", img: "byt-ostrava", title: "Byt 3+kk po rekonstrukci", lok: "poruba", price: 6490000, m2: 84, disp: "3+kk", extra: "Balkon, sklep", stav: "Po rekonstrukci", text: "Světlý byt v domě z 50. let s novým dubovým parketem a koupelnou. Tichá strana do vnitrobloku." },
+  { id: 1, typ: "byt", rezim: "prodej", img: "byt-centrum", title: "Byt 3+kk v cihlovém domě", lok: "ostrava-centrum", price: 5990000, m2: 92, disp: "3+kk", extra: "Vysoké stropy, sklep", stav: "Po rekonstrukci", text: "Světlý byt v cihlovém činžovním domě z počátku 20. století, nové rozvody, původní dřevěná okna po renovaci. Pár minut od centra." },
+  { id: 2, typ: "byt", rezim: "prodej", img: "byt-poruba", title: "Byt 3+1 po rekonstrukci", lok: "poruba", price: 3790000, m2: 68, disp: "3+1", extra: "Balkon, sklep", stav: "Po rekonstrukci", text: "Byt v revitalizovaném panelovém domě, nová koupelna a podlahy. Klidná strana do zeleně, školy a obchody u domu." },
   { id: 3, typ: "byt", rezim: "prodej", img: "novostavba", title: "Byt 2+kk v novostavbě", lok: "zabreh", price: 4390000, m2: 56, disp: "2+kk", extra: "Lodžie, parkovací stání", stav: "Novostavba", text: "Nový byt v pětipodlažním domě, podlahové topení a lodžie orientovaná na západ." },
-  { id: 4, typ: "dum", rezim: "prodej", img: "dum-rodinny", title: "Rodinný dům 5+kk", lok: "okoli", price: 12900000, m2: 168, disp: "5+kk", extra: "Pozemek 1 120 m²", stav: "Novostavba 2024", text: "Nízkoenergetický dům s dřevěným obkladem, tepelným čerpadlem a velkým prosklením do zahrady." },
-  { id: 5, typ: "dum", rezim: "prodej", img: "dum-cihla", title: "Dům 4+1 se zahradou", lok: "opava", price: 7850000, m2: 124, disp: "4+1", extra: "Pozemek 780 m², garáž", stav: "Po rekonstrukci", text: "Cihlový dům v klidné části Opavy, nová střecha a okna, vzrostlá zahrada." },
-  { id: 6, typ: "vila", rezim: "prodej", img: "vila-den", title: "Vila s vodní plochou", lok: "frydek", price: 34900000, m2: 260, disp: "6+kk", extra: "Bazén, pozemek 1 800 m²", stav: "Novostavba", text: "Architektonická vila s plochou střechou, vodní plochou a výhledem na Beskydy." },
-  { id: 7, typ: "vila", rezim: "prodej", img: "vila-hulvaky", title: "Městská vila, Hulváky", lok: "ostrava-jih", price: 21500000, m2: 210, disp: "5+kk", extra: "Wellness, dvojgaráž", stav: "Po rekonstrukci", text: "Prvorepubliková vila po citlivé rekonstrukci, mikrocementové interiéry a soukromá zahrada." },
-  { id: 8, typ: "chalupa", rezim: "prodej", img: "chalupa-leto", title: "Chalupa v Beskydech", lok: "beskydy", price: 7950000, m2: 126, disp: "4+1", extra: "Pozemek 2 300 m², sauna", stav: "Po rekonstrukci", text: "Roubená chalupa s novou střechou, saunou a výhledem do údolí. Celoroční přístup." },
+  { id: 4, typ: "dum", rezim: "prodej", img: "dum-rodinny", title: "Rodinný dům 5+kk", lok: "okoli", price: 8900000, m2: 148, disp: "5+kk", extra: "Pozemek 1 120 m²", stav: "Novostavba", text: "Nízkoenergetický dům s dřevěným obkladem, tepelným čerpadlem a velkým prosklením do zahrady." },
+  { id: 5, typ: "dum", rezim: "prodej", img: "radovka", title: "Řadový dům 4+kk", lok: "opava", price: 6850000, m2: 118, disp: "4+kk", extra: "Zahrádka, 2 parkovací stání", stav: "Novostavba", text: "Koncový dům z řadové zástavby v klidné části Opavy, podlahové topení a předzahrádka." },
+  { id: 6, typ: "dum", rezim: "prodej", img: "dum-frydek", title: "Dům 4+1 se zahradou", lok: "frydek", price: 7450000, m2: 136, disp: "4+1", extra: "Pozemek 780 m², garáž", stav: "Po rekonstrukci", text: "Cihlový dům s novou střechou a okny, vzrostlou zahradou a výhledem na Beskydy." },
+  { id: 7, typ: "vila", rezim: "prodej", img: "vila-hulvaky", title: "Městská vila, Hulváky", lok: "ostrava-jih", price: 14900000, m2: 210, disp: "5+kk", extra: "Zahrada, dvojgaráž", stav: "Po rekonstrukci", text: "Funkcionalistická vila z 30. let po citlivé rekonstrukci, původní okna a soukromá zahrada." },
+  { id: 8, typ: "chalupa", rezim: "prodej", img: "chalupa-beskydy", title: "Chalupa v Beskydech", lok: "beskydy", price: 5950000, m2: 126, disp: "4+1", extra: "Pozemek 2 300 m²", stav: "Po rekonstrukci", text: "Chalupa s novou střechou a výhledem na hřebeny. Celoroční přístup, vhodná i k rekreaci." },
   { id: 9, typ: "byt", rezim: "pronajem", img: "novostavba", title: "Pronájem bytu 2+kk", lok: "zabreh", price: 19500, m2: 58, disp: "2+kk", extra: "Lodžie, parkování", stav: "Novostavba", text: "Kompletně vybavená kuchyň, podlahové topení a lodžie na západ." },
-  { id: 10, typ: "byt", rezim: "pronajem", img: "byt-ostrava", title: "Pronájem bytu 3+1", lok: "ostrava-centrum", price: 26000, m2: 92, disp: "3+1", extra: "Vysoké stropy, sklep", stav: "Po rekonstrukci", text: "Byt v činžovním domě u Masarykova náměstí, nové rozvody a koupelna." },
-  { id: 11, typ: "vila", rezim: "pronajem", img: "vila-den", title: "Pronájem vily", lok: "frydek", price: 68000, m2: 240, disp: "6+kk", extra: "Bazén, pozemek 1 800 m²", stav: "Novostavba", text: "Reprezentativní bydlení s výhledem na Beskydy, vhodné i pro expaty." },
+  { id: 10, typ: "byt", rezim: "pronajem", img: "interier-byt", title: "Pronájem bytu 3+1", lok: "ostrava-centrum", price: 21000, m2: 82, disp: "3+1", extra: "Sklep, vybavená kuchyň", stav: "Po rekonstrukci", text: "Světlý byt v činžovním domě u centra, nové rozvody a koupelna." },
+  { id: 11, typ: "dum", rezim: "pronajem", img: "dum-frydek", title: "Pronájem domu 4+1", lok: "frydek", price: 29000, m2: 136, disp: "4+1", extra: "Zahrada, garáž", stav: "Po rekonstrukci", text: "Rodinný dům se zahradou, 10 minut do centra Frýdku-Místku." },
   { id: 12, typ: "dum", rezim: "pronajem", img: "dum-rodinny", title: "Pronájem domu 4+kk", lok: "okoli", price: 34000, m2: 140, disp: "4+kk", extra: "Zahrada, garáž", stav: "Novostavba", text: "Nízkoenergetický dům na okraji obce, 15 minut do centra Ostravy." },
 ];
 const TYP = { byt: "Byt", dum: "Dům", vila: "Vila", chalupa: "Chalupa" };
@@ -53,7 +53,7 @@ const plural = (n, a, b, c) => (n === 1 ? a : n >= 2 && n <= 4 ? b : c);
     const paused = btn.getAttribute("aria-pressed") === "true";
     if (paused) v.play(); else v.pause();
     btn.setAttribute("aria-pressed", String(!paused));
-    $(".hp-t", btn).textContent = paused ? "Pozastavit video" : "Přehrát video";
+    btn.setAttribute("aria-label", paused ? "Pozastavit video" : "Spustit video");
   });
   rm.addEventListener("change", load); mob.addEventListener("change", load);
   load();

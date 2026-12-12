@@ -1,4 +1,4 @@
-// SVOBODOVA. GROUP – ukázka v4, světlá prémiová (Le Artist, 2026-12-12). Generuje index.html.
+// SVOBODOVA. GROUP – ukázka v5, hero podle vzoru (Le Artist, 2026-12-12). Generuje index.html.
 // Spuštění: node src/build.mjs . Podklad směru: ../../02-navrhy/mark-styl-a-cesta-zakaznika.md
 // Vše označené DEMO je ukázka – potvrdit s klientkou před spuštěním.
 import { writeFileSync } from "node:fs";
@@ -16,7 +16,7 @@ const ico = {
 const LOK = [["ostrava-centrum","Ostrava – centrum"],["poruba","Ostrava – Poruba"],["zabreh","Ostrava – Zábřeh a Hrabůvka"],["ostrava-jih","Ostrava – ostatní části"],["frydek","Frýdek-Místek"],["havirov","Havířov a Karviná"],["opava","Opava"],["okoli","Obce v okolí Ostravy"]];
 const lokOpts = (sel = "poruba") => LOK.map(([v, t]) => `<option value="${v}"${v === sel ? " selected" : ""}>${t}</option>`).join("");
 
-const VAR = { file: "index.html", body: "v4", title: "SVOBODOVA. GROUP – prodej a ocenění nemovitostí, Ostrava" };
+const VAR = { file: "index.html", body: "v5", title: "SVOBODOVA. GROUP – prodej a ocenění nemovitostí, Ostrava" };
 
 const head = (v) => `<!DOCTYPE html>
 <html lang="cs">
@@ -28,12 +28,13 @@ const head = (v) => `<!DOCTYPE html>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/figtree-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-latin.woff2" crossorigin>
-<link rel="preload" as="image" href="assets/video/hero-v4.jpg" media="(min-width:761px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/video/hero-v4-mobil.jpg" media="(max-width:760px)" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/tokens-v4.css">
-<link rel="stylesheet" href="assets/css/v4.css">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/space-grotesk-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/jakarta-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/video/hero-v5.jpg" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/video/hero-v5-mobil.jpg" media="(max-width:760px)" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/fonts-v5.css">
+<link rel="stylesheet" href="assets/css/tokens-v5.css">
+<link rel="stylesheet" href="assets/css/v5.css">
 </head>
 <body class="${v.body}">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -44,7 +45,7 @@ const head = (v) => `<!DOCTYPE html>
   </symbol>
 </svg>
 <a class="skip" href="#hlavni">Přeskočit na obsah</a>
-<div class="demo-bar" role="note"><span>Ukázka webu · v4</span><nav aria-label="Odkazy ukázky"><a href="brand-guide.html">Brand manuál</a></nav></div>
+<div class="demo-bar" role="note"><span>Ukázka webu · v5</span><nav aria-label="Odkazy ukázky"><a href="brand-guide.html">Brand manuál</a></nav></div>
 `;
 
 const header = () => `<header class="top" id="top">
@@ -73,29 +74,33 @@ const typIco = {
 const TYPY = [["byt", "Byty", "Byt"], ["dum", "Domy", "Dům"], ["vila", "Vily", "Vila"], ["chalupa", "Chalupy", "Chalupa"]];
 
 const COPY = { eye: "Realitní kancelář · Ostrava a okolí",
-  h1: 'Prodám vaši nemovitost <em class="hl">za nejvyšší cenu<i class="dot"></i></em>',
+  h1: 'Prodám vaši nemovitost',
   lead: "Byty, domy i vily v Ostravě a okolí prodávám osobně: od ocenění a fotek po předání klíčů. Než cokoli podepíšete, víte, za kolik a jak rychle prodáme." };
 
-// HERO: video přes celou šířku, vlevo slib + 2 CTA + důkaz, vpravo motiv videa (vila). Reduced motion = poster.
+// HERO v5: fotka/video = celé pozadí, vlevo slib na bílém přechodu, štítek a pauza vpravo dole, panel přesahuje spodek. Reduced motion = poster.
 const hero = () => `<section class="hero" aria-labelledby="h1">
   <div class="hero-media" aria-hidden="true">
-    <picture class="hero-poster"><source media="(max-width:760px)" srcset="assets/video/hero-v4-mobil.jpg"><img src="assets/video/hero-v4.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
-    <video class="hero-video" muted loop playsinline preload="none" data-d="assets/video/hero-v4" data-m="assets/video/hero-v4-mobil"></video>
+    <picture class="hero-poster"><source media="(max-width:760px)" srcset="assets/video/hero-v5-mobil.jpg"><img src="assets/video/hero-v5.jpg" alt="" width="2400" height="1350" fetchpriority="high"></picture>
+    <video class="hero-video" muted loop playsinline preload="none" data-d="assets/video/hero-v5" data-m="assets/video/hero-v5-mobil"></video>
   </div>
   <div class="hero-in">
-    <p class="eyebrow">${COPY.eye}</p>
-    <h1 id="h1">${COPY.h1}</h1>
-    <p class="lead">${COPY.lead}</p>
-    <div class="ctas">
-      <a class="btn btn--p btn--l" href="#najit" data-goto="prodat">Ocenit nemovitost zdarma ${ar}</a>
-      <a class="btn btn--o btn--l" href="#najit" data-goto="koupit">Prohlédnout nabídku</a>
-    </div>
-    <!-- DEMO, potvrdit s klientkou: provize, lhůty -->
-    <ul class="proof">
-      <li class="proof-who"><img src="assets/img/simona.jpg" alt="" width="48" height="48"><span><b>Ing. Simona Svobodová</b>mluvíte přímo se mnou</span></li>
+    <!-- DEMO, potvrdit s klientkou: slib, provize 3 %, lhůta 48 h, hodnocení Google -->
+    <h1 id="h1">Prodáváte nemovitost? <span class="sub">Prodám ji za nejlepší cenu.</span></h1>
+    <p class="lead">Ocenění, prezentace, prohlídky i právní servis od jedné makléřky, Simony Svobodové z Ostravy.</p>
+    <ul class="checks">
+      <li>${ico.ok}Ocenění zdarma do 48 hodin</li>
+      <li>${ico.ok}Profesionální foto a video každé nemovitosti</li>
+      <li>${ico.ok}Právní servis a úschova v ceně</li>
     </ul>
+    <p class="price">provize od <strong>3 %</strong> · platíte až po prodeji</p>
+    <div class="ctas">
+      <a class="btn btn--p" href="#najit" data-goto="prodat">Chci ocenit nemovitost ${ar}</a>
+      <a class="lnk-u" href="#nabidka">Prohlédnout nabídku <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v11M5 10.5l5 5 5-5"/></svg></a>
+    </div>
+    <p class="proof"><b>4,9</b>&nbsp;<span class="star" aria-hidden="true">★</span>&nbsp;na Googlu · Odpověď do 24 h</p>
   </div>
-  <button class="hero-pause" type="button" aria-pressed="false" hidden><span class="hp-i" aria-hidden="true"></span><span class="hp-t">Pozastavit video</span></button>
+  <p class="brush" aria-hidden="true">Prodej · Pronájem · Ocenění</p>
+  <button class="hero-pause" type="button" aria-pressed="false" aria-label="Pozastavit video" hidden><span class="hp-i" aria-hidden="true"></span></button>
 </section>`;
 
 // PANEL pod hero: Koupit / Pronajmout filtruje nabídku, Prodat = orientační ocenění
@@ -146,7 +151,8 @@ const sections = () => `
 </section>
 
 <section class="sec probs" aria-labelledby="h-probs">
-  <h2 id="h-probs" class="h2">Tři chyby, které při prodeji<br>stojí nejvíc peněz. <em class="hl">A jak je řeším<i class="dot"></i></em></h2>
+  <p class="eyebrow">Co stojí peníze</p>
+  <h2 id="h-probs" class="h2">Kde se při prodeji<br>ztrácí nejvíc peněz?</h2>
   <ol class="prob-list">
     <li><span class="n">01</span><h3>Špatně nastavená cena</h3><p>Příliš vysoko a inzerát zestárne, příliš nízko a přijdete o statisíce. Cenu stavím z <b>prodaných</b> nemovitostí ve vaší ulici, ne z nabídek, které visí půl roku.</p></li>
     <li><span class="n">02</span><h3>Slabá prezentace</h3><p>Tmavé fotky z mobilu prodávají pod cenou. Každá nemovitost u mě dostane profesionální fotky, půdorys a podle potřeby video nebo home staging.</p></li>
@@ -155,7 +161,7 @@ const sections = () => `
 </section>
 
 <section class="sec srv" id="sluzby" aria-labelledby="h-srv">
-  <div class="sec-h"><h2 id="h-srv" class="h2">S čím vám pomůžu</h2><p>Prodávající i kupující u mě mají jednoho člověka a jedno telefonní číslo.</p></div>
+  <div class="sec-h"><div><p class="eyebrow">Služby</p><h2 id="h-srv" class="h2">S čím vám pomůžu?</h2></div><p>Prodávající i kupující u mě mají jednoho člověka a jedno telefonní číslo.</p></div>
   <!-- DEMO, potvrdit s klientkou: ceny a rozsah služeb -->
   <div class="srv-grid">
     <article class="srv-c srv-c--main"><span class="n">01</span><h3>Prodej bytu a domu</h3><p>Ocenění, příprava, fotky, inzerce na všech hlavních portálech, prohlídky, vyjednávání, smlouvy a úschova.</p><p class="from">od 3 % z kupní ceny</p><a class="btn btn--p" href="#kontakt" data-ocen>Chci prodat ${ar}</a></article>
@@ -166,7 +172,7 @@ const sections = () => `
 </section>
 
 <section class="sec offer" id="nabidka" aria-labelledby="h-offer">
-  <div class="sec-h"><h2 id="h-offer" class="h2">Aktuální nabídka</h2><p class="note">Ukázková nabídka. Po spuštění se načítá sama z realitního systému Urbio.</p></div>
+  <div class="sec-h"><div><p class="eyebrow">Nabídka</p><h2 id="h-offer" class="h2">Co právě nabízím?</h2></div><p class="note">Ukázková nabídka. Po spuštění se načítá sama z realitního systému Urbio.</p></div>
   <div class="filters" role="group" aria-label="Filtr nabídky">
     <div class="chips" role="radiogroup" aria-label="Prodej nebo pronájem">
       <button type="button" role="radio" aria-checked="true" data-rezim="prodej">Prodej</button>
@@ -185,7 +191,7 @@ const sections = () => `
   <figure class="me-ph"><img src="assets/img/simona.jpg" alt="Ing. Simona Svobodová (ilustrační fotka, nahradí se skutečnou)" width="880" height="1100" loading="lazy"></figure>
   <div class="me-txt">
     <p class="eyebrow">O mně</p>
-    <h2 id="h-me" class="h2">Mluvíte přímo se mnou<i class="dot"></i></h2>
+    <h2 id="h-me" class="h2">Proč právě se mnou?</h2>
     <!-- DEMO, potvrdit s klientkou: životopis, roky praxe -->
     <p class="me-lead">Nejsem call centrum ani řetězec s desítkami makléřů. SVOBODOVA. GROUP jsem já, Simona. Kdo mi zavolá kvůli prodeji, se mnou projde i prohlídky, vyjednávání a podpis u notáře.</p>
     <p>Vystudovala jsem ekonomii, a tak u každé nemovitosti nejdřív počítám: za kolik se v okolí opravdu prodávalo, kolik stojí čekání a co se vyplatí opravit před prodejem. Teprve pak navrhnu cenu.</p>
@@ -196,7 +202,7 @@ const sections = () => `
 </section>
 
 <section class="sec steps" id="postup" aria-labelledby="h-steps">
-  <div class="sec-h"><h2 id="h-steps" class="h2">Od prvního hovoru<br>po předání klíčů</h2><p>Pět kroků. U každého víte, co se děje a kdy přijde další.</p></div>
+  <div class="sec-h"><div><p class="eyebrow">Postup</p><h2 id="h-steps" class="h2">Jak prodej probíhá<br>krok za krokem?</h2></div><p>Pět kroků. U každého víte, co se děje a kdy přijde další.</p></div>
   <!-- DEMO, potvrdit s klientkou: lhůty -->
   <ol class="step-list">
     <li><span class="n">1</span><h3>Hovor</h3><p>15 minut, zdarma. Řeknete mi, co prodáváte a kdy potřebujete peníze.</p><small>Ještě tentýž den</small></li>
@@ -213,7 +219,8 @@ const sections = () => `
 </section>
 
 <section class="sec faq" aria-labelledby="h-faq">
-  <h2 id="h-faq" class="h2">Pět otázek, než začneme</h2>
+  <div><p class="eyebrow">Časté otázky</p>
+  <h2 id="h-faq" class="h2">Na co se lidé ptají?</h2></div>
   <!-- DEMO, potvrdit s klientkou: odpovědi -->
   <div class="faq-list">
     <details><summary>Kolik stojí vaše služby?</summary><p>Ocenění a první konzultace jsou zdarma. Za prodej platíte provizi od 3 % z kupní ceny, až když se prodá. Pronájem stojí jeden měsíční nájem. Částku máte předem ve smlouvě.</p></details>
@@ -226,7 +233,7 @@ const sections = () => `
 
 <section class="sec contact" id="kontakt" aria-labelledby="h-ct">
   <div class="ct-txt">
-    <h2 id="h-ct" class="h2">Nevíte, jak začít?<br>Napište mi<i class="dot"></i></h2>
+    <h2 id="h-ct" class="h2">Nevíte, jak začít?<br>Napište mi</h2>
     <p>Odpovím do 24 hodin, obvykle ještě týž den. Nebo zavolejte rovnou.</p>
     <a class="ct-tel" href="tel:${TEL_H}">${TEL}</a>
     <a class="ct-mail" href="mailto:${MAIL}">${MAIL}</a>
@@ -249,14 +256,14 @@ const sections = () => `
     <button class="btn btn--p btn--l" type="submit">Odeslat Simoně ${ar}</button>
     <p class="err" role="alert" hidden>Doplňte prosím jméno, telefon a souhlas.</p>
   </form>
-  <div class="ct-thanks" hidden tabindex="-1"><h3>Děkuji, ozvu se do 24 hodin<i class="dot"></i></h3><p>V ukázce se zpráva nikam neodeslala. Na ostrém webu přijde Simoně e-mailem.</p></div>
+  <div class="ct-thanks" hidden tabindex="-1"><h3>Děkuji, ozvu se do 24 hodin</h3><p>V ukázce se zpráva nikam neodeslala. Na ostrém webu přijde Simoně e-mailem.</p></div>
 </section>
 </main>
 
 <footer class="foot">
   <div class="foot-top">
     <a class="logo" href="#hlavni" aria-label="SVOBODOVA. GROUP"><svg><use href="#wm"/></svg></a>
-    <p class="claim">Real estate for a higher standard.</p>
+    <p class="claim">Realitní služby s vyšším standardem.</p>
     <a class="btn btn--p" href="#kontakt" data-ocen>Ocenění zdarma ${ar}</a>
   </div>
   <div class="foot-cols">
@@ -272,7 +279,7 @@ const sections = () => `
 
 <dialog class="dlg" id="dlg" aria-labelledby="d-title">
   <button class="dlg-x" type="button" data-close aria-label="Zavřít">×</button>
-  <img id="d-img" src="" alt="" width="1448" height="1086">
+  <img id="d-img" alt="" width="1448" height="1086">
   <div class="dlg-b">
     <p class="dlg-tag" id="d-tag"></p>
     <h2 id="d-title"></h2>
@@ -282,12 +289,12 @@ const sections = () => `
     <div class="dlg-ct"><a class="btn btn--p" href="#kontakt" data-zamer="koupit" data-close>Domluvit prohlídku ${ar}</a><a class="btn btn--o" href="tel:${TEL_H}">${ico.tel} Zavolat Simoně</a></div>
   </div>
 </dialog>
-<script src="assets/js/v4.js" defer></script>
+<script src="assets/js/v5.js" defer></script>
 </body>
 </html>
 `;
 
-const ORDER = ["facts", "probs", "offer", "srv", "me", "steps", "revs", "faq", "contact"];
+const ORDER = ["offer", "facts", "me", "probs", "srv", "steps", "revs", "faq", "contact"];
 const all = sections();
 const end = all.indexOf("</main>");
 const chunks = all.slice(0, end).split(/\n(?=(?:<!--[^\n]*-->\n)?<section )/).map((c) => c.trim()).filter(Boolean);

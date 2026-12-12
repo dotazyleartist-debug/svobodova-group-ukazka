@@ -3,546 +3,165 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Brand manuál 1.0 – SVOBODOVA. GROUP</title>
+<title>Brand manuál v5 – SVOBODOVA. GROUP</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/figtree-latin.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens-v4.css">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/space-grotesk-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/jakarta-latin.woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts-v5.css">
+<link rel="stylesheet" href="assets/css/tokens-v5.css">
 <style>
-/* Vlastní styly manuálu (prefix g-). Barvy, písmo a rozměry jsou z tokens-v4.css. */
+/* Vlastní styly manuálu (prefix g-). Barvy, písmo a rozměry jsou z tokens-v5.css. */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--canvas);color:var(--text);font:400 var(--t-body)/1.65 var(--f-text);overflow-x:hidden}
-@media (max-width:600px){body{font-size:17px}}
 img,svg{display:block;max-width:100%}
-a{color:var(--link);text-underline-offset:4px;text-decoration-thickness:1px}
+a{color:var(--link);text-underline-offset:4px}
 a:hover{color:var(--accent-hover)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:12px;top:-60px;background:var(--c-inkoust);color:#fff;padding:10px 16px;border-radius:8px;z-index:100}
-.skip:focus{top:12px}
-h1,h2,h3{font-family:var(--f-display);font-variation-settings:"opsz" 72;margin:0;color:var(--text)}
-h2{font-size:var(--t-h2);font-weight:560;line-height:1.08;letter-spacing:-.01em}
-h3{font-size:var(--t-h3);font-weight:600;line-height:1.2;font-variation-settings:"opsz" 24}
-p{margin:0 0 1em}
-.eyebrow{font:650 var(--t-label)/1.3 var(--f-text);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
-.lead{font-size:var(--t-lead);line-height:1.55;color:var(--text-2);max-width:62ch}
-.small{font-size:var(--t-small);font-weight:500;color:var(--text-3)}
-.dot{color:var(--accent)}
-
-/* Horní lišta */
-.g-top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;height:68px;padding:0 var(--gut);background:rgba(255,255,255,.96);box-shadow:0 1px 0 var(--border)}
-.g-top .logo{color:var(--text);display:block}
-.g-top .logo svg{width:150px;height:28px}
-.g-top .back{margin-left:auto;font:600 var(--t-ui)/1 var(--f-text);color:var(--text);text-decoration:none;display:inline-flex;gap:8px;align-items:center;min-height:44px;border-bottom:1px solid transparent}
-.g-top .back:hover{color:var(--accent)}
-.g-top .back svg{width:18px;height:18px;transform:scaleX(-1);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.g-note{background:var(--c-inkoust);color:#fff;font:500 var(--t-small)/1.4 var(--f-text);text-align:center;padding:9px var(--gut)}
-
-/* Plochy */
-.g-s{padding:clamp(64px,8vw,112px) var(--gut)}
-.g-s>*{width:min(var(--max),100%);margin-inline:max(0px,calc((100% - var(--max))/2))}
-.g-s.paper{background:var(--c-papir)}
-.g-s.stone{background:var(--c-kamen)}
-.g-head{display:grid;grid-template-columns:auto 1fr;column-gap:clamp(20px,3vw,40px);align-items:start;margin-bottom:clamp(36px,5vw,64px)}
-.g-num{font:560 var(--t-h2)/1 var(--f-display);color:var(--accent);font-variant-numeric:lining-nums}
-.g-head h2{grid-column:2}
-.g-head .lead{grid-column:2;margin:18px 0 0}
-.g-grid{display:grid;gap:clamp(20px,3vw,32px)}
-.g-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.g-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.g-ne{grid-template-columns:repeat(2,minmax(0,1fr));max-width:66%}@media (max-width:600px){.g-ne{grid-template-columns:minmax(0,1fr);max-width:none}}
-.g-4{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media (max-width:900px){.g-3,.g-4{grid-template-columns:repeat(2,minmax(0,1fr))}.g-2{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.g-3,.g-4{grid-template-columns:minmax(0,1fr)}.g-head{grid-template-columns:minmax(0,1fr)}.g-head h2,.g-head .lead{grid-column:1}.g-num{margin-bottom:10px}}
-.g-sub{margin-block:clamp(44px,6vw,72px) 20px}
-.g-card{background:var(--c-papir);border:1px solid var(--border);border-radius:var(--r-l);padding:clamp(20px,2.4vw,32px)}
-.stone .g-card{background:var(--c-papir)}
-.g-cap{font:500 var(--t-small)/1.45 var(--f-text);color:var(--text-3);margin:12px 0 0}
-
-/* Titulní plocha */
-.g-cover{padding-top:clamp(64px,9vw,132px);padding-bottom:clamp(56px,7vw,96px)}
-.g-cover h1{font-size:var(--t-display);font-weight:560;line-height:1.04;letter-spacing:-.015em;max-width:15ch}
-.g-cover h1 em{font-style:italic}
-.g-cover .lead{margin-top:28px}
-.g-meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:32px;font:500 var(--t-small)/1.4 var(--f-text);color:var(--text-2)}
-.g-meta b{font-weight:650;color:var(--text)}
-.g-toc{list-style:none;margin:clamp(48px,6vw,80px) auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--border)}
-.g-toc a{display:flex;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--border);color:var(--text);text-decoration:none;font:600 var(--t-ui)/1.3 var(--f-text);min-height:44px}
-.g-toc a span{font:560 20px/1 var(--f-display);color:var(--accent);min-width:28px}
-.g-toc a:hover{color:var(--accent)}
-@media (max-width:900px){.g-toc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.g-toc{grid-template-columns:minmax(0,1fr)}}
-
-/* 01 Značka */
-.g-vals{list-style:none;padding:0;margin:0}
-.g-vals li{padding:22px 0;border-top:1px solid var(--border)}
-.g-vals li:last-child{border-bottom:1px solid var(--border)}
-.g-vals h3{margin-bottom:6px}
-.g-vals p{margin:0;color:var(--text-2)}
-.g-person{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
-.g-person img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:var(--r-l)}
-.g-claim{font:italic 560 clamp(26px,2.6vw,36px)/1.2 var(--f-display);margin:26px 0 0;color:var(--text)}
-@media (max-width:760px){.g-person{grid-template-columns:minmax(0,1fr)}.g-person img{aspect-ratio:4/3;object-position:center 20%}}
-
-/* 02 Logo */
-.g-logo{display:flex;align-items:center;justify-content:center;border-radius:var(--r-l);min-height:200px;padding:32px;border:1px solid var(--border)}
-.g-logo svg{width:min(260px,100%);height:auto;aspect-ratio:236/44}
-.g-logo.l-papir{background:var(--c-papir);color:var(--c-inkoust)}
-.g-logo.l-ink{background:var(--c-inkoust);color:#fff;border-color:var(--c-inkoust)}
-.g-logo.l-kamen{background:var(--c-kamen);color:var(--c-inkoust)}
-.g-zone{background:var(--c-papir);border:1px solid var(--border);border-radius:var(--r-l);padding:clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center}
-.g-zone svg{width:100%;height:auto;color:var(--c-inkoust);overflow:visible}
-@media (max-width:760px){.g-zone{grid-template-columns:minmax(0,1fr)}}
-.g-facts{list-style:none;padding:0;margin:0}
-.g-facts li{padding:14px 0;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:16px}
-.g-facts li:last-child{border-bottom:1px solid var(--border)}
-.g-facts b{font-weight:650;text-align:right}.g-facts span{min-width:0}
-.g-bad{position:relative;border-radius:var(--r);min-height:130px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:16px;background:var(--c-papir);border:1px solid var(--border);color:var(--c-inkoust)}
-.g-bad svg{width:150px;height:auto;aspect-ratio:236/44}
-.g-bad::after{content:"";position:absolute;left:-10%;right:-10%;top:50%;height:3px;background:var(--error);transform:rotate(-14deg);transform-origin:center}
-.g-bad.b-stretch svg{width:190px;height:28px;aspect-ratio:auto}
-.g-bad.b-low{background:#cfc6b6;color:#ffffff}
-.g-bad.b-shadow svg{filter:drop-shadow(3px 4px 3px rgba(20,20,20,.5))}
-.g-badfont{font:400 26px/1 Georgia,"Times New Roman",serif;letter-spacing:.04em}
-.g-badfont small{display:block;font-size:13px;letter-spacing:.06em;margin-top:6px}
-.g-bad-t{font:650 var(--t-small)/1.35 var(--f-text);margin:12px 0 0;color:var(--text)}
-.g-bad-t span{display:block;font-weight:500;color:var(--text-3)}
-
-/* 03 Barvy */
-.g-sws{list-style:none;margin-block:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-@media (max-width:1000px){.g-sws{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.g-sws{grid-template-columns:minmax(0,1fr)}}
-.g-sw{background:var(--c-papir);border:1px solid var(--border);border-radius:var(--r-l);overflow:hidden}
-.g-chip{height:150px;border-bottom:1px solid var(--border)}
-.g-sw:nth-child(-n+2) .g-chip{height:190px}
-.g-swt{padding:18px 20px 22px}
-@media (max-width:600px){.g-chip,.g-sw:nth-child(-n+2) .g-chip{height:84px}}
-.g-swt h3{margin-bottom:10px}
-.g-swt dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font:500 var(--t-small)/1.45 var(--f-text)}
-.g-swt dt{color:var(--text-3);font-weight:650;letter-spacing:.06em;text-transform:uppercase;font-size:14px;padding-top:2px}
-.g-swt dd{margin:0;color:var(--text)}
-.g-scroll{overflow-x:auto}
-.g-mx{border-collapse:separate;border-spacing:6px;width:100%;min-width:560px}
-.g-mx th{font:650 var(--t-small)/1.3 var(--f-text);text-align:left;padding:8px 10px;color:var(--text-2)}
-.g-mx td{padding:14px;border-radius:8px;border:1px solid var(--border);vertical-align:middle}
-.g-mx td b{display:block;font:560 28px/1 var(--f-display)}
-.g-mx td span{display:block;font:600 13px/1.3 var(--f-text);margin-top:6px}
-.g-mx td.no{background:transparent;border-style:dashed;color:var(--text-3)}
-.g-mx td.no span{margin:0;font-weight:500}
-.g-ratio{display:flex;height:72px;border-radius:var(--r);overflow:hidden;border:1px solid var(--border)}
-.g-ratio div{display:flex;align-items:flex-end;padding:8px 12px;font:650 var(--t-small)/1 var(--f-text);min-width:0}
-.g-ratio .r1{flex:70;background:var(--c-kamen);color:var(--text)}
-.g-ratio .r2{flex:20;background:var(--c-inkoust);color:#fff}
-.g-ratio .r3{flex:5;background:var(--c-piskovec);color:var(--text);padding:8px 4px;font-size:13px}
-.g-ratio .r4{flex:5;background:var(--c-rez);color:#fff;padding:8px 4px;font-size:13px}
-.g-ratio-l{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;font:500 var(--t-small)/1.4 var(--f-text);color:var(--text-2)}
-
-/* 04 Písmo */
-.g-spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,32px)}
-@media (max-width:900px){.g-spec{grid-template-columns:minmax(0,1fr)}}
-.g-spec .g-card{overflow:hidden}
-.g-big{font-size:clamp(88px,10vw,140px);line-height:1;margin:6px 0 14px}
-.g-spec .nr .g-big{font-family:var(--f-display);font-weight:560;font-variation-settings:"opsz" 72}
-.g-spec .fg .g-big{font-family:var(--f-text);font-weight:650}
-.g-spec .nm{font:650 var(--t-small)/1.3 var(--f-text);letter-spacing:.08em;text-transform:uppercase;color:var(--text-2);margin:0 0 4px}
-.g-spec .pan{margin:12px 0;font-size:24px;line-height:1.35}
-.g-spec .nr .pan{font-family:var(--f-display);font-weight:560;font-variation-settings:"opsz" 36}
-.g-spec .fg .pan{font-family:var(--f-text);font-weight:500}
-.g-spec .num{margin:12px 0 0;font:650 22px/1.35 var(--f-text);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.g-spec .nr .num{font-family:var(--f-display);font-weight:560}
-.g-scale{border-top:1px solid var(--border)}
-.g-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px 32px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--border)}
-.g-row .meta{font:500 var(--t-small)/1.5 var(--f-text);color:var(--text-2)}
-.g-row .meta b{color:var(--text);font-weight:650}
-@media (max-width:760px){.g-row{grid-template-columns:minmax(0,1fr)}}
-.s-display{font:560 var(--t-display)/1.04 var(--f-display);font-variation-settings:"opsz" 72;letter-spacing:-.015em;overflow-wrap:anywhere}
-.s-h2{font:560 var(--t-h2)/1.08 var(--f-display);font-variation-settings:"opsz" 72}
-.s-h3{font:600 var(--t-h3)/1.2 var(--f-display);font-variation-settings:"opsz" 24}
-.s-lead{font:400 var(--t-lead)/1.55 var(--f-text)}
-.s-body{font:400 18px/1.65 var(--f-text)}
-.s-ui{font:600 16px/1.4 var(--f-text)}
-.s-small{font:500 14px/1.45 var(--f-text)}
-.s-label{font:650 13px/1.3 var(--f-text);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-
-/* 05 Prvky */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:var(--r-pill);font:600 var(--t-ui)/1 var(--f-text);text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
-.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.btn--p{background:var(--action);color:var(--on-action)}
-.btn--p:hover,.btn--p.is-hover{background:var(--action-hover);color:var(--on-action)}
-.btn--o{background:transparent;color:var(--text);border-color:var(--c-inkoust)}
-.btn--o:hover,.btn--o.is-hover{background:var(--c-inkoust);color:#fff}
-.btn--l{background:none;color:var(--link);padding:0 4px;border-radius:4px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;min-height:44px}
-.btn--l:hover,.btn--l.is-hover{color:var(--accent-hover);text-decoration-thickness:2px}
-.btn.is-focus{outline:3px solid var(--focus);outline-offset:3px}
-.btn[disabled],.btn.is-dis{background:var(--c-piskovec);color:var(--text-3);border-color:var(--c-piskovec);cursor:not-allowed;text-decoration:none}
-.btn--o.is-dis,.btn--o[disabled]{background:transparent;border-color:var(--border-ui);color:var(--text-3)}
-.btn--l.is-dis{background:none;border-color:transparent;text-decoration:line-through}
-.g-states{display:grid;grid-template-columns:110px repeat(4,minmax(0,1fr));gap:18px 16px;align-items:center}
-.g-states .h{font:650 12px/1.3 var(--f-text);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
-.g-states .rl{font:600 var(--t-small)/1.3 var(--f-text);color:var(--text-2)}
-@media (max-width:900px){.g-states{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g-states .h,.g-states .rl.row0{display:none}.g-states .rl{grid-column:1/-1;margin-top:12px}.g-states>.btn{width:100%}}
-.g-forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
-@media (max-width:760px){.g-forms{grid-template-columns:minmax(0,1fr)}}
-.fld{display:block}
-.fld>span{display:block;font:600 var(--t-small)/1.3 var(--f-text);margin-bottom:8px;color:var(--text)}
-.inp{width:100%;min-height:52px;padding:0 16px;background:var(--c-piskovec);color:var(--text);border:1.5px solid var(--border-ui);border-radius:var(--r);font:400 17px/1.3 var(--f-text);appearance:none}
-.inp::placeholder{color:var(--text-3)}
-.inp.is-focus,.inp:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-color:var(--c-inkoust)}
-.inp.is-err{border-color:var(--error);background:#fff}
-.sel{background:var(--c-piskovec) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23141414' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center/18px;padding-right:44px}
-.err{display:flex;gap:8px;align-items:flex-start;margin-top:8px;color:var(--error);font:600 var(--t-small)/1.4 var(--f-text)}
-.err svg{flex:none;width:18px;height:18px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
-.chk{display:flex;gap:14px;align-items:flex-start;font:400 var(--t-small)/1.5 var(--f-text);color:var(--text-2)}
-.chk i{flex:none;width:24px;height:24px;border:1.5px solid var(--border-ui);border-radius:6px;background:var(--c-papir);display:grid;place-items:center;margin-top:1px}
-.chk i svg{width:16px;height:16px;fill:none;stroke:var(--c-inkoust);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
-/* 06 Ikony */
-.g-ic{list-style:none;margin-block:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-@media (max-width:760px){.g-ic{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.g-ic3{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:520px){.g-ic{gap:12px}.g-ic li{padding:14px 8px}.g-ic3{grid-template-columns:repeat(3,minmax(0,1fr))}.g-grid32,.g-grid32 svg{width:96px;height:96px}.g-grid32{background-size:3px 3px}.g-ic3 .g-grid32,.g-ic3 .g-grid32 svg{width:80px;height:80px}.g-ic3 .g-grid32{background-size:2.5px 2.5px}}
-.g-ic li{background:var(--c-papir);border:1px solid var(--border);border-radius:var(--r-l);padding:20px;text-align:center}
-.g-grid32{position:relative;width:128px;height:128px;margin:0 auto 14px;background-color:var(--c-papir);background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%274%27 height=%274%27%3E%3Cpath d=%27M0 .5h4M.5 0v4%27 stroke=%27%23e3dcd0%27 stroke-width=%271%27 fill=%27none%27/%3E%3C/svg%3E");background-size:4px 4px;border:1px solid var(--c-linka-ui)}
-.g-grid32 svg{width:128px;height:128px;position:absolute;inset:-1px;fill:none;stroke:var(--c-inkoust);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.g-grid32 svg path.rz{stroke:var(--c-rez)}
-.g-ic b{display:block;font:650 var(--t-small)/1.3 var(--f-text)}
-.g-ic span{display:block;font:500 13px/1.4 var(--f-text);color:var(--text-3);margin-top:2px}
-.g-icrow{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:28px}
-.g-icrow svg{width:32px;height:32px;fill:none;stroke:var(--c-inkoust);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-
-/* 07 Foto */
-.g-ph{margin:0}
-.g-ph img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-l);background:var(--c-piskovec)}
-.g-ph figcaption{font:500 var(--t-small)/1.45 var(--f-text);color:var(--text-3);margin-top:10px}
-.g-ph.wide{grid-column:1/-1}
-.g-ph.wide img{aspect-ratio:21/9}
-@media (max-width:600px){.g-ph.wide img{aspect-ratio:4/3}}
-.g-ph figcaption .y,.g-ph figcaption .n{font:650 12px/1 var(--f-text);letter-spacing:.1em;text-transform:uppercase;margin-right:6px}
-.g-ph figcaption .y{color:var(--success)}.g-ph figcaption .n{color:var(--error)}
-.g-rules{list-style:none;margin-block:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-@media (max-width:900px){.g-rules{grid-template-columns:minmax(0,1fr)}}
-.g-rules li{background:var(--c-papir);border:1px solid var(--border);border-radius:var(--r-l);padding:24px}
-.g-rules h3{margin-bottom:14px}
-.g-rules p{margin:0 0 10px;font-size:16px;line-height:1.55}
-.g-rules .y,.g-rules .n{display:block;font:650 12px/1 var(--f-text);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
-.g-rules .y{color:var(--success)}
-.g-rules .n{color:var(--error)}
-
-/* 08 Tón */
-.g-tone{width:100%;border-collapse:collapse}
-.g-tone th,.g-tone td{text-align:left;vertical-align:top;padding:18px 20px;border-bottom:1px solid var(--border)}
-.g-tone thead th{font:650 var(--t-label)/1.3 var(--f-text);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2);border-bottom:1.5px solid var(--c-inkoust)}
-.g-tone td:first-child{font:500 clamp(18px,1.6vw,21px)/1.4 var(--f-display);font-variation-settings:"opsz" 24}
-.g-tone td:last-child{color:var(--text-2);text-decoration:line-through;text-decoration-color:var(--c-linka-ui)}
-@media (max-width:600px){.g-tone{min-width:0}.g-tone th,.g-tone td{padding:14px 12px}.g-tone td:first-child{font-size:17px}.g-tone td:last-child{font-size:15px}}
-.g-tone-w{background:var(--c-papir);border:1px solid var(--border);border-radius:var(--r-l);overflow-x:auto}
-
-/* 09 Použití */
-.g-card-biz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,32px)}
-@media (max-width:760px){.g-card-biz{grid-template-columns:minmax(0,1fr)}}
-.biz{aspect-ratio:85/55;border-radius:6px;padding:clamp(20px,3.4vw,38px);display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow-2);position:relative;overflow:hidden}
-.biz.f{background:#fff;color:var(--c-inkoust);border:1px solid var(--border)}
-.biz.b{background:var(--c-inkoust);color:#fff}
-.biz svg.wm{width:min(190px,70%);height:auto;aspect-ratio:236/44}
-.biz .tg{font:italic 560 clamp(14px,1.3vw,17px)/1.3 var(--f-display);margin:0}
-.biz .nm{font:560 clamp(20px,1.9vw,26px)/1.15 var(--f-display);margin:0}
-.biz .ro{font:500 12px/1.4 var(--f-text);letter-spacing:.1em;text-transform:uppercase;margin:4px 0 0;opacity:.8}
-.biz .ct{font:500 clamp(13px,1.1vw,15px)/1.6 var(--f-text);margin:0}
-.biz .ct span{display:block}
-.g-prop{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:center}
-@media (max-width:900px){.g-prop{grid-template-columns:minmax(0,1fr)}}
-.pc{background:#fff;border-radius:var(--r-l);overflow:hidden;box-shadow:var(--shadow-1);max-width:420px;border:1px solid var(--border)}
-.pc img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.pc .bd{padding:20px 22px 24px}
-.pc .tp{font:650 var(--t-label)/1 var(--f-text);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
-.pc h3{margin-bottom:4px}
-.pc .lo{font:500 var(--t-small)/1.4 var(--f-text);color:var(--text-3);margin:0 0 16px}
-.pc .pr{font:650 24px/1.1 var(--f-text);font-variant-numeric:tabular-nums;margin:0 0 6px;color:var(--text)}
-.pc .pa{font:500 var(--t-small)/1.4 var(--f-text);color:var(--text-2);margin:0 0 18px}
-.pc .btn{width:100%}
-
-/* Patička */
-.g-foot{background:var(--c-inkoust);color:#fff;padding:clamp(48px,6vw,80px) var(--gut)}
-.g-foot>div{width:min(var(--max),100%);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
-.g-foot svg{width:220px;height:auto;aspect-ratio:236/44;color:#fff}
-.g-foot p{margin:14px 0 0;color:#d8d3ca;font-size:var(--t-small);max-width:56ch}
-.g-foot a{color:#fff}
-.g-foot .st{font:650 var(--t-small)/1.4 var(--f-text);text-align:right;color:#fff}
-@media (max-width:760px){.g-foot>div{grid-template-columns:minmax(0,1fr)}.g-foot .st{text-align:left}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;letter-spacing:-.02em;margin:0;text-transform:none}
+h1{font-size:var(--t-display);line-height:1.04}
+h2{font-size:var(--t-h2);line-height:1.08;text-wrap:balance}
+h3{font-size:var(--t-h3);font-weight:600;line-height:1.25}
+p{margin:0}
+.g-s{padding:clamp(64px,9vw,112px) var(--gut)}
+.g-s.alt{background:var(--surface-1)}
+.g-in{width:min(var(--max),100%);margin-inline:auto}
+.eyebrow{font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.g-head{margin-bottom:40px;display:grid;gap:12px}
+.g-head p{color:var(--text-2);max-width:60ch}
+.g-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px var(--gut);border-bottom:1px solid var(--border)}
+.g-top nav{display:flex;gap:20px;font-size:14px;font-weight:600;flex-wrap:wrap}
+.g-top a{text-decoration:none}
+.g-wm{width:190px;height:36px;color:var(--text)}
+.g-cover .lead{font-size:var(--t-lead);line-height:28px;color:var(--text-2);max-width:56ch;margin-top:24px}
+.g-cover .sub{display:block;margin-top:12px;font-size:var(--t-sub);color:var(--accent);line-height:1.15}
+.g-grid{display:grid;gap:20px}
+.g-4{grid-template-columns:repeat(4,1fr)}
+.g-3{grid-template-columns:repeat(3,1fr)}
+.g-2{grid-template-columns:repeat(2,1fr)}
+.g-card{min-width:0;overflow-wrap:anywhere;background:#fff;border:1px solid var(--border);border-radius:var(--r-card);padding:24px}
+.sw{height:96px;border-radius:var(--r);border:1px solid var(--border);margin-bottom:14px}
+.g-card b{display:block;font-family:var(--f-display);font-size:18px}
+.g-card code,.g-code{font-family:var(--f-mono);font-size:13px;color:var(--text-2)}
+.g-card p{color:var(--text-2);font-size:15px;margin-top:6px}
+.sp{font-family:var(--f-display);line-height:1.05;margin-bottom:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:47px;padding:0 24px;border-radius:var(--r-btn);border:1px solid transparent;font:700 15px var(--f-text);text-decoration:none;cursor:pointer}
+.btn--p{background:var(--action);color:var(--on-action);border-color:var(--action)}
+.btn--p:hover{background:var(--action-hover);color:#fff}
+.btn--o{background:transparent;color:var(--text);border-color:var(--text)}
+.lnk-u{font-weight:600;font-size:15px;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 50%,transparent);text-decoration-thickness:2px;text-underline-offset:6px}
+.g-row{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.g-fld{display:grid;gap:6px;font-size:14px;font-weight:600;max-width:340px}
+.g-fld input{height:48px;padding:0 14px;border:1px solid var(--border-ui);border-radius:var(--r);font:400 16px var(--f-text);background:#fff}
+.g-brush{display:grid;place-items:center;width:300px;height:66px;background:url("assets/img/brush.svg") center/100% 100% no-repeat;color:#fff;font:700 12px var(--f-mono);letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+.g-pause{width:32px;height:32px;border-radius:50%;border:1px solid var(--border-ui);background:#fff;display:grid;place-items:center}
+.g-pause i{width:10px;height:11px;border-left:3px solid;border-right:3px solid}
+.g-hero{position:relative;border-radius:var(--r-card);overflow:hidden;min-height:320px;display:grid;align-items:center;padding:36px 40px;border:1px solid var(--border)}
+.g-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.g-hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(255,255,255,.94) 0,rgba(255,255,255,.86) 30%,rgba(255,255,255,0) 58%)}
+.g-hero>div{position:relative;z-index:2;max-width:420px}
+.g-hero h3{font-size:clamp(28px,3vw,40px);line-height:1.05;font-weight:700}
+.g-hero h3 span{display:block;margin-top:8px;font-size:22px;color:var(--accent)}
+.g-hero .g-brush{position:absolute;z-index:2;right:20px;bottom:20px;width:240px;height:54px;font-size:10px}
+.g-no li{padding:10px 0;border-bottom:1px solid var(--border)}
+ul{list-style:none;margin:0;padding:0}
+.g-foot{padding:32px var(--gut);border-top:1px solid var(--border);color:var(--text-3);font-size:14px}
+@media (max-width:860px){.g-4,.g-3{grid-template-columns:1fr 1fr}.g-2{grid-template-columns:1fr}.g-hero{padding:28px 22px;min-height:360px;align-items:start}.g-hero::before{background:linear-gradient(180deg,rgba(255,255,255,.94) 0,rgba(255,255,255,.8) 60%,rgba(255,255,255,0) 100%)}.g-hero .g-brush{width:200px;height:46px;font-size:8.5px}}
+@media (max-width:520px){.g-4,.g-3{grid-template-columns:1fr}.g-wm{width:150px}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="wm" viewBox="0 0 236 44">
-    <text x="0" y="22" font-family="Jost,Futura,'Century Gothic',sans-serif" font-size="24" font-weight="500" textLength="212" lengthAdjust="spacing" fill="currentColor">SVOBODOVA</text>
+    <text x="0" y="22" font-family="Jost" font-size="24" font-weight="500" textLength="212" lengthAdjust="spacing" fill="currentColor">SVOBODOVA</text>
     <circle cx="226" cy="20" r="2.6" fill="currentColor"/>
-    <text x="1" y="42" font-family="Jost,Futura,'Century Gothic',sans-serif" font-size="13" font-weight="500" textLength="104" lengthAdjust="spacing" fill="currentColor">GROUP</text>
+    <text x="1" y="42" font-family="Jost" font-size="13" font-weight="500" textLength="104" lengthAdjust="spacing" fill="currentColor">GROUP</text>
   </symbol>
 </svg>
-<a class="skip" href="#hlavni">Přeskočit na obsah</a>
-
 <header class="g-top">
-  <a class="logo" href="#hlavni" aria-label="SVOBODOVA. GROUP – začátek manuálu"><svg viewBox="0 0 236 44" role="img" aria-hidden="true"><use href="#wm"/></svg></a>
-  <a class="back" href="index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg>Zpět na web</a>
+  <svg class="g-wm" role="img" aria-label="SVOBODOVA. GROUP"><use href="#wm"/></svg>
+  <nav aria-label="Obsah manuálu"><a href="#barvy">Barvy</a><a href="#pismo">Písmo</a><a href="#prvky">Tlačítka</a><a href="#stitek">Štětec</a><a href="#hero">Hero</a><a href="index.html">Zpět na web</a></nav>
 </header>
-<div class="g-note" role="note">Návrh Le Artist ke schválení klientkou</div>
-
-<main id="hlavni">
-
-<section class="g-s paper g-cover" aria-labelledby="titul">
-  <div>
-    <p class="eyebrow">Brand manuál · verze 1.0 · prosinec 2026</p>
-    <h1 id="titul">Jak vypadá a mluví Svobodová Group.</h1>
-    <p class="lead">Tento manuál vám shrnuje, jak se vaše značka píše, kreslí a ozývá. Slouží vám i každému, kdo pro vás bude dělat web, inzerát nebo vizitku, aby všechno vypadalo jako od jedné ruky.</p>
-    <div class="g-meta"><span><b>Pro:</b> Ing. Simona Svobodová, realitní kancelář Ostrava</span><span><b>Zpracoval:</b> Le Artist</span><span><b>Stav:</b> návrh ke schválení</span></div>
+<main>
+<section class="g-s g-cover">
+  <div class="g-in">
+    <p class="eyebrow">Brand manuál · verze v5 · prosinec 2026</p>
+    <h1>Jak vypadá a mluví<span class="sub">SVOBODOVA. GROUP.</span></h1>
+    <p class="lead">Bílá, černý text a jediná sytá barva: lahvová zelená. Nadpisy Space Grotesk, text Plus Jakarta Sans, štětcový štítek jako podpis. Tokeny žijí v <code class="g-code">assets/css/tokens-v5.css</code> a web i tento manuál je čtou odtud.</p>
   </div>
-  <ol class="g-toc" aria-label="Obsah manuálu">
-    <li><a href="#znacka"><span>01</span>Značka a příběh</a></li>
-    <li><a href="#logo"><span>02</span>Logo</a></li>
-    <li><a href="#barvy"><span>03</span>Barvy</a></li>
-    <li><a href="#pismo"><span>04</span>Písmo</a></li>
-    <li><a href="#prvky"><span>05</span>Tlačítka a formuláře</a></li>
-    <li><a href="#ikony"><span>06</span>Ikony</a></li>
-    <li><a href="#foto"><span>07</span>Fotografie</a></li>
-    <li><a href="#ton"><span>08</span>Tón řeči</a></li>
-    <li><a href="#pouziti"><span>09</span>Ukázka použití</a></li>
-  </ol>
 </section>
 
-<!-- 01 -->
-<section class="g-s stone" id="znacka" aria-labelledby="h-znacka">
-  <div class="g-head"><span class="g-num">01</span><h2 id="h-znacka">Značka a příběh</h2>
-    <p class="lead">Simona Svobodová vede realitní kancelář v Ostravě osobně. Značka proto nemá působit jako korporace, ale jako člověk, kterému můžete svěřit domov.</p></div>
-  <div class="g-person">
-    <img src="assets/img/simona.jpg" alt="Ing. Simona Svobodová, zakladatelka SVOBODOVA. GROUP" width="800" height="1000" loading="lazy">
-    <div>
-      <h3>Ing. Simona Svobodová</h3>
-      <p>Prodej a pronájem bytů, domů a vil v Ostravě a okolí. Od ocenění a fotek po předání klíčů vás provádí jedna osoba, ne call centrum.</p>
-      <p class="g-claim">Real estate for a higher standard<span class="dot">.</span></p>
-      <p class="small" style="margin-top:12px">Claim se píše anglicky, jednou větou a vždy s tečkou na konci, stejně jako tečka ve wordmarku.</p>
-      <ul class="g-vals" style="margin-top:28px">
-        <li><h3>Osobně</h3><p>Mluvíte přímo se Simonou. Nikdo vás nepřeposílá, nikdo vám nevolá z cizího jména.</p></li>
-        <li><h3>S čísly</h3><p>Cena, plocha, lhůta, poplatek. Každé tvrzení doložíme konkrétním údajem, ne přídavným jménem.</p></li>
-        <li><h3>S klidem</h3><p>Jasný postup, krok za krokem, bez tlaku a bez překvapení v textu smlouvy.</p></li>
-      </ul>
+<section class="g-s alt" id="barvy">
+  <div class="g-in">
+    <div class="g-head"><p class="eyebrow">Barvy</p><h2>Jaké barvy používám?</h2><p>Černá a bílá z vizitky, jemná šedá na střídání sekcí a jeden akcent. Žádná zlatá, rezavá ani druhý akcent.</p></div>
+    <div class="g-grid g-4">
+      <div class="g-card"><div class="sw" style="background:#fff"></div><b>Bílá</b><code>#FFFFFF</code><p>Plátno, karty, pole.</p></div>
+      <div class="g-card"><div class="sw" style="background:#f5f5f3"></div><b>Plocha</b><code>#F5F5F3</code><p>Každá druhá sekce.</p></div>
+      <div class="g-card"><div class="sw" style="background:#111"></div><b>Černá</b><code>#111111</code><p>Text, patička, hlavní karta služeb.</p></div>
+      <div class="g-card"><div class="sw" style="background:#1d6b4f"></div><b>Lahvová zelená</b><code>#1D6B4F</code><p>Akcent: podtitul, zatržítka, tlačítko, štětec. 6,3:1 na bílé.</p></div>
+      <div class="g-card"><div class="sw" style="background:#155a41"></div><b>Zelená hover</b><code>#155A41</code><p>Stav po najetí.</p></div>
+      <div class="g-card"><div class="sw" style="background:#e9f1ed"></div><b>Zelená jemná</b><code>#E9F1ED</code><p>Vybraný stav.</p></div>
+      <div class="g-card"><div class="sw" style="background:#6b6b6b"></div><b>Šedá text</b><code>#6B6B6B</code><p>Sekundární text.</p></div>
+      <div class="g-card"><div class="sw" style="background:#e6e6e3"></div><b>Linka</b><code>#E6E6E3</code><p>Okraje karet a dělicí linky.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 02 -->
-<section class="g-s paper" id="logo" aria-labelledby="h-logo">
-  <div class="g-head"><span class="g-num">02</span><h2 id="h-logo">Logo</h2>
-    <p class="lead">Logo je slovní značka: SVOBODOVA s tečkou v písmu Jost a pod ní GROUP. Nic dalšího k ní nepřidáváme.</p></div>
-  <div class="g-grid g-3">
-    <figure class="g-ph" style="margin:0"><div class="g-logo l-papir"><svg viewBox="0 0 236 44" role="img" aria-label="Wordmark SVOBODOVA. GROUP, černý na bílé"><use href="#wm"/></svg></div><figcaption>Základní: černý na bílé</figcaption></figure>
-    <figure class="g-ph" style="margin:0"><div class="g-logo l-ink"><svg viewBox="0 0 236 44" role="img" aria-label="Wordmark SVOBODOVA. GROUP, bílý na inkoustu"><use href="#wm"/></svg></div><figcaption>Obrácený: bílý na inkoustu</figcaption></figure>
-    <figure class="g-ph" style="margin:0"><div class="g-logo l-kamen"><svg viewBox="0 0 236 44" role="img" aria-label="Wordmark SVOBODOVA. GROUP, černý na kameni"><use href="#wm"/></svg></div><figcaption>Na ploše: černý na kameni</figcaption></figure>
+<section class="g-s" id="pismo">
+  <div class="g-in">
+    <div class="g-head"><p class="eyebrow">Písmo</p><h2>Čím píšu?</h2><p>Dvě písma, obě lokálně a pod licencí OFL. Wordmark používá Jost jen v logu.</p></div>
+    <div class="g-grid g-2">
+      <div class="g-card"><p class="g-code">Space Grotesk 700 · nadpisy, ceny, čísla</p><p class="sp" style="font-size:clamp(34px,9vw,56px);margin-top:14px;color:var(--text)">Prodáváte nemovitost?</p><p class="sp" style="font-size:28px;color:var(--accent)">Prodám ji za nejlepší cenu.</p><p class="sp" style="font-size:32px;color:var(--text)">6 490 000 Kč</p></div>
+      <div class="g-card"><p class="g-code">Plus Jakarta Sans 400 / 600 / 700 · text a UI</p><p style="font-size:18px;line-height:28px;margin-top:14px;color:var(--text-2)">Ocenění, prezentace, prohlídky i právní servis od jedné makléřky, Simony Svobodové z Ostravy.</p><p style="margin-top:14px;font-size:17px">Běžný text 17 px, řádkování 1,65. Odkazy 600, tlačítka 700.</p></div>
+    </div>
+    <p class="g-code" style="margin-top:20px">Škála: H1 40–64 · podtitul 24–32 · H2 30–44 · H3 20–22 · lead 18 · text 17 · UI 15. Žádná kurzíva, serif ani verzálkové nadpisy.</p>
   </div>
+</section>
 
-  <h3 class="g-sub">Ochranná zóna a velikost</h3>
-  <div class="g-zone">
-    <svg viewBox="-11 -6 258 59" role="img" aria-label="Wordmark s čárkovaně vyznačenou ochrannou zónou, která odpovídá výšce písmen GROUP na všech stranách">
-      <rect x="-9.1" y="-4.1" width="254.2" height="55.2" fill="none" stroke="#8f3f26" stroke-width=".7" stroke-dasharray="3 2.5"/>
-      <rect x="0" y="5" width="236" height="37" fill="none" stroke="#8a847b" stroke-width=".4"/>
-      <use href="#wm" x="0" y="0" width="236" height="44"/>
-      <rect x="-9.1" y="32.9" width="9.1" height="9.1" fill="#8f3f26" opacity=".18"/>
-      <rect x="236" y="32.9" width="9.1" height="9.1" fill="#8f3f26" opacity=".18"/>
-    </svg>
-    <div>
-      <ul class="g-facts">
-        <li><span>Ochranná zóna</span><b>výška písmen GROUP, všude kolem</b></li>
-        <li><span>Minimální šířka, web</span><b>160 px</b></li>
-        <li><span>Minimální šířka, tisk</span><b>30 mm</b></li>
-      </ul>
-      <p class="small" style="margin-top:14px">Čárkovaný rámeček je ochranná zóna. Do ní nesmí zasahovat text, fotografie ani okraj stránky. Vyplněné čtverce ukazují jednotku zóny, tedy výšku písmen GROUP.</p>
+<section class="g-s alt" id="prvky">
+  <div class="g-in">
+    <div class="g-head"><p class="eyebrow">Tlačítka a pole</p><h2>Jak vypadají ovládací prvky?</h2><p>Radius 5 px, text 15/700. Primární je plná zelená, druhotné má černý obrys, třetí volba je podtržený odkaz.</p></div>
+    <div class="g-row">
+      <a class="btn btn--p" href="#prvky">Chci ocenit nemovitost →</a>
+      <a class="btn btn--o" href="#prvky">Hlídat nabídky pro mě</a>
+      <a class="lnk-u" href="#prvky">Prohlédnout nabídku ↓</a>
+      <label class="g-fld">Telefon<input type="tel" placeholder="+420 …"></label>
     </div>
   </div>
+</section>
 
-  <h3 class="g-sub">Co s logem nedělat</h3>
-  <div class="g-grid g-4">
-    <div><div class="g-bad b-stretch"><svg viewBox="0 0 236 44" preserveAspectRatio="none" aria-hidden="true"><use href="#wm"/></svg></div><p class="g-bad-t">Natahovat <span>Poměr stran je pevný.</span></p></div>
-    <div><div class="g-bad"><div class="g-badfont" aria-hidden="true">SVOBODOVA.<small>GROUP</small></div></div><p class="g-bad-t">Přepsat jiným písmem <span>Jen Jost, tvar neměnit.</span></p></div>
-    <div><div class="g-bad b-low"><svg viewBox="0 0 236 44" aria-hidden="true"><use href="#wm"/></svg></div><p class="g-bad-t">Světlé na světlém <span>Žádný barevný podklad s nízkým kontrastem.</span></p></div>
-    <div><div class="g-bad b-shadow"><svg viewBox="0 0 236 44" aria-hidden="true"><use href="#wm"/></svg></div><p class="g-bad-t">Přidat stín <span>Ani obrys, ani lesk.</span></p></div>
+<section class="g-s" id="stitek">
+  <div class="g-in">
+    <div class="g-head"><p class="eyebrow">Štětcový štítek</p><h2>Jak značku podepsat?</h2><p>Ručně malovaný zelený štětec <code class="g-code">assets/img/brush.svg</code> s monospaced verzálkami. Je to jediné místo, kde se verzálky smějí.</p></div>
+    <div class="g-row"><span class="g-brush">Prodej · Pronájem · Ocenění</span><span class="g-pause" aria-hidden="true"><i></i></span><span class="g-code">Pauza videa: kruh 32 px, ikona, aria-label „Pozastavit video“.</span></div>
   </div>
 </section>
 
-<!-- 03 -->
-<section class="g-s stone" id="barvy" aria-labelledby="h-barvy">
-  <div class="g-head"><span class="g-num">03</span><h2 id="h-barvy">Barvy</h2>
-    <p class="lead">Černá a bílá z vaší vizitky, k nim tři doplňkové barvy z materiálů a místa: kámen, pískovec a rez z ostravské oceli a cihly. Žádné zlato, žádný gradient.</p></div>
-  <ul class="g-sws"><li class="g-sw"><div class="g-chip" style="background:var(--c-inkoust)"></div><div class="g-swt"><h3>Inkoust</h3><dl><dt>HEX</dt><dd>#141414</dd><dt>RGB</dt><dd>20 20 20</dd><dt>Role</dt><dd>Text, hlavní tlačítko, patička</dd><dt>Kontrast</dt><dd>18,4 : 1 na bílé</dd><dt>Původ</dt><dd>brand z vizitky</dd></dl></div></li><li class="g-sw"><div class="g-chip" style="background:var(--c-papir)"></div><div class="g-swt"><h3>Papír</h3><dl><dt>HEX</dt><dd>#FFFFFF</dd><dt>RGB</dt><dd>255 255 255</dd><dt>Role</dt><dd>Hlavní plátno</dd><dt>Kontrast</dt><dd>–</dd><dt>Původ</dt><dd>brand z vizitky</dd></dl></div></li><li class="g-sw"><div class="g-chip" style="background:var(--c-kamen)"></div><div class="g-swt"><h3>Kámen</h3><dl><dt>HEX</dt><dd>#F6F2EB</dd><dt>RGB</dt><dd>246 242 235</dd><dt>Role</dt><dd>Plochy sekcí</dd><dt>Kontrast</dt><dd>inkoust 16,5 : 1</dd><dt>Původ</dt><dd>světlý vápenec, omítka</dd></dl></div></li><li class="g-sw"><div class="g-chip" style="background:var(--c-piskovec)"></div><div class="g-swt"><h3>Pískovec</h3><dl><dt>HEX</dt><dd>#EDE6DA</dd><dt>RGB</dt><dd>237 230 218</dd><dt>Role</dt><dd>Karty, pole, štítky</dd><dt>Kontrast</dt><dd>inkoust 14,9 : 1</dd><dt>Původ</dt><dd>materiál</dd></dl></div></li><li class="g-sw"><div class="g-chip" style="background:var(--c-rez)"></div><div class="g-swt"><h3>Rez</h3><dl><dt>HEX</dt><dd>#8F3F26</dd><dt>RGB</dt><dd>143 63 38</dd><dt>Role</dt><dd>Jediný akcent: odkazy, tečka, popisky, fokus</dd><dt>Kontrast</dt><dd>7,2 : 1 na bílé</dd><dt>Původ</dt><dd>vítkovická ocel, cihla Ostravy</dd></dl></div></li><li class="g-sw"><div class="g-chip" style="background:var(--c-grafit)"></div><div class="g-swt"><h3>Grafit</h3><dl><dt>HEX</dt><dd>#56524C</dd><dt>RGB</dt><dd>86 82 76</dd><dt>Role</dt><dd>Sekundární text</dd><dt>Kontrast</dt><dd>7,8 : 1 na bílé</dd><dt>Původ</dt><dd>neutrál</dd></dl></div></li><li class="g-sw"><div class="g-chip" style="background:var(--c-seda)"></div><div class="g-swt"><h3>Šedá</h3><dl><dt>HEX</dt><dd>#6E6962</dd><dt>RGB</dt><dd>110 105 98</dd><dt>Role</dt><dd>Drobný text, jen na bílé a kameni</dd><dt>Kontrast</dt><dd>5,4 : 1 na bílé</dd><dt>Původ</dt><dd>neutrál</dd></dl></div></li><li class="g-sw"><div class="g-chip" style="background:var(--c-linka-ui)"></div><div class="g-swt"><h3>Linka UI</h3><dl><dt>HEX</dt><dd>#8A847B</dd><dt>RGB</dt><dd>138 132 123</dd><dt>Role</dt><dd>Hranice polí a ovládacích prvků</dd><dt>Kontrast</dt><dd>3,7 : 1 na bílé</dd><dt>Původ</dt><dd>neutrál</dd></dl></div></li></ul>
-
-  <h3 class="g-sub">Povolené dvojice textu a pozadí</h3>
-  <p class="small" style="margin-bottom:14px">Každá dvojice splňuje alespoň WCAG AA (4,5 : 1 pro běžný text). Přerušované buňky se nepoužívají.</p>
-  <div class="g-scroll"><table class="g-mx"><caption class="sr">Kontrastní matice: barva textu (řádky) na pozadí (sloupce)</caption><thead><tr><th scope="col">Text / pozadí</th><th scope="col">Papír</th><th scope="col">Kámen</th><th scope="col">Pískovec</th><th scope="col">Inkoust</th></tr></thead><tbody><tr><th scope="row">Inkoust</th><td style="background:var(--c-papir);color:var(--c-inkoust)"><b>Aa</b><span>18,4 : 1 · AA</span></td><td style="background:var(--c-kamen);color:var(--c-inkoust)"><b>Aa</b><span>16,5 : 1 · AA</span></td><td style="background:var(--c-piskovec);color:var(--c-inkoust)"><b>Aa</b><span>14,9 : 1 · AA</span></td><td class="no"><span>nepoužívat</span></td></tr><tr><th scope="row">Grafit</th><td style="background:var(--c-papir);color:var(--c-grafit)"><b>Aa</b><span>7,8 : 1 · AA</span></td><td style="background:var(--c-kamen);color:var(--c-grafit)"><b>Aa</b><span>7,0 : 1 · AA</span></td><td style="background:var(--c-piskovec);color:var(--c-grafit)"><b>Aa</b><span>6,3 : 1 · AA</span></td><td class="no"><span>nepoužívat</span></td></tr><tr><th scope="row">Šedá</th><td style="background:var(--c-papir);color:var(--c-seda)"><b>Aa</b><span>5,4 : 1 · AA</span></td><td style="background:var(--c-kamen);color:var(--c-seda)"><b>Aa</b><span>4,9 : 1 · AA</span></td><td class="no"><span>nepoužívat</span></td><td class="no"><span>nepoužívat</span></td></tr><tr><th scope="row">Rez</th><td style="background:var(--c-papir);color:var(--c-rez)"><b>Aa</b><span>7,2 : 1 · AA</span></td><td style="background:var(--c-kamen);color:var(--c-rez)"><b>Aa</b><span>6,5 : 1 · AA</span></td><td style="background:var(--c-piskovec);color:var(--c-rez)"><b>Aa</b><span>5,8 : 1 · AA</span></td><td class="no"><span>nepoužívat</span></td></tr><tr><th scope="row">Papír</th><td class="no"><span>nepoužívat</span></td><td class="no"><span>nepoužívat</span></td><td class="no"><span>nepoužívat</span></td><td style="background:var(--c-inkoust);color:var(--c-papir)"><b>Aa</b><span>18,4 : 1 · AA</span></td></tr></tbody></table></div>
-
-  <h3 class="g-sub">Poměr barev na ploše</h3>
-  <div class="g-ratio" role="img" aria-label="Poměr: 70 % papír a kámen, 20 % inkoust, 5 % pískovec, nejvýše 5 % rez">
-    <div class="r1">70 %</div><div class="r2">20 %</div><div class="r3">5</div><div class="r4">5</div>
-  </div>
-  <div class="g-ratio-l"><span>Papír a kámen, asi 70 %</span><span>Inkoust, asi 20 %</span><span>Pískovec, asi 5 %</span><span>Rez, nejvýše 5 %</span></div>
-  <p class="small" style="margin-top:20px">Rez je akcent, nikdy plocha tlačítka. Hlavní tlačítko je vždy inkoustové a stav nikdy nesdělujeme jen barvou.</p>
-</section>
-
-<!-- 04 -->
-<section class="g-s paper" id="pismo" aria-labelledby="h-pismo">
-  <div class="g-head"><span class="g-num">04</span><h2 id="h-pismo">Písmo</h2>
-    <p class="lead">Dvě písma s jasnými rolemi: Newsreader nese nadpisy a hlas značky, Figtree text a ovládací prvky. Jost patří jen logu.</p></div>
-  <div class="g-spec">
-    <div class="g-card nr"><p class="nm">Newsreader · nadpisy · řez 560–600</p><div class="g-big" aria-hidden="true">Aa</div>
-      <p class="pan">Příliš žluťoučký kůň úpěl ďábelské ódy. ŘŽŠČŮĚŇŤĎ</p>
-      <p class="num">Byt 3+kk, Poruba, 6 490 000 Kč · 84 m² · +420 778 033 655</p></div>
-    <div class="g-card fg"><p class="nm">Figtree · text a UI · řez 400–650</p><div class="g-big" aria-hidden="true">Aa</div>
-      <p class="pan">Příliš žluťoučký kůň úpěl ďábelské ódy. ŘŽŠČŮĚŇŤĎ</p>
-      <p class="num">Byt 3+kk, Poruba, 6 490 000 Kč · 84 m² · +420 778 033 655</p></div>
-  </div>
-  <p style="margin-top:28px;max-width:70ch">Figtree má velkou výšku písmen a otevřené tvary, a tak se i v 18 px čte pohodlně. Newsreader dává nadpisům klidný, vyšší charakter. Obě písma mají licenci OFL (SIL Open Font License), plnou českou diakritiku a jsou hostovaná přímo na webu, nic se nenačítá z cizích serverů.</p>
-
-  <h3 class="g-sub">Typografická škála</h3>
-  <div class="g-scale">
-    <div class="g-row"><div class="s-display">Vyšší standard</div><div class="meta"><b>Display</b> · Newsreader 560, 44–80 px, řádkování 1,04</div></div>
-    <div class="g-row"><div class="s-h2">Nadpis sekce</div><div class="meta"><b>H2</b> · Newsreader 560, 34–56 px, řádkování 1,08</div></div>
-    <div class="g-row"><div class="s-h3">Podnadpis a název karty</div><div class="meta"><b>H3</b> · Newsreader 600, 22–26 px, řádkování 1,2</div></div>
-    <div class="g-row"><div class="s-lead">Úvodní odstavec, který shrnuje, o čem sekce je.</div><div class="meta"><b>Lead</b> · Figtree 400, 18–21 px, řádkování 1,55</div></div>
-    <div class="g-row"><div class="s-body">Běžný text. Prodej vedu osobně od ocenění po předání klíčů.</div><div class="meta"><b>Text 18</b> · Figtree 400, 18 px (mobil 17), řádkování 1,65</div></div>
-    <div class="g-row"><div class="s-ui">Domluvit prohlídku</div><div class="meta"><b>UI 16</b> · Figtree 600, 16 px, tlačítka a pole</div></div>
-    <div class="g-row"><div class="s-small">Popisek a poznámka pod fotografií</div><div class="meta"><b>Malé 14</b> · Figtree 500, 14 px</div></div>
-    <div class="g-row"><div class="s-label">Realitní kancelář · Ostrava</div><div class="meta"><b>Eyebrow 13</b> · Figtree 650, verzálky, prostrkání 0,12 em, barva rez</div></div>
-  </div>
-</section>
-
-<!-- 05 -->
-<section class="g-s stone" id="prvky" aria-labelledby="h-prvky">
-  <div class="g-head"><span class="g-num">05</span><h2 id="h-prvky">Tlačítka a formuláře</h2>
-    <p class="lead">Plné tlačítko je jedno a vždy inkoustové. Obrys a odkaz jsou vedlejší volby. Každý stav je viditelný i bez barvy.</p></div>
-  <div class="g-card">
-    <div class="g-states">
-      <span class="h"></span><span class="h">Výchozí</span><span class="h">Hover</span><span class="h">Fokus</span><span class="h">Disabled</span>
-      <span class="rl row1">Plné</span>
-      <button class="btn btn--p" type="button">Ocenění zdarma</button><button class="btn btn--p is-hover" type="button" tabindex="-1">Ocenění zdarma</button><button class="btn btn--p is-focus" type="button" tabindex="-1">Ocenění zdarma</button><button class="btn btn--p is-dis" type="button" disabled>Ocenění zdarma</button>
-      <span class="rl">Obrys</span>
-      <button class="btn btn--o" type="button">Zavolat</button><button class="btn btn--o is-hover" type="button" tabindex="-1">Zavolat</button><button class="btn btn--o is-focus" type="button" tabindex="-1">Zavolat</button><button class="btn btn--o is-dis" type="button" disabled>Zavolat</button>
-      <span class="rl">Odkaz</span>
-      <a class="btn btn--l" href="#prvky">Více o postupu</a><a class="btn btn--l is-hover" href="#prvky" tabindex="-1">Více o postupu</a><a class="btn btn--l is-focus" href="#prvky" tabindex="-1">Více o postupu</a><span class="btn btn--l is-dis" aria-disabled="true">Více o postupu</span>
-    </div>
-    <p class="g-cap">Focus je vždy tříbodový kroužek v rezu s odstupem. Disabled je pískovcový a nese i jiný tvar textu, nespoléhá jen na barvu.</p>
-  </div>
-
-  <h3 class="g-sub">Pole, výběr, chyba, souhlas</h3>
-  <div class="g-card">
-    <div class="g-forms">
-      <label class="fld"><span>Jméno a příjmení</span><input class="inp" type="text" placeholder="Jana Nováková"></label>
-      <label class="fld"><span>Typ nemovitosti</span><select class="inp sel"><option>Byt</option><option>Dům</option><option>Vila</option><option>Chalupa</option></select></label>
-      <label class="fld"><span>Telefon (stav fokus)</span><input class="inp is-focus" type="tel" value="+420 778 033 655"></label>
-      <div class="fld"><label for="g-err"><span style="margin-bottom:8px;display:block;font:600 var(--t-small)/1.3 var(--f-text)">E-mail (stav chyba)</span></label><input id="g-err" class="inp is-err" type="email" value="jana@seznam" aria-invalid="true" aria-describedby="g-err-t"><div class="err" id="g-err-t"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 6v5M10 14h.01"/></svg>Chybí doména, například jana@seznam.cz.</div></div>
-      <label class="chk" style="grid-column:1/-1"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3L13 4.5"/></svg></i><span>Souhlasím se zpracováním osobních údajů za účelem domluvení schůzky. Souhlas mohu kdykoliv odvolat.</span></label>
-    </div>
-    <p class="g-cap">Pole jsou pískovcová s ohraničením 3,7 : 1. Chyba má vždy ikonu a text, ne jen červenou.</p>
-  </div>
-</section>
-
-<!-- 06 -->
-<section class="g-s paper" id="ikony" aria-labelledby="h-ikony">
-  <div class="g-head"><span class="g-num">06</span><h2 id="h-ikony">Ikony</h2>
-    <p class="lead">Jedna rodina: mřížka 32, tah 1,5, rovné konce a rohy. Ploché střechy opakují tvar značky.</p></div>
-  <ul class="g-ic">
-    <li><div class="g-grid32"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 28V5h18v23M4 28h24"/><path d="M11 9h3M18 9h3M11 14h3M18 14h3M11 19h3M18 19h3M14 28v-4h4v4"/></svg></div><b>Byt</b><span>mřížka 32 · tah 1,5</span></li>
-    <li><div class="g-grid32"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10M7 13v15h18V13M4 28h24"/><path d="M13 28v-7h6v7"/></svg></div><b>Dům</b><span>mřížka 32 · tah 1,5</span></li>
-    <li><div class="g-grid32"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12h26M6 12v16M4 28h24"/><path d="M10 16h16v12M14 16v12M20 16v12"/></svg></div><b>Vila</b><span>mřížka 32 · tah 1,5</span></li>
-    <li><div class="g-grid32"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18 16 4l13 14M7 14v14h18V14M4 28h24"/><path d="M13 28v-6h6v6M16 11v3"/></svg></div><b>Chalupa</b><span>mřížka 32 · tah 1,5</span></li>
-  </ul>
-  <h3 class="g-sub">Ikony ovládání</h3>
-  <ul class="g-ic g-ic3">
-    <li><div class="g-grid32"><svg viewBox="0 0 32 32" aria-hidden="true"><g transform="scale(1.6)" stroke-width=".9375"><path d="M5.5 3h2.6l1.3 3.6-1.8 1.2a9 9 0 0 0 4.6 4.6l1.2-1.8 3.6 1.3v2.6A1.6 1.6 0 0 1 15.4 16 12.5 12.5 0 0 1 4 4.6 1.6 1.6 0 0 1 5.5 3z"/></g></svg></div><b>Telefon</b></li>
-    <li><div class="g-grid32"><svg viewBox="0 0 32 32" aria-hidden="true"><g transform="scale(1.6)" stroke-width=".9375"><rect x="3" y="5" width="14" height="10" rx="1.5"/><path d="m3.5 6 6.5 5 6.5-5"/></g></svg></div><b>E-mail</b></li>
-    <li><div class="g-grid32"><svg viewBox="0 0 32 32" aria-hidden="true"><g transform="scale(1.6)" stroke-width=".9375"><path d="M4 10h11M11 5l5 5-5 5"/></g></svg></div><b>Šipka</b></li>
-  </ul>
-  <p class="g-cap" style="margin-top:20px">V textu se ikony zobrazují od 18 px, vždy v inkoustu nebo v barvě okolního textu. Rez jen u ikon, které mají zdůraznit stav.</p>
-</section>
-
-<!-- 07 -->
-<section class="g-s stone" id="foto" aria-labelledby="h-foto">
-  <div class="g-head"><span class="g-num">07</span><h2 id="h-foto">Fotografie</h2>
-    <p class="lead">Denní světlo, skutečné prostory, čisté linie. Nemovitost má vypadat tak, jak ji lidé uvidí při prohlídce, jen v tom nejlepším světle.</p></div>
-  <div class="g-grid g-3" style="margin-bottom:32px">
-    <figure class="g-ph wide"><img src="assets/video/hero-v4.jpg" alt="Moderní vila za denního světla" width="1920" height="1080" loading="lazy"><figcaption><span class="y">Ano</span> Titulní motiv webu: celá nemovitost v krajině, denní světlo</figcaption></figure>
-    <figure class="g-ph"><img src="assets/img/byt-ostrava.jpg" alt="Byt v Ostravě, denní světlo" width="1200" height="900" loading="lazy"><figcaption><span class="y">Ano</span> Byt v Ostravě, srovnané svislice, denní světlo</figcaption></figure>
-    <figure class="g-ph"><img src="assets/img/novostavba.jpg" alt="Novostavba za denního světla" width="1200" height="900" loading="lazy"><figcaption><span class="y">Ano</span> Novostavba, skutečný prostor, čisté linie</figcaption></figure>
-  </div>
-  <h3 class="g-sub">Takhle ne</h3>
-  <div class="g-grid g-3 g-ne" style="margin-bottom:32px">
-    <figure class="g-ph"><img src="assets/img/interier-signature.jpg" alt="Tmavý interiér s večerním světlem" width="1200" height="900" loading="lazy"><figcaption><span class="n">Ne</span> Tmavý, zašuměný záběr: nemovitost působí těsně a nedůvěryhodně, ne jako při prohlídce</figcaption></figure>
-  </div>
-  <ul class="g-rules">
-    <li><h3>Světlo</h3><p><span class="y">Ano</span>Přirozené denní světlo, okna otevřená do prostoru, světlé teplé tóny.</p><p><span class="n">Ne</span>Blesk, přepálená okna, silné filtry, tmavé a zašuměné záběry.</p></li>
-    <li><h3>Prostor</h3><p><span class="y">Ano</span>Skutečný, uklizený prostor s měřítkem. Svislice rovně, výška oči.</p><p><span class="n">Ne</span>Ultraširoký objektiv, který zkresluje místnost, a cizí fotobanka.</p></li>
-    <li><h3>Kompozice</h3><p><span class="y">Ano</span>Čisté linie, klid, místo pro text. Lidé jen když to dává smysl.</p><p><span class="n">Ne</span>Přeplněné záběry, loga a cenovky přímo v obrázku, ruční ozdoby.</p></li>
-  </ul>
-</section>
-
-<!-- 08 -->
-<section class="g-s paper" id="ton" aria-labelledby="h-ton">
-  <div class="g-head"><span class="g-num">08</span><h2 id="h-ton">Tón řeči</h2>
-    <p class="lead">Mluví Simona, v první osobě a s vykáním. Věty jsou krátké, slibujeme jen to, co umíme doložit číslem.</p></div>
-  <div class="g-tone-w"><table class="g-tone">
-    <thead><tr><th scope="col">Píšeme</th><th scope="col">Nepíšeme</th></tr></thead>
-    <tbody>
-      <tr><td>Celý prodej vedu sama, od ocenění po předání klíčů.</td><td>Náš tým profesionálů se postará o vše.</td></tr>
-      <tr><td>Ocenění vám pošlu do 48 hodin.</td><td>Rychle a spolehlivě vyřídíme vaši poptávku.</td></tr>
-      <tr><td>Byt 3+kk v Porubě, 84 m², 6 490 000 Kč.</td><td>Nádherný byt v top lokalitě za skvělou cenu!</td></tr>
-      <tr><td>Zavolejte mi, domluvíme termín prohlídky.</td><td>Neváhejte nás kontaktovat, rádi vám pomůžeme.</td></tr>
-    </tbody></table></div>
-</section>
-
-<!-- 09 -->
-<section class="g-s stone" id="pouziti" aria-labelledby="h-pouziti">
-  <div class="g-head"><span class="g-num">09</span><h2 id="h-pouziti">Ukázka použití</h2>
-    <p class="lead">Všechna pravidla dohromady na dvou běžných věcech: na vizitce a na kartě nemovitosti.</p></div>
-  <h3 class="g-sub" style="margin-top:0">Vizitka, 85 × 55 mm, černobílá</h3>
-  <div class="g-card-biz">
-    <div class="biz f" role="img" aria-label="Vizitka, přední strana: wordmark a claim">
-      <svg class="wm" viewBox="0 0 236 44" aria-hidden="true"><use href="#wm"/></svg>
-      <p class="tg">Real estate for a higher standard<span class="dot">.</span></p>
-    </div>
-    <div class="biz b" role="img" aria-label="Vizitka, zadní strana: Ing. Simona Svobodová, kontakty">
-      <div><p class="nm">Ing. Simona Svobodová</p><p class="ro">Realitní makléřka</p></div>
-      <p class="ct"><span>+420 778 033 655</span><span>simona@svobodovagroup.cz</span><span>Ostrava a okolí</span></p>
+<section class="g-s alt" id="hero">
+  <div class="g-in">
+    <div class="g-head"><p class="eyebrow">Hero</p><h2>Co je první dojem?</h2><p>Fotka nebo video přes celé pozadí, vlevo slib na bílém přechodu, vpravo ostrý motiv. Panel hledání přesahuje spodní hranu.</p></div>
+    <div class="g-hero">
+      <img src="assets/video/hero-v5.jpg" alt="" width="2400" height="1350" loading="lazy">
+      <div><h3>Prodáváte nemovitost?<span>Prodám ji za nejlepší cenu.</span></h3><div class="g-row" style="margin-top:22px"><a class="btn btn--p" href="#hero">Chci ocenit nemovitost →</a></div></div>
+      <span class="g-brush" aria-hidden="true">Prodej · Pronájem · Ocenění</span>
     </div>
   </div>
+</section>
 
-  <h3 class="g-sub">Karta nemovitosti</h3>
-  <div class="g-prop">
-    <article class="pc" aria-label="Ukázka karty nemovitosti">
-      <img src="assets/img/byt-ostrava.jpg" alt="Byt 3+kk v Porubě" width="840" height="630" loading="lazy">
-      <div class="bd"><p class="tp">Byt · Prodej</p><h3>Byt 3+kk s lodžií</h3><p class="lo">Ostrava-Poruba</p>
-        <p class="pr">6 490 000 Kč</p><p class="pa">84 m² · 3+kk · 5. patro</p>
-        <a class="btn btn--p" href="#pouziti">Domluvit prohlídku <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></div>
-    </article>
-    <div>
-      <ul class="g-facts">
-        <li><span>Podklad karty</span><b>bílá na kameni</b></li>
-        <li><span>Typ nemovitosti</span><b>eyebrow v rezu</b></li>
-        <li><span>Název</span><b>Newsreader 600</b></li>
-        <li><span>Cena a údaje</span><b>Figtree 650, tabulární číslice</b></li>
-        <li><span>Tlačítko</span><b>inkoust, plné</b></li>
-      </ul>
-      <p class="small" style="margin-top:14px">Cenu vždy uvádíme celým číslem s mezerou jako oddělovačem tisíců a značkou Kč.</p>
-    </div>
+<section class="g-s">
+  <div class="g-in">
+    <div class="g-head"><p class="eyebrow">Zásady</p><h2>Čemu se vyhnout?</h2></div>
+    <ul class="g-no" style="max-width:640px">
+      <li>Serifové „luxusní“ nadpisy a stažené verzálky.</li>
+      <li>Zlatá, rezavá a druhý akcent vedle zelené.</li>
+      <li>Tmavé celoplošné video s textem přes něj.</li>
+      <li>Vymyšlené recenze. Citát smí být jen označený jako ukázka.</li>
+    </ul>
   </div>
 </section>
 </main>
-
-<footer class="g-foot">
-  <div>
-    <div><svg viewBox="0 0 236 44" role="img" aria-label="SVOBODOVA. GROUP"><use href="#wm"/></svg>
-    <p>Brand manuál 1.0, prosinec 2026. Návrh Le Artist ke schválení klientkou. Tokeny a písma: <a href="assets/css/tokens-v4.css">tokens-v4.css</a>.</p></div>
-    <div class="st">Real estate for a higher standard.</div>
-  </div>
-</footer>
+<footer class="g-foot"><div class="g-in">SVOBODOVA. GROUP · brand manuál v5 · zpracoval Le Artist · návrh ke schválení</div></footer>
 </body>
 </html>

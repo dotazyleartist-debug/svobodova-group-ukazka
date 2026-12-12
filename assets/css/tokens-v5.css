@@ -1,0 +1,63 @@
+/* SVOBODOVA. GROUP – brand tokeny v5 (Le Artist, 2026-12-12). Zdroj pravdy pro web i brand-guide.html.
+   Písma lokálně, OFL: Space Grotesk (nadpisy, čísla), Plus Jakarta Sans (text a UI) v fonts-v5.css; Jost jen wordmark.
+   Jazyk podle Markova vzoru le-artist.cz: bílá, černý text, jediný sytý akcent (lahvová zelená) na podtitul, zatržítka, tlačítko a štětec. */
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/jost-latin.woff2") format("woff2"); unicode-range: U+0000-00FF; }
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/jost-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F; }
+
+:root {
+  /* Primitivy: černá a bílá z vizitky + jeden akcent */
+  --c-cerna: #111111;      /* brand: černá vizitky (text, tmavé plochy) */
+  --c-bila: #ffffff;       /* brand: bílá vizitky (plátno) */
+  --c-plocha: #f5f5f3;     /* střídání sekcí */
+  --c-linka: #e6e6e3;      /* dělicí linky, okraje karet */
+  --c-seda: #6b6b6b;       /* sekundární text (5,3:1 na bílé) */
+  --c-seda-ui: #8c8c88;    /* hranice polí (3,4:1 na bílé) */
+  --c-zelena: #1d6b4f;     /* AKCENT: lahvová zelená (6,3:1 na bílé) */
+  --c-zelena-tm: #155a41;  /* hover akcentu */
+  --c-zelena-sv: #e9f1ed;  /* jemný podklad akcentu (vybraný stav) */
+
+  /* Sémantika */
+  --canvas: var(--c-bila);
+  --surface-1: var(--c-plocha);
+  --surface-inverse: var(--c-cerna);
+  --text: var(--c-cerna);
+  --text-2: #4a4a4a;
+  --text-3: var(--c-seda);
+  --text-inverse: var(--c-bila);
+  --accent: var(--c-zelena);
+  --accent-hover: var(--c-zelena-tm);
+  --accent-soft: var(--c-zelena-sv);
+  --action: var(--c-zelena);
+  --action-hover: var(--c-zelena-tm);
+  --on-action: var(--c-bila);
+  --link: var(--c-cerna);
+  --border: var(--c-linka);
+  --border-ui: var(--c-seda-ui);
+  --focus: var(--c-zelena);
+  --error: #b3261e;
+  --scrim: rgba(17, 17, 17, .55);
+
+  /* Písmo */
+  --f-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-text: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --f-wordmark: "Jost", Futura, "Century Gothic", sans-serif;
+  /* Škála podle vzoru (desktop → mobil přes clamp) */
+  --t-display: clamp(40px, 4.45vw, 64px);  /* H1 Space Grotesk 700, lh 1.04, ls -.02em */
+  --t-sub: clamp(24px, 2.25vw, 32px);      /* podtitul v akcentu, 700, lh 1.15 */
+  --t-h2: clamp(32px, 3.2vw, 46px);        /* Space Grotesk 700, lh 1.08 */
+  --t-h3: clamp(20px, 1.6vw, 22px);        /* Space Grotesk 600, lh 1.25 */
+  --t-lead: 18px;                           /* Jakarta 400, lh 28px */
+  --t-body: 17px;                           /* Jakarta 400, lh 1.65 */
+  --t-ui: 15px;                             /* Jakarta 700 tlačítka, 600 odkazy */
+  --t-small: 14px;
+  --t-label: 12px;                          /* mono verzálky .18em: jen štětcový štítek */
+
+  /* Rozměry */
+  --max: 1280px;
+  --gut: clamp(20px, 4vw, 64px);
+  --r-btn: 5px; --r: 8px; --r-card: 14px;
+  --shadow-1: 0 1px 2px rgba(17,17,17,.05), 0 10px 28px -14px rgba(17,17,17,.16);
+  --shadow-2: 0 2px 6px rgba(17,17,17,.05), 0 28px 64px -26px rgba(17,17,17,.26);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
