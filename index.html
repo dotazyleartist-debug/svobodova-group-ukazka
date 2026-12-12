@@ -5,51 +5,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kolik stojí váš byt v Ostravě? Ocenění nemovitosti | Svobodová Group</title>
 <meta name="description" content="Nastavte typ, čtvrť, plochu a stav a hned uvidíte orientační cenu své nemovitosti v Ostravě. Přesné ocenění z prodejů v katastru doloží Simona Svobodová.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/v8.css">
+<link rel="stylesheet" href="assets/css/v9.css">
 </head>
 <body>
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
 
 <header class="hdr" id="hlavicka">
-  <div class="wrap hdr-in">
-    <a class="logo" href="#top" aria-label="Svobodova Group, domů">SVOBODOVA<span class="dot">.</span> GROUP</a>
-    <nav class="nav" id="nav" aria-label="Hlavní menu">
-      <a href="#oceneni" aria-current="page">Ocenění</a>
-      <a href="#jak-prodavam">Jak prodávám</a>
-      <a href="#nabidka">Nabídka</a>
-      <a href="#o-mne">O mně</a>
-      <a href="#kontakt">Kontakt</a>
-      <a class="nav-tel" href="tel:+420778033655">+420 778 033 655</a>
-    </nav>
-    <a class="hdr-tel" href="tel:+420778033655">+420 778 033 655</a>
-    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Otevřít menu"><span></span><span></span></button>
+  <div class="wrap">
+    <div class="hdr-in">
+      <a class="logo" href="#top" aria-label="Svobodova Group, domů">SVOBODOVA<span class="dot">.</span> GROUP</a>
+      <p class="hdr-st"><i aria-hidden="true"></i>Volám zpět do 1 h · <a href="tel:+420778033655">+420 778 033 655</a></p>
+      <nav class="nav" id="nav" aria-label="Hlavní menu">
+        <a href="#jak-prodavam">Jak prodávám</a>
+        <a href="#nabidka">Nabídka</a>
+        <a href="#o-mne">O mně</a>
+        <a href="#kontakt">Kontakt</a>
+        <a class="nav-tel" href="tel:+420778033655">+420 778 033 655</a>
+      </nav>
+      <a class="btn btn-a hdr-cta" href="#oceneni" data-start>Ocenit byt <span aria-hidden="true">→</span></a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Otevřít menu"><span></span><span></span></button>
+    </div>
   </div>
 </header>
 
 <main id="obsah">
 <section class="hero" id="oceneni">
+  <picture class="hero-bg">
+    <source media="(max-width:767px)" srcset="assets/img/ostrava-poruba-m.jpg">
+    <img src="assets/img/ostrava-poruba-1280.jpg" srcset="assets/img/ostrava-poruba-1280.jpg 1280w, assets/img/ostrava-poruba-2000.jpg 2000w" sizes="100vw" alt="Obytné domy se sloupy a balkony na Hlavní třídě v Ostravě-Porubě za soumraku" width="2000" height="1332" fetchpriority="high">
+  </picture>
+  <p class="photo-credit">Ostrava-Poruba, Hlavní třída · foto Aktron, <a href="https://commons.wikimedia.org/wiki/File:Ostrava,_Poruba,_Hlavn%C3%AD_t%C5%99%C3%ADda_pozd%C4%9B_odpoledne.jpg" target="_blank" rel="noopener">CC BY 3.0</a></p>
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-l">
-        <p class="eyebrow">Ocenění nemovitosti · Ostrava</p>
-        <h1>Kolik stojí váš <em class="tw" data-type-word>byt</em> v Ostravě<span class="q">?</span></h1>
-        <p class="lead">Nastavte čtyři věci a hned uvidíte orientační cenu. Přesnou vám doložím z prodejů v katastru.</p>
-        <button class="btn btn-b hero-cta" type="button" id="wiz-open">Ocenit byt za 30 s</button>
-        <p class="facts">Bez registrace · Bez závazku · Přesně do 48 h</p>
-        <p class="sign"><img src="assets/img/simona.jpg" alt="Ing. Simona Svobodová" width="40" height="40"><span>Ing. Simona Svobodová <small>ilustrační foto</small></span></p>
+        <p class="sign"><img src="assets/img/simona.jpg" alt="" width="44" height="44"><span><b>Ing. Simona Svobodová</b> realitní makléřka v Ostravě</span></p>
+        <h1>Kolik stojí váš <span class="hl"><span class="tw" data-type-word>byt</span></span> v&nbsp;Ostravě?</h1>
+        <p class="lead">Řeknu vám to rovnou, ne až po podpisu. Orientační cenu vidíte hned, přesnou z&nbsp;prodejů v&nbsp;katastru do 48&nbsp;h.</p>
+        <div class="hero-btns">
+          <button class="btn btn-a btn-xl hero-cta-d" type="button" data-open-form>Ocenit byt zdarma <span aria-hidden="true">→</span></button>
+          <button class="btn btn-a btn-xl hero-cta" type="button" id="wiz-open">Ocenit byt za 30 s <span aria-hidden="true">→</span></button>
+          <a class="btn btn-o btn-xl" href="tel:+420778033655"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>778 033 655</a>
+        </div>
+        <ul class="ticks">
+          <li>Bez registrace</li>
+          <li>Provize jen z&nbsp;prodeje <span class="demo">DEMO, potvrdit</span></li>
+          <li>Ostrava je můj domov</li>
+        </ul>
       </div>
 
       <div class="hero-r">
-        <div class="hero-photo">
-          <img src="assets/img/ostrava-hero.jpg" alt="Dolní Vítkovice v Ostravě za slunečného dne" width="1500" height="1200" fetchpriority="high">
-          <p class="photo-credit">Foto: Czech Tea · <a href="https://commons.wikimedia.org/wiki/File:Doln%C3%AD_Oblast_V%C3%ADtkovice_2024.jpg" target="_blank" rel="noopener">CC BY 4.0</a></p>
-        </div>
-
         <div class="card" id="nastroj">
+          <div class="card-h">
+            <span class="card-av" aria-hidden="true">S<span class="dot">.</span></span>
+            <p><b>Odhad ceny, živě</b><span>změňte cokoli a číslo se přepočítá</span></p>
+            <span class="card-tag">DEMO, potvrdit</span>
+          </div>
           <div class="q-row">
             <span class="q-l" id="l-typ">Typ</span>
             <div class="q-c"><div class="seg" id="seg" style="--i:0" role="radiogroup" aria-labelledby="l-typ">
@@ -116,17 +130,17 @@
           </div>
 
           <div class="res" id="res">
-            <p class="res-tag">Orientační odhad · DEMO data</p>
+            <p class="res-tag">Orientační cena</p>
             <p class="res-range" id="res-range"><span class="n" id="lo">0</span><span class="n" id="hi">0</span></p>
             <p class="sr-only" id="live" aria-live="polite"></p>
-            <p class="res-m2">≈ <b id="m2">0</b> Kč/m²</p>
+            <div class="res-row"><p class="res-m2">≈ <b id="m2">0</b> Kč/m²</p><svg class="spark" id="spark" viewBox="0 0 120 36" aria-hidden="true"></svg></div>
             <div class="res-foot">
               <div class="axis">
                 <div class="axis-line"><i class="axis-dot" id="axis-dot"></i></div>
                 <div class="axis-lab"><span>levnější</span><span>dražší</span></div>
                 <p class="axis-cap" id="axis-cap"></p>
               </div>
-              <button class="btn btn-b btn-cta" type="button" data-open-form>Chci přesné ocenění</button>
+              <button class="btn btn-a btn-cta" type="button" data-open-form>Chci přesné ocenění <span aria-hidden="true">→</span></button><button class="btn btn-a btn-cta card-wiz" type="button" data-wiz>Ocenit můj byt za 30 s <span aria-hidden="true">→</span></button>
             </div>
           </div>
         </div>
@@ -343,6 +357,8 @@
 </section>
 </main>
 
+<div class="mbar" aria-label="Rychlé akce"><button class="btn btn-a" type="button" data-wiz>Ocenit byt</button><a class="btn btn-o" href="tel:+420778033655">Zavolat</a></div>
+
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr-top">
@@ -429,6 +445,6 @@
   </div>
 </dialog>
 
-<script src="assets/js/v8.js"></script>
+<script src="assets/js/v9.js"></script>
 </body>
 </html>

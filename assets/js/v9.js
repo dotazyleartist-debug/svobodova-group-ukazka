@@ -145,6 +145,13 @@
       html += '<li><div>' + disp[i] + ', ' + fmt(m2) + ' m²<span style="display:block">' + D[st.id][0].split(' ')[0] + ', ' + STREETS[(idx + i) % STREETS.length] + ' · ' + MONTHS[i] + '</span></div><b>' + fmt(pr) + ' Kč</b></li>';
     }
     $('#sales').innerHTML = html;
+    // minigraf v kartě: vývoj Kč/m² v obvodu (DEMO)
+    var sp = $('#spark');
+    if (sp) {
+      var pts = YEARS.map(function (y, i) { return (i * 116 / (YEARS.length - 1) + 2).toFixed(1) + ',' + (32 - (y[1] - 0.7) / 0.3 * 26).toFixed(1); });
+      var last = pts[pts.length - 1].split(',');
+      sp.innerHTML = '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#2F4BFF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="' + last[0] + '" cy="' + last[1] + '" r="3.5" fill="#2F4BFF"/>';
+    }
     // mobilní výsledek: krátce „co je za číslem“
     var tr = Math.round((YEARS[YEARS.length - 1][1] / YEARS[0][1] - 1) * 100);
     var m0 = Math.round(st.area * vm[0]);
@@ -595,4 +602,14 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(par); } }, { passive: true });
   window.addEventListener('resize', par);
   par();
+})();
+
+/* v9: spodní lišta na mobilu + tlačítka průvodce */
+(function () {
+  var w = document.getElementById('wiz-open');
+  document.querySelectorAll('[data-wiz]').forEach(function (x) { x.addEventListener('click', function () { if (w) w.click(); }); });
+  var bar = document.querySelector('.mbar'), t = document.querySelector('.hero-btns');
+  if (!bar || !t) return;
+  if (!('IntersectionObserver' in window)) { bar.classList.add('on'); return; }
+  new IntersectionObserver(function (e) { bar.classList.toggle('on', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(t);
 })();
