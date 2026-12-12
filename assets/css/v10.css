@@ -822,3 +822,49 @@ h1{font:800 clamp(56px,5.9vw,96px)/.98 var(--head);letter-spacing:-.04em;color:#
   .qa-l details p{padding-right:0;font-size:17px}
   .about-tel{width:100%;justify-content:center}
 }
+/* v10 kolo 2: teplejší a světlejší hero, kobalt jen jemně; odhad v první obrazovce na mobilu */
+.hero-bg img{filter:brightness(1.38) saturate(.95) sepia(.22) hue-rotate(-6deg)}
+.hero-bg::after{background:linear-gradient(270deg,rgba(47,75,255,.1) 0%,rgba(47,75,255,0) 40%),linear-gradient(90deg,rgba(20,16,12,.84) 0%,rgba(20,16,12,.56) 48%,rgba(20,16,12,.26) 100%)}
+.hero-est{display:none}
+@media (max-width:767px){
+  .hero-bg::after{background:linear-gradient(180deg,rgba(20,16,12,.5) 0%,rgba(20,16,12,.62) 55%,var(--ink) 100%)}
+  .hero-est{display:flex;flex-direction:column;gap:4px;margin:0 0 4px;padding:14px 18px;border-radius:16px;background:#fff;color:var(--ink)}
+  .hero-est span{font-size:14px;font-weight:600;color:var(--muted)}
+  .hero-est b{font:800 32px/1.05 var(--head);letter-spacing:-.03em;font-variant-numeric:tabular-nums lining-nums}
+}
+@media (max-width:767px){ .hero-est + .hero-cta{margin-top:0} }
+/* v10 kolo 2: jeden pruh „Ukázka návrhu“ místo štítků DEMO */
+.ukazka{margin:0;height:32px;display:flex;align-items:center;justify-content:center;padding:0 16px;background:var(--ink);color:rgba(255,255,255,.72);font-size:13px;font-weight:500;text-align:center;border-bottom:1px solid rgba(255,255,255,.08)}
+.hdr{top:48px;transition:top .2s}
+.bar-off .hdr{top:16px}
+@media (max-width:767px){ .ukazka{font-size:12px;height:auto;min-height:32px;padding:6px 16px} }
+/* v10 kolo 2: za číslem – čitelné číslo v kartě, kratší graf, čísla místo slov */
+.zc-c{color:var(--ink)}
+.zc .chart{flex:1;min-height:150px;height:auto}
+.sales .sale-h b{align-self:flex-start;white-space:normal}
+.zc-why b{font-variant-numeric:tabular-nums lining-nums}
+.zc-src{margin:24px 0 0;font-size:14px;color:rgba(255,255,255,.6)}
+/* v10 kolo 2: Co dostanete – 4 velké karty s čísly, 2 sliby v řádku */
+.sl-h{position:static;max-width:820px;margin-bottom:56px}
+.sl-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none}
+.sl-k li{display:flex;flex-direction:column;background:var(--surface);border-radius:24px;padding:32px 28px 30px}
+.sl-n{margin:0;font:800 clamp(56px,5.6vw,88px)/.95 var(--head);letter-spacing:-.045em;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.sl-k h3{margin:8px 0 20px;font:800 24px/1.15 var(--head);letter-spacing:-.02em;color:var(--accent)}
+.sl-k p:not(.sl-n){margin:0;font-size:17px;line-height:1.5;color:var(--muted)}
+.sl-r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:20px 0 0;padding:0;list-style:none}
+.sl-r li{display:flex;align-items:baseline;gap:16px;padding:22px 28px;border:1px solid var(--line);border-radius:20px}
+.sl-r h3{flex:none;margin:0;font:800 20px/1.2 var(--head);letter-spacing:-.02em}
+.sl-r p{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
+@media (max-width:1100px){ .sl-k{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:767px){
+  .sl-k,.sl-r{grid-template-columns:1fr;gap:14px}
+  .sl-k li{padding:26px 22px}
+  .sl-n{font-size:64px}
+  .sl-k h3{margin-bottom:14px}
+  .sl-r li{flex-direction:column;gap:6px;padding:20px 22px}
+}
+@media (max-width:767px){
+  .ukazka{font-size:11.5px;height:32px;padding:0 10px;white-space:nowrap}
+  .hdr{top:42px}
+  .bar-off .hdr{top:10px}
+}

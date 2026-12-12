@@ -119,15 +119,17 @@
     var c = calc(), t = TYPES[st.type];
     vDesk.set(c, t, firstRender); vWiz.set(c, t, firstRender); firstRender = false;
     $('#w-sum').textContent = shortSum();
+    if ($('#hero-est-v')) { $('#hero-est-v').textContent = rangeText(c.lo, c.hi); $('#hero-est-l').textContent = shortSum() + (st.type === 'pozemek' ? '' : ' stav'); }
     $('#zc-ctx').textContent = t.pl + ' ' + D[st.id][1];
     // graf (klidný, sekce #za-cislem)
     var ch = $('#chart');
     if (!ch.children.length) {
       YEARS.forEach(function () { ch.insertAdjacentHTML('beforeend', '<div class="bar"><span></span><i></i><span class="bar-y"></span></div>'); });
     }
+    var hMax = Math.max(90, Math.min(260, ch.clientHeight - 56));
     $$('.bar', ch).forEach(function (b, i) {
       var v = c.base * YEARS[i][1] * (c.ppm / c.base);
-      var h = 12 + (YEARS[i][1] - 0.7) / 0.3 * 90;
+      var h = 12 + (YEARS[i][1] - 0.7) / 0.3 * hMax;
       b.children[0].textContent = (v >= 10000 ? Math.round(v / 1000) + ' k' : fmt(Math.round(v / 10) * 10));
       b.children[1].style.height = h + 'px';
       b.children[2].textContent = YEARS[i][0];
@@ -149,6 +151,11 @@
         '<dl class="sale-s"><div><dt>Kč/m²</dt><dd>' + fmt(Math.round(pr / m2 / 10) * 10) + '</dd></div><div><dt>Prodáno za</dt><dd>' + dn + ' dní</dd></div><div><dt>Proti nabídce</dt><dd>' + gtxt + '</dd></div></dl></li>';
     }
     $('#sales').innerHTML = html;
+    if ($('#zw-dny')) {
+      var dAvg = Math.round((DAYS[0] + DAYS[1]) / 2 + (idx % 5) * 3), gAvg = (GAP[0] + GAP[1]) / 2 - (idx % 3) * .3;
+      $('#zw-dny').textContent = dAvg + ' dní';
+      $('#zw-rozdil').textContent = '−' + Math.abs(gAvg).toFixed(1).replace('.', ',') + ' %';
+    }
     var trz = Math.round((YEARS[YEARS.length - 1][1] / YEARS[0][1] - 1) * 100);
     if ($('#zc-ppm')) { $('#zc-ppm').textContent = fmt(Math.round(c.ppm / 100) * 100); $('#zc-tr').textContent = '+' + trz + ' % od ' + YEARS[0][0]; $('#zc-obv').textContent = D[st.id][0]; }
     // minigraf v kartě: vývoj Kč/m² v obvodu (DEMO)
@@ -618,4 +625,11 @@
   if (!bar || !t) return;
   if (!('IntersectionObserver' in window)) { bar.classList.add('on'); return; }
   new IntersectionObserver(function (e) { bar.classList.toggle('on', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(t);
+})();
+
+/* v10 kolo 2: pruh „Ukázka návrhu“ nahoře; po odscrollování hlavička zpět k hornímu okraji */
+(function () {
+  var u = document.getElementById('ukazka');
+  if (!u || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (e) { document.documentElement.classList.toggle('bar-off', !e[0].isIntersecting); }).observe(u);
 })();
