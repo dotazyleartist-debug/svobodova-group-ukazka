@@ -1,4 +1,4 @@
-// SVOBODOVA. GROUP – ukázka v3 (Le Artist, 2026-12-12). Generuje index.html (A), verze-b.html (B), verze-c.html (C).
+// SVOBODOVA. GROUP – ukázka v4, světlá prémiová (Le Artist, 2026-12-12). Generuje index.html.
 // Spuštění: node src/build.mjs . Podklad směru: ../../02-navrhy/mark-styl-a-cesta-zakaznika.md
 // Vše označené DEMO je ukázka – potvrdit s klientkou před spuštěním.
 import { writeFileSync } from "node:fs";
@@ -16,11 +16,7 @@ const ico = {
 const LOK = [["ostrava-centrum","Ostrava – centrum"],["poruba","Ostrava – Poruba"],["zabreh","Ostrava – Zábřeh a Hrabůvka"],["ostrava-jih","Ostrava – ostatní části"],["frydek","Frýdek-Místek"],["havirov","Havířov a Karviná"],["opava","Opava"],["okoli","Obce v okolí Ostravy"]];
 const lokOpts = (sel = "poruba") => LOK.map(([v, t]) => `<option value="${v}"${v === sel ? " selected" : ""}>${t}</option>`).join("");
 
-const VAR = {
-  a: { file: "index.html", body: "v-a", name: "A · Ocenění v hero", title: "SVOBODOVA. GROUP – prodej a ocenění nemovitostí, Ostrava" },
-  b: { file: "verze-b.html", body: "v-b", name: "B · Simona a odhad", title: "SVOBODOVA. GROUP – vaše makléřka v Ostravě (verze B)" },
-  c: { file: "verze-c.html", body: "v-c", name: "C · Fotka a obří slib", title: "SVOBODOVA. GROUP – reality s vyšším standardem (verze C)" },
-};
+const VAR = { file: "index.html", body: "v4", title: "SVOBODOVA. GROUP – prodej a ocenění nemovitostí, Ostrava" };
 
 const head = (v) => `<!DOCTYPE html>
 <html lang="cs">
@@ -30,23 +26,25 @@ const head = (v) => `<!DOCTYPE html>
 <title>${v.title}</title>
 <meta name="description" content="Ing. Simona Svobodová, SVOBODOVA. GROUP: prodej, koupě, pronájem a ocenění bytů a domů v Ostravě a okolí. Orientační ocenění zdarma hned, přesné do 48 hodin.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0e0e0e">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Jost:wght@400&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/video/hero.jpg" media="(min-width:761px)" fetchpriority="high">\n<link rel="preload" as="image" href="assets/video/hero-mobil.jpg" media="(max-width:760px)" fetchpriority="high">\n<link rel="stylesheet" href="assets/css/v3.css">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/figtree-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/video/hero-v4.jpg" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/video/hero-v4-mobil.jpg" media="(max-width:760px)" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/tokens-v4.css">
+<link rel="stylesheet" href="assets/css/v4.css">
 </head>
 <body class="${v.body}">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="wm" viewBox="0 0 236 44">
-    <text x="0" y="22" font-family="Jost,Futura,'Century Gothic',sans-serif" font-size="24" font-weight="400" textLength="212" lengthAdjust="spacing" fill="currentColor">SVOBODOVA</text>
+    <text x="0" y="22" font-family="Jost" font-size="24" font-weight="500" textLength="212" lengthAdjust="spacing" fill="currentColor">SVOBODOVA</text>
     <circle cx="226" cy="20" r="2.6" fill="currentColor"/>
-    <text x="1" y="41" font-family="Jost,Futura,'Century Gothic',sans-serif" font-size="10.5" font-weight="400" textLength="84" lengthAdjust="spacing" fill="currentColor">GROUP</text>
+    <text x="1" y="42" font-family="Jost" font-size="13" font-weight="500" textLength="104" lengthAdjust="spacing" fill="currentColor">GROUP</text>
   </symbol>
 </svg>
 <a class="skip" href="#hlavni">Přeskočit na obsah</a>
-<div class="demo-bar" role="note"><span>Ukázka webu · ${v.name}</span><nav aria-label="Verze ukázky"><a href="index.html"${v.file === "index.html" ? ' aria-current="page"' : ""}>A</a><a href="verze-b.html"${v.file === "verze-b.html" ? ' aria-current="page"' : ""}>B</a><a href="verze-c.html"${v.file === "verze-c.html" ? ' aria-current="page"' : ""}>C</a><a href="brand-guide.html">Brand guide</a></nav></div>
+<div class="demo-bar" role="note"><span>Ukázka webu · v4</span><nav aria-label="Odkazy ukázky"><a href="brand-guide.html">Brand manuál</a></nav></div>
 `;
 
 const header = () => `<header class="top" id="top">
@@ -74,28 +72,20 @@ const typIco = {
 };
 const TYPY = [["byt", "Byty", "Byt"], ["dum", "Domy", "Dům"], ["vila", "Vily", "Vila"], ["chalupa", "Chalupy", "Chalupa"]];
 
-const COPY = {
-  a: { eye: "Realitní kancelář · Ostrava a okolí",
-    h1: 'Prodám vaši nemovitost <em class="hl">za nejvyšší cenu<i class="dot"></i></em>',
-    lead: "Byty, domy i vily v Ostravě a okolí prodávám osobně: od ocenění a fotek po předání klíčů. Než cokoli podepíšete, víte, za kolik a jak rychle prodáme." },
-  b: { eye: "Ing. Simona Svobodová · realitní makléřka",
-    h1: 'Prodej vašeho domova povedu <em class="hl">osobně a bez starostí<i class="dot"></i></em>',
-    lead: "Jsem Simona a celý prodej vedu sama: ocenění, fotky, prohlídky, vyjednávání i smlouvy. Vy se dozvíte jen to podstatné a podepíšete hotové." },
-  c: { eye: "Realitní makléřka · Ostrava a okolí",
-    h1: '<span>Prodám váš domov</span><span class="acc">za nejlepší cenu</span>',
-    lead: "Osobně, od ocenění po předání klíčů. Bez call centra a bez přeposílání mezi makléři." },
-};
+const COPY = { eye: "Realitní kancelář · Ostrava a okolí",
+  h1: 'Prodám vaši nemovitost <em class="hl">za nejvyšší cenu<i class="dot"></i></em>',
+  lead: "Byty, domy i vily v Ostravě a okolí prodávám osobně: od ocenění a fotek po předání klíčů. Než cokoli podepíšete, víte, za kolik a jak rychle prodáme." };
 
 // HERO: video přes celou šířku, vlevo slib + 2 CTA + důkaz, vpravo motiv videa (vila). Reduced motion = poster.
-const hero = (k) => `<section class="hero" aria-labelledby="h1">
+const hero = () => `<section class="hero" aria-labelledby="h1">
   <div class="hero-media" aria-hidden="true">
-    <picture class="hero-poster"><source media="(max-width:760px)" srcset="assets/video/hero-mobil.jpg"><img src="assets/video/hero.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
-    <video class="hero-video" muted loop playsinline preload="none" data-d="assets/video/hero" data-m="assets/video/hero-mobil"></video>
+    <picture class="hero-poster"><source media="(max-width:760px)" srcset="assets/video/hero-v4-mobil.jpg"><img src="assets/video/hero-v4.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+    <video class="hero-video" muted loop playsinline preload="none" data-d="assets/video/hero-v4" data-m="assets/video/hero-v4-mobil"></video>
   </div>
   <div class="hero-in">
-    <p class="eyebrow">${COPY[k].eye}</p>
-    <h1 id="h1">${COPY[k].h1}</h1>
-    <p class="lead">${COPY[k].lead}</p>
+    <p class="eyebrow">${COPY.eye}</p>
+    <h1 id="h1">${COPY.h1}</h1>
+    <p class="lead">${COPY.lead}</p>
     <div class="ctas">
       <a class="btn btn--p btn--l" href="#najit" data-goto="prodat">Ocenit nemovitost zdarma ${ar}</a>
       <a class="btn btn--o btn--l" href="#najit" data-goto="koupit">Prohlédnout nabídku</a>
@@ -145,26 +135,6 @@ const finder = () => `<section class="find" id="najit" aria-label="Hledat nemovi
     <p class="sell-hint">Zdarma a bez e-mailu. Výsledek hned, přesné ocenění po prohlídce do 48 hodin.</p>
   </form>
 </section>`;
-
-// Karta odhadu (verze B, sekce O mně) – DCM technika „hlavní objekt = karta s číslem“
-const odhadCard = () => `<form class="card ocen-b" data-oceneni data-live aria-label="Odhad prodejní ceny">
-      <div class="card-h"><b>Odhad prodejní ceny</b><span class="tag">Modelový příklad</span></div>
-      <input type="hidden" name="typ" value="byt">
-      <label class="f"><span>Lokalita</span><select name="lok">${lokOpts()}</select></label>
-      <label class="rng"><span>Plocha <output data-out="m2">72 m²</output></span><input name="m2" type="range" min="25" max="160" step="1" value="72"></label>
-      <fieldset class="seg"><legend>Stav</legend>
-        <label><input type="radio" name="stav" value="puvodni"><span>Původní</span></label>
-        <label><input type="radio" name="stav" value="rekon" checked><span>Po rekonstrukci</span></label>
-        <label><input type="radio" name="stav" value="novo"><span>Novostavba</span></label>
-      </fieldset>
-      <p class="big" aria-live="polite"><b data-out="mid">–</b></p>
-      <dl class="rows">
-        <div><dt>Průměr v lokalitě</dt><dd data-out="pm2">–</dd></div>
-        <div><dt>Vliv stavu</dt><dd data-out="koef">–</dd></div>
-        <div><dt>Realistické rozmezí</dt><dd data-out="range">–</dd></div>
-      </dl>
-      <button class="btn btn--p" type="button" data-ocen>Chci přesné ocenění ${ar}</button>
-    </form>`;
 
 const sections = () => `
 <!-- DEMO, potvrdit s klientkou: všechny lhůty a čísla v pruhu -->
@@ -312,23 +282,17 @@ const sections = () => `
     <div class="dlg-ct"><a class="btn btn--p" href="#kontakt" data-zamer="koupit" data-close>Domluvit prohlídku ${ar}</a><a class="btn btn--o" href="tel:${TEL_H}">${ico.tel} Zavolat Simoně</a></div>
   </div>
 </dialog>
-<script src="assets/js/v3.js" defer></script>
+<script src="assets/js/v4.js" defer></script>
 </body>
 </html>
 `;
 
-const ORDER = {
-  a: ["facts", "probs", "offer", "srv", "me", "steps", "revs", "faq", "contact"],
-  b: ["me", "offer", "steps", "probs", "srv", "revs", "faq", "contact"],
-  c: ["offer", "facts", "srv", "me", "probs", "steps", "faq", "contact"],
-};
+const ORDER = ["facts", "probs", "offer", "srv", "me", "steps", "revs", "faq", "contact"];
 const all = sections();
 const end = all.indexOf("</main>");
 const chunks = all.slice(0, end).split(/\n(?=(?:<!--[^\n]*-->\n)?<section )/).map((c) => c.trim()).filter(Boolean);
 const key = (c) => (c.match(/<section class="(?:sec )?(\w+)/) || [])[1];
 const byKey = Object.fromEntries(chunks.map((c) => [key(c), c]));
-for (const [k, v] of Object.entries(VAR)) {
-  const body = ORDER[k].map((n) => byKey[n].replace("<!--ME-EXTRA-->", k === "b" ? odhadCard() : "")).join("\n\n");
-  writeFileSync(join(root, v.file), head(v) + header() + "\n" + hero(k) + "\n" + finder() + "\n\n" + body + "\n" + all.slice(end));
-}
-console.log("ok: " + Object.values(VAR).map((v) => v.file).join(", "));
+const body = ORDER.map((n) => byKey[n].replace("<!--ME-EXTRA-->", "")).join("\n\n");
+writeFileSync(join(root, VAR.file), head(VAR) + header() + "\n" + hero() + "\n" + finder() + "\n\n" + body + "\n" + all.slice(end));
+console.log("ok: " + VAR.file);
