@@ -57,10 +57,10 @@ const header = () => `<header class="top" id="top">
     <a href="#simona">O mně</a>
     <a href="#postup">Postup</a>
     <a href="#kontakt">Kontakt</a>
-    <a class="nav-cta btn btn--p" href="#kontakt" data-ocen>Ocenění zdarma ${ar}</a>
+    <a class="nav-cta btn btn--p" href="#najit" data-goto="prodat">Ocenění zdarma ${ar}</a>
   </nav>
   <a class="top-tel" href="tel:${TEL_H}">${ico.tel}<span>${TEL}</span></a>
-  <a class="top-cta btn btn--p" href="#kontakt" data-ocen>Ocenění zdarma ${ar}</a>
+  <a class="top-cta btn btn--p" href="#najit" data-goto="prodat">Ocenění zdarma ${ar}</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Otevřít menu"><span></span><span></span></button>
 </header>
 <main id="hlavni">`;
@@ -202,8 +202,7 @@ const sections = () => `
   <div class="sec-h"><h2 id="h-offer" class="h2">Aktuální nabídka</h2><p class="note">Ukázková nabídka. Po spuštění se načítá sama z realitního systému Urbio.</p></div>
   <div class="filters" role="group" aria-label="Filtr nabídky">
     <div class="chips" role="radiogroup" aria-label="Prodej nebo pronájem">
-      <button type="button" role="radio" aria-checked="true" data-rezim="vse">Vše</button>
-      <button type="button" role="radio" aria-checked="false" data-rezim="prodej">Prodej</button>
+      <button type="button" role="radio" aria-checked="true" data-rezim="prodej">Prodej</button>
       <button type="button" role="radio" aria-checked="false" data-rezim="pronajem">Pronájem</button>
     </div>
     <p class="f-sum" id="f-sum"></p>
