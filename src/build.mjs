@@ -35,7 +35,7 @@ const head = (v) => `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Jost:wght@400&display=swap" rel="stylesheet">
-${v.body === "v-c" ? '<link rel="preload" as="image" href="assets/img/hero.jpg" fetchpriority="high">\n' : ""}<link rel="stylesheet" href="assets/css/v3.css">
+<link rel="preload" as="image" href="assets/video/hero.jpg" media="(min-width:761px)" fetchpriority="high">\n<link rel="preload" as="image" href="assets/video/hero-mobil.jpg" media="(max-width:760px)" fetchpriority="high">\n<link rel="stylesheet" href="assets/css/v3.css">
 </head>
 <body class="${v.body}">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -65,61 +65,95 @@ const header = () => `<header class="top" id="top">
 </header>
 <main id="hlavni">`;
 
-// Nástroj ocenění – sdílená logika v v3.js (data-oceneni)
-const proof = (cls = "") => `<!-- DEMO, potvrdit s klientkou: provize, lhůty -->
-<ul class="proof ${cls}">
-  <li class="proof-who"><img src="assets/img/simona.jpg" alt="" width="64" height="64"><span><b>Ing. Simona Svobodová</b> mluvíte přímo se mnou</span></li>
-  <li><b>Do 24 h</b> odpověď</li>
-  <li><b>0 Kč</b> za ocenění</li>
-  <li><b>Od 3 %</b> provize z prodeje</li>
-</ul>`;
+// Ikony typů nemovitostí – jedna rodina: mřížka 32, tah 1,5, rovné konce, plochá střecha = motiv značky
+const typIco = {
+  byt: '<svg class="ti" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 28V5h18v23M4 28h24"/><path d="M11 9h3M18 9h3M11 14h3M18 14h3M11 19h3M18 19h3M14 28v-4h4v4"/></svg>',
+  dum: '<svg class="ti" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10M7 13v15h18V13M4 28h24"/><path d="M13 28v-7h6v7"/></svg>',
+  vila: '<svg class="ti" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12h26M6 12v16M4 28h24"/><path d="M10 16h16v12M14 16v12M20 16v12"/></svg>',
+  chalupa: '<svg class="ti" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18 16 4l13 14M7 14v14h18V14M4 28h24"/><path d="M13 28v-6h6v6M16 11v3"/></svg>',
+};
+const TYPY = [["byt", "Byty", "Byt"], ["dum", "Domy", "Dům"], ["vila", "Vily", "Vila"], ["chalupa", "Chalupy", "Chalupa"]];
 
-const heroA = () => `<section class="hero hero-a" aria-labelledby="h1">
-  <p class="chip">Realitní kancelář · Ostrava a okolí</p>
-  <h1 id="h1">Prodám vaši nemovitost<br>za <em class="hl">nejvyšší cenu<i class="dot"></i></em></h1>
-  <p class="lead">Jsem Simona Svobodová a byty i domy v Ostravě a okolí prodávám osobně: od ocenění a fotek po předání klíčů. Než cokoli podepíšete, víte, za kolik a jak rychle prodáme.</p>
-  <form class="ocen ocen-a" data-oceneni aria-label="Orientační ocenění nemovitosti">
-    <div class="ocen-f">
-      <label><span>Co prodáváte</span><select name="typ"><option value="byt">Byt</option><option value="dum">Rodinný dům</option></select></label>
-      <label><span>Kde</span><select name="lok">${lokOpts()}</select></label>
-      <label class="m2"><span>Plocha</span><input name="m2" type="number" inputmode="numeric" min="15" max="600" value="72" required><i>m²</i></label>
-      <label><span>Stav</span><select name="stav"><option value="puvodni">Původní stav</option><option value="rekon" selected>Po rekonstrukci</option><option value="novo">Novostavba</option></select></label>
-      <button class="btn btn--p" type="submit">Spočítat odhad ${ar}</button>
-    </div>
-    <p class="ocen-note">Zdarma a bez e-mailu. Rozmezí z cen v lokalitě, výsledek hned. Přesné ocenění po prohlídce do 48 hodin.</p>
-    <div class="ocen-res" data-res hidden aria-live="polite">
-      <p><span>Orientačně</span> <b data-out="range">–</b></p>
-      <button class="btn btn--p" type="button" data-ocen>Chci přesné ocenění zdarma ${ar}</button>
-    </div>
-  </form>
-  <div class="ctas">
-    <a class="btn btn--p btn--l" href="#kontakt" data-ocen>Chci ocenění zdarma ${ar}</a>
-    <a class="btn btn--o btn--l" href="#nabidka">Prohlédnout nabídku</a>
+const COPY = {
+  a: { eye: "Realitní kancelář · Ostrava a okolí",
+    h1: 'Prodám vaši nemovitost <em class="hl">za nejvyšší cenu<i class="dot"></i></em>',
+    lead: "Byty, domy i vily v Ostravě a okolí prodávám osobně: od ocenění a fotek po předání klíčů. Než cokoli podepíšete, víte, za kolik a jak rychle prodáme." },
+  b: { eye: "Ing. Simona Svobodová · realitní makléřka",
+    h1: 'Prodej vašeho domova povedu <em class="hl">osobně a bez starostí<i class="dot"></i></em>',
+    lead: "Jsem Simona a celý prodej vedu sama: ocenění, fotky, prohlídky, vyjednávání i smlouvy. Vy se dozvíte jen to podstatné a podepíšete hotové." },
+  c: { eye: "Real estate for a higher standard",
+    h1: '<span>Prodám váš domov</span><span class="acc">za nejlepší cenu</span>',
+    lead: "Osobně, od ocenění po předání klíčů. Bez call centra a bez přeposílání mezi makléři." },
+};
+
+// HERO: video přes celou šířku, vlevo slib + 2 CTA + důkaz, vpravo motiv videa (vila). Reduced motion = poster.
+const hero = (k) => `<section class="hero" aria-labelledby="h1">
+  <div class="hero-media" aria-hidden="true">
+    <picture class="hero-poster"><source media="(max-width:760px)" srcset="assets/video/hero-mobil.jpg"><img src="assets/video/hero.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
+    <video class="hero-video" muted loop playsinline preload="none" data-d="assets/video/hero" data-m="assets/video/hero-mobil"></video>
   </div>
-  ${proof()}
-  <p class="price-line">Prodej od 3 % z kupní ceny, pronájem za jeden měsíční nájem. Cenu znáte předem, ve smlouvě.</p>
+  <div class="hero-in">
+    <p class="eyebrow">${COPY[k].eye}</p>
+    <h1 id="h1">${COPY[k].h1}</h1>
+    <p class="lead">${COPY[k].lead}</p>
+    <div class="ctas">
+      <a class="btn btn--p btn--l" href="#najit" data-goto="prodat">Ocenit nemovitost zdarma ${ar}</a>
+      <a class="btn btn--o btn--l" href="#najit" data-goto="koupit">Prohlédnout nabídku</a>
+    </div>
+    <!-- DEMO, potvrdit s klientkou: provize, lhůty -->
+    <ul class="proof">
+      <li class="proof-who"><img src="assets/img/simona.jpg" alt="" width="48" height="48"><span><b>Ing. Simona Svobodová</b>mluvíte přímo se mnou</span></li>
+      <li><b>Do 24 h</b>odpověď</li>
+      <li><b>0 Kč</b>ocenění</li>
+      <li><b>Od 3 %</b>provize</li>
+    </ul>
+  </div>
+  <button class="hero-pause" type="button" aria-pressed="false" hidden><span class="hp-i" aria-hidden="true"></span><span class="hp-t">Pozastavit video</span></button>
 </section>`;
 
-const heroB = () => `<section class="hero hero-b" aria-labelledby="h1">
-  <div class="hb-txt">
-    <p class="eyebrow">Realitní makléřka v Ostravě</p>
-    <h1 id="h1">Prodám váš byt <em class="hl">bez starostí<i class="dot"></i></em><br>a za dobrou cenu.</h1>
-    <p class="lead">Jsem Simona a celý prodej vedu sama: ocenění, fotky, prohlídky, vyjednávání i smlouvy. Vy se dozvíte jen to podstatné a podepíšete hotové.</p>
-    <div class="ctas">
-      <a class="btn btn--p btn--l" href="#kontakt" data-ocen>Domluvit ocenění zdarma ${ar}</a>
-      <a class="btn btn--o btn--l" href="tel:${TEL_H}">${ico.tel} ${TEL.replace("+420 ", "")}</a>
-    </div>
-    <!-- DEMO, potvrdit s klientkou -->
-    <ul class="checks"><li>${ico.ok}Ocenění zdarma</li><li>${ico.ok}Provize od 3 %</li><li>${ico.ok}Odpověď do 24 h</li></ul>
-    <p class="hb-buy">Hledáte bydlení? <a href="#nabidka">Prohlédněte si nabídku ${ar}</a></p>
+// PANEL pod hero: Koupit / Pronajmout filtruje nabídku, Prodat = orientační ocenění
+const finder = () => `<section class="find" id="najit" aria-label="Hledat nemovitost nebo ocenit">
+  <div class="find-tabs" role="tablist" aria-label="Co potřebujete">
+    <button role="tab" id="t-koupit" aria-selected="true" aria-controls="p-hledat" data-mode="prodej">Koupit</button>
+    <button role="tab" id="t-pronajem" aria-selected="false" aria-controls="p-hledat" data-mode="pronajem" tabindex="-1">Pronajmout</button>
+    <button role="tab" id="t-prodat" aria-selected="false" aria-controls="p-prodat" tabindex="-1">Prodat</button>
+    <p class="find-note">Ukázková nabídka · DEMO</p>
   </div>
-  <div class="hb-vis">
-    <figure class="hb-ph"><img src="assets/img/simona.jpg" alt="Ing. Simona Svobodová (ilustrační fotka, nahradí se skutečnou)" width="880" height="1100" fetchpriority="high">
-      <figcaption><b>Ing. Simona Svobodová</b> vaše makléřka</figcaption></figure>
-    <form class="ocen ocen-b card" data-oceneni data-live aria-label="Odhad prodejní ceny">
+  <form class="find-p" id="p-hledat" role="tabpanel" aria-labelledby="t-koupit" data-hledat>
+    <fieldset class="types"><legend class="sr">Typ nemovitosti</legend>
+      ${TYPY.map(([v, t]) => `<label class="type"><input type="checkbox" name="typ" value="${v}">${typIco[v]}<span class="type-t">${t}</span><span class="type-n" data-n="${v}">0</span></label>`).join("\n      ")}
+    </fieldset>
+    <div class="flds">
+      <label class="f f-lok"><span>Lokalita</span><select name="lok"><option value="">Celý kraj</option></select></label>
+      <div class="f f-pair"><span id="l-cena">Cena</span><div><select name="cod" aria-label="Cena od"></select><select name="cdo" aria-label="Cena do"></select></div></div>
+      <div class="f f-pair"><span>Plocha</span><div><select name="pod" aria-label="Plocha od"><option value="">od</option><option value="50">50 m²</option><option value="80">80 m²</option><option value="120">120 m²</option><option value="200">200 m²</option></select><select name="pdo" aria-label="Plocha do"><option value="">do</option><option value="80">80 m²</option><option value="120">120 m²</option><option value="200">200 m²</option><option value="300">300 m²</option></select></div></div>
+      <button class="btn btn--p f-go" type="submit"><span data-go>Zobrazit nabídky</span> ${ar}</button>
+    </div>
+  </form>
+  <form class="find-p find-p--sell" id="p-prodat" role="tabpanel" aria-labelledby="t-prodat" data-oceneni hidden>
+    <fieldset class="types"><legend class="sr">Co prodáváte</legend>
+      ${TYPY.map(([v, , t], i) => `<label class="type"><input type="radio" name="typ" value="${v}"${i === 0 ? " checked" : ""}>${typIco[v]}<span class="type-t">${t}</span></label>`).join("\n      ")}
+    </fieldset>
+    <div class="flds">
+      <label class="f f-lok"><span>Lokalita</span><select name="lok">${lokOpts()}</select></label>
+      <label class="f f-m2"><span>Plocha</span><input name="m2" type="number" inputmode="numeric" min="15" max="900" value="72" required><i>m²</i></label>
+      <label class="f"><span>Stav</span><select name="stav"><option value="puvodni">Původní stav</option><option value="rekon" selected>Po rekonstrukci</option><option value="novo">Novostavba</option></select></label>
+      <button class="btn btn--p f-go" type="submit">Spočítat odhad ${ar}</button>
+    </div>
+    <div class="sell-res" data-res hidden aria-live="polite">
+      <p class="sell-v"><span>Orientační cena</span><b data-out="range">–</b></p>
+      <p class="sell-n">Z průměrných cen v lokalitě (DEMO). Přesné ocenění po prohlídce do 48 hodin, zdarma.</p>
+      <button class="btn btn--p" type="button" data-ocen>Chci přesné ocenění ${ar}</button>
+    </div>
+    <p class="sell-hint">Zdarma a bez e-mailu. Výsledek hned, přesné ocenění po prohlídce do 48 hodin.</p>
+  </form>
+</section>`;
+
+// Karta odhadu (verze B, sekce O mně) – DCM technika „hlavní objekt = karta s číslem“
+const odhadCard = () => `<form class="card ocen-b" data-oceneni data-live aria-label="Odhad prodejní ceny">
       <div class="card-h"><b>Odhad prodejní ceny</b><span class="tag">Modelový příklad</span></div>
       <input type="hidden" name="typ" value="byt">
-      <label><span>Lokalita</span><select name="lok">${lokOpts()}</select></label>
+      <label class="f"><span>Lokalita</span><select name="lok">${lokOpts()}</select></label>
       <label class="rng"><span>Plocha <output data-out="m2">72 m²</output></span><input name="m2" type="range" min="25" max="160" step="1" value="72"></label>
       <fieldset class="seg"><legend>Stav</legend>
         <label><input type="radio" name="stav" value="puvodni"><span>Původní</span></label>
@@ -133,41 +167,7 @@ const heroB = () => `<section class="hero hero-b" aria-labelledby="h1">
         <div><dt>Realistické rozmezí</dt><dd data-out="range">–</dd></div>
       </dl>
       <button class="btn btn--p" type="button" data-ocen>Chci přesné ocenění ${ar}</button>
-    </form>
-  </div>
-</section>`;
-
-const heroC = () => `<section class="hero hero-c" aria-labelledby="h1">
-  <picture class="hc-ph"><source media="(max-width:760px)" srcset="assets/img/hero-mobil.jpg"><img src="assets/img/hero.jpg" alt="" width="1600" height="1000" fetchpriority="high"></picture>
-  <div class="hc-in">
-    <p class="eyebrow">Realitní kancelář · Ostrava a okolí</p>
-    <h1 id="h1"><span>Prodám váš domov</span><span class="acc">za nejlepší cenu</span></h1>
-    <p class="lead">Osobně, od ocenění po předání klíčů. Bez call centra a bez přeposílání mezi makléři.</p>
-    <div class="hc-tool">
-      <div class="tabs" role="tablist" aria-label="Co potřebujete">
-        <button role="tab" id="t-prodat" aria-selected="true" aria-controls="p-prodat">Prodat</button>
-        <button role="tab" id="t-koupit" aria-selected="false" aria-controls="p-koupit" tabindex="-1">Koupit</button>
-        <button role="tab" id="t-pronajem" aria-selected="false" aria-controls="p-pronajem" tabindex="-1">Pronajmout</button>
-      </div>
-      <form class="ocen ocen-c" id="p-prodat" role="tabpanel" aria-labelledby="t-prodat" data-oceneni>
-        <input type="hidden" name="typ" value="byt"><input type="hidden" name="stav" value="rekon">
-        <label><span>Kde</span><select name="lok">${lokOpts()}</select></label>
-        <label class="m2"><span>Plocha bytu</span><input name="m2" type="number" inputmode="numeric" min="15" max="600" value="72" required><i>m²</i></label>
-        <button class="btn btn--p" type="submit">Spočítat odhad ${ar}</button>
-        <div class="ocen-res" data-res hidden aria-live="polite"><p><span>Orientačně</span> <b data-out="range">–</b></p><button class="btn btn--o" type="button" data-ocen>Přesné ocenění zdarma ${ar}</button></div>
-      </form>
-      <form class="srch" id="p-koupit" role="tabpanel" aria-labelledby="t-koupit" data-hledat="prodej" hidden>
-        <label><span>Hledám</span><select name="typ"><option value="vse">Cokoli</option><option value="byt">Byt</option><option value="dum">Dům</option><option value="rekreace">Chalupu</option></select></label>
-        <button class="btn btn--p" type="submit">Zobrazit nabídku ${ar}</button>
-      </form>
-      <form class="srch" id="p-pronajem" role="tabpanel" aria-labelledby="t-pronajem" data-hledat="pronajem" hidden>
-        <label><span>Hledám k pronájmu</span><select name="typ"><option value="vse">Cokoli</option><option value="byt">Byt</option><option value="dum">Dům</option></select></label>
-        <button class="btn btn--p" type="submit">Zobrazit pronájmy ${ar}</button>
-      </form>
-    </div>
-    ${proof("proof--c")}
-  </div>
-</section>`;
+    </form>`;
 
 const sections = () => `
 <!-- DEMO, potvrdit s klientkou: všechny lhůty a čísla v pruhu -->
@@ -206,7 +206,9 @@ const sections = () => `
       <button type="button" role="radio" aria-checked="false" data-rezim="prodej">Prodej</button>
       <button type="button" role="radio" aria-checked="false" data-rezim="pronajem">Pronájem</button>
     </div>
-    <label class="sel"><span class="sr">Typ nemovitosti</span><select id="f-typ"><option value="vse">Všechny typy</option><option value="byt">Byty</option><option value="dum">Domy</option><option value="rekreace">Chaty a chalupy</option></select></label>
+    <p class="f-sum" id="f-sum"></p>
+    <button class="lnk f-reset" type="button" id="f-reset" hidden>Zrušit filtr</button>
+    <a class="lnk" href="#najit">Upravit hledání ${ar}</a>
     <p class="count" aria-live="polite" id="f-count"></p>
   </div>
   <ul class="cards" id="cards"></ul>
@@ -224,6 +226,7 @@ const sections = () => `
     <blockquote>„Vyšší standard pro mě znamená, že víte, co se děje, aniž byste se museli ptát.“</blockquote>
     <div class="me-ct"><a class="btn btn--p" href="tel:${TEL_H}">${ico.tel} ${TEL}</a><a class="btn btn--o" href="mailto:${MAIL}">${ico.mail} Napsat e-mail</a></div>
   </div>
+  <!--ME-EXTRA-->
 </section>
 
 <section class="sec steps" id="postup" aria-labelledby="h-steps">
@@ -319,8 +322,18 @@ const sections = () => `
 </html>
 `;
 
-const heroes = { a: heroA, b: heroB, c: heroC };
+const ORDER = {
+  a: ["facts", "probs", "offer", "srv", "me", "steps", "revs", "faq", "contact"],
+  b: ["me", "offer", "steps", "probs", "srv", "revs", "faq", "contact"],
+  c: ["offer", "facts", "srv", "me", "probs", "steps", "faq", "contact"],
+};
+const all = sections();
+const end = all.indexOf("</main>");
+const chunks = all.slice(0, end).split(/\n(?=(?:<!--[^\n]*-->\n)?<section )/).map((c) => c.trim()).filter(Boolean);
+const key = (c) => (c.match(/<section class="(?:sec )?(\w+)/) || [])[1];
+const byKey = Object.fromEntries(chunks.map((c) => [key(c), c]));
 for (const [k, v] of Object.entries(VAR)) {
-  writeFileSync(join(root, v.file), head(v) + header() + "\n" + heroes[k]() + "\n" + sections());
+  const body = ORDER[k].map((n) => byKey[n].replace("<!--ME-EXTRA-->", k === "b" ? odhadCard() : "")).join("\n\n");
+  writeFileSync(join(root, v.file), head(v) + header() + "\n" + hero(k) + "\n" + finder() + "\n\n" + body + "\n" + all.slice(end));
 }
 console.log("ok: " + Object.values(VAR).map((v) => v.file).join(", "));
