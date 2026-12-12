@@ -257,9 +257,6 @@ h3 { font-size: var(--t-h3); font-weight: 600; line-height: 1.2; }
 .step-list p { color: var(--text-2); font-size: 16px; }
 .step-list small { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--text); }
 
-.revs .quote { max-width: 900px; margin: 0 auto; text-align: center; }
-.revs blockquote { font-family: var(--f-display); font-style: italic; font-variation-settings: "opsz" 72; font-size: clamp(28px, 3.4vw, 46px); line-height: 1.25; font-weight: 500; text-wrap: balance; }
-.revs figcaption { margin-top: 24px; color: var(--text-2); font-size: var(--t-ui); font-weight: 600; }
 
 .faq { display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; align-items: start; }
 .faq-list details { border-bottom: 1px solid var(--border); }

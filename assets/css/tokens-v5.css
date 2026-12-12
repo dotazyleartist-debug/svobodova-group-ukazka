@@ -1,6 +1,6 @@
 /* SVOBODOVA. GROUP – brand tokeny v5 (Le Artist, 2026-12-12). Zdroj pravdy pro web i brand-guide.html.
    Písma lokálně, OFL: Space Grotesk (nadpisy, čísla), Plus Jakarta Sans (text a UI) v fonts-v5.css; Jost jen wordmark.
-   Jazyk podle Markova vzoru le-artist.cz: bílá, černý text, jediný sytý akcent (lahvová zelená) na podtitul, zatržítka, tlačítko a štětec. */
+   Jazyk podle Markova vzoru le-artist.cz: bílá, černý text, jediný sytý akcent (lahvová zelená) na podtitul, zatržítka, tlačítko  */
 @font-face { font-family: "Jost"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/jost-latin.woff2") format("woff2"); unicode-range: U+0000-00FF; }
 @font-face { font-family: "Jost"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/jost-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F; }
 
@@ -51,7 +51,7 @@
   --t-body: 17px;                           /* Jakarta 400, lh 1.65 */
   --t-ui: 15px;                             /* Jakarta 700 tlačítka, 600 odkazy */
   --t-small: 14px;
-  --t-label: 12px;                          /* mono verzálky .18em: jen štětcový štítek */
+  --t-label: 12px;                          /* mono verzálky .18em */
 
   /* Rozměry */
   --max: 1280px;

@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SVOBODOVA. GROUP – prodej a ocenění nemovitostí, Ostrava</title>
-<meta name="description" content="Ing. Simona Svobodová, SVOBODOVA. GROUP: prodej, koupě, pronájem a ocenění bytů a domů v Ostravě a okolí. Orientační ocenění zdarma hned, přesné do 48 hodin.">
+<title>Prodej bytu a domu v Ostravě – Ing. Simona Svobodová | SVOBODOVA. GROUP</title>
+<!-- DEMO, potvrdit: lhůta 48 h, výpověď bez sankce -->
+<meta name="description" content="Prodám váš byt nebo dům v Ostravě a okolí. Ocenění s rozborem prodejů v okolí do 48 hodin zdarma, provize až z kupní ceny, smlouva s výpovědí bez sankce.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/space-grotesk-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/jakarta-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/mrs-saint-delafield-latin.woff2" crossorigin>
 <link rel="preload" as="image" href="assets/video/hero-v5.jpg" media="(min-width:761px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/video/hero-v5-mobil.jpg" media="(max-width:760px)" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/fonts-v5.css">
@@ -25,19 +27,19 @@
   </symbol>
 </svg>
 <a class="skip" href="#hlavni">Přeskočit na obsah</a>
-<div class="demo-bar" role="note"><span>Ukázka webu · v5</span><nav aria-label="Odkazy ukázky"><a href="brand-guide.html">Brand manuál</a></nav></div>
+<div class="demo-bar" role="note"><span>Ukázka webu · v6</span><nav aria-label="Odkazy ukázky"><a href="brand-guide.html">Brand manuál</a></nav></div>
 <header class="top" id="top">
   <a class="logo" href="#hlavni" aria-label="SVOBODOVA. GROUP – úvod"><svg><use href="#wm"/></svg></a>
   <nav class="nav" id="nav" aria-label="Hlavní">
     <a href="#nabidka">Nabídka</a>
     <a href="#sluzby">Prodej a pronájem</a>
     <a href="#simona">O mně</a>
-    <a href="#postup">Postup</a>
+    <a href="#zavazek">Závazek</a>
     <a href="#kontakt">Kontakt</a>
-    <a class="nav-cta btn btn--p" href="#najit" data-goto="prodat">Ocenění zdarma <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+    <a class="nav-cta btn btn--p" href="#najit" data-goto="prodat">Ocenění zdarma <i class="dot" aria-hidden="true"></i></a>
   </nav>
   <a class="top-tel" href="tel:+420778033655"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 3h2.6l1.3 3.6-1.8 1.2a9 9 0 0 0 4.6 4.6l1.2-1.8 3.6 1.3v2.6A1.6 1.6 0 0 1 15.4 16 12.5 12.5 0 0 1 4 4.6 1.6 1.6 0 0 1 5.5 3z"/></svg><span>+420 778 033 655</span></a>
-  <a class="top-cta btn btn--p" href="#najit" data-goto="prodat">Ocenění zdarma <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+  <a class="top-cta btn btn--p" href="#najit" data-goto="prodat">Ocenění zdarma <i class="dot" aria-hidden="true"></i></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Otevřít menu"><span></span><span></span></button>
 </header>
 <main id="hlavni">
@@ -47,22 +49,21 @@
     <video class="hero-video" muted loop playsinline preload="none" data-d="assets/video/hero-v5" data-m="assets/video/hero-v5-mobil"></video>
   </div>
   <div class="hero-in">
-    <!-- DEMO, potvrdit s klientkou: slib, provize 3 %, lhůta 48 h, hodnocení Google -->
-    <h1 id="h1">Prodáváte nemovitost? <span class="sub">Prodám ji za nejlepší cenu.</span></h1>
-    <p class="lead">Ocenění, prezentace, prohlídky i právní servis od jedné makléřky, Simony Svobodové z Ostravy.</p>
-    <ul class="checks">
-      <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Ocenění zdarma do 48 hodin</li>
-      <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Profesionální foto a video každé nemovitosti</li>
-      <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Právní servis a úschova v ceně</li>
+    <!-- DEMO, potvrdit: strop 8 nemovitostí, cena z realizovaných prodejů, lhůta 48 h, fotky a půdorys, výpověď bez sankce, provize 3 %, garance neprodám = 0 Kč, odpověď do 24 h -->
+    <h1 id="h1"><span class="h1-t">Prodám váš byt nebo dům v Ostravě</span> <span class="sub">Za cenu, kterou vám nejdřív doložím</span></h1>
+    <p class="lead">Prodávám osobně a najednou nejvýš 8 nemovitostí. Na tu vaši mám proto čas od ocenění po klíče. Cenu stavím z toho, za kolik se u vás opravdu prodávalo, ne z inzerátů.</p>
+    <ul class="checks dots">
+      <li>Ocenění s rozborem prodejů v okolí do 48&nbsp;hodin, zdarma</li>
+      <li>Fotky od fotografa a půdorys v ceně, ne navíc</li>
+      <li>Smlouvu můžete vypovědět kdykoli, bez sankce</li>
     </ul>
-    <p class="price">provize od <strong>3 %</strong> · platíte až po prodeji</p>
+    <p class="price">provize <strong>3&nbsp;%</strong> · platíte až z kupní ceny, předem nic</p>
     <div class="ctas">
-      <a class="btn btn--p" href="#najit" data-goto="prodat">Chci ocenit nemovitost <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
-      <a class="lnk-u" href="#nabidka">Prohlédnout nabídku <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v11M5 10.5l5 5 5-5"/></svg></a>
+      <a class="btn btn--p" href="#najit" data-goto="prodat">Chci ocenění zdarma <i class="dot" aria-hidden="true"></i></a>
+      <a class="lnk-u" href="#nabidka">Prohlédnout nabídku <i class="dot" aria-hidden="true"></i></a>
     </div>
-    <p class="proof"><b>4,9</b>&nbsp;<span class="star" aria-hidden="true">★</span>&nbsp;na Googlu · Odpověď do 24 h</p>
+    <p class="proof"><b>Ručím písemně:</b> když neprodám, nezaplatíte ani korunu · odpověď do 24&nbsp;h</p>
   </div>
-  <p class="brush" aria-hidden="true">Prodej · Pronájem · Ocenění</p>
   <button class="hero-pause" type="button" aria-pressed="false" aria-label="Pozastavit video" hidden><span class="hp-i" aria-hidden="true"></span></button>
 </section>
 <section class="find" id="najit" aria-label="Hledat nemovitost nebo ocenit">
@@ -83,7 +84,7 @@
       <label class="f f-lok"><span>Lokalita</span><select name="lok"><option value="">Celý kraj</option></select></label>
       <div class="f f-pair"><span id="l-cena">Cena</span><div><select name="cod" aria-label="Cena od"></select><select name="cdo" aria-label="Cena do"></select></div></div>
       <div class="f f-pair"><span>Plocha</span><div><select name="pod" aria-label="Plocha od"><option value="">od</option><option value="50">50 m²</option><option value="80">80 m²</option><option value="120">120 m²</option><option value="200">200 m²</option></select><select name="pdo" aria-label="Plocha do"><option value="">do</option><option value="80">80 m²</option><option value="120">120 m²</option><option value="200">200 m²</option><option value="300">300 m²</option></select></div></div>
-      <button class="btn btn--p f-go" type="submit"><span data-go>Zobrazit nabídky</span> <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button>
+      <button class="btn btn--p f-go" type="submit"><span data-go>Zobrazit nabídky</span> <i class="dot" aria-hidden="true"></i></button>
     </div>
   </form>
   <form class="find-p find-p--sell" id="p-prodat" role="tabpanel" aria-labelledby="t-prodat" data-oceneni hidden>
@@ -97,19 +98,20 @@
       <label class="f f-lok"><span>Lokalita</span><select name="lok"><option value="ostrava-centrum">Ostrava – centrum</option><option value="poruba" selected>Ostrava – Poruba</option><option value="zabreh">Ostrava – Zábřeh a Hrabůvka</option><option value="ostrava-jih">Ostrava – ostatní části</option><option value="frydek">Frýdek-Místek</option><option value="havirov">Havířov a Karviná</option><option value="opava">Opava</option><option value="okoli">Obce v okolí Ostravy</option></select></label>
       <label class="f f-m2"><span>Plocha</span><input name="m2" type="number" inputmode="numeric" min="15" max="900" value="72" required><i>m²</i></label>
       <label class="f"><span>Stav</span><select name="stav"><option value="puvodni">Původní stav</option><option value="rekon" selected>Po rekonstrukci</option><option value="novo">Novostavba</option></select></label>
-      <button class="btn btn--p f-go" type="submit">Spočítat odhad <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button>
+      <button class="btn btn--p f-go" type="submit">Spočítat odhad <i class="dot" aria-hidden="true"></i></button>
     </div>
     <div class="sell-res" data-res hidden aria-live="polite">
       <p class="sell-v"><span>Orientační cena</span><b data-out="range">–</b></p>
-      <p class="sell-n">Z průměrných cen v lokalitě (DEMO). Přesné ocenění po prohlídce do 48 hodin, zdarma.</p>
-      <button class="btn btn--p" type="button" data-ocen>Chci přesné ocenění <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button>
+      <!-- DEMO, potvrdit: zdroj průměrných cen, lhůta 48 h -->
+      <p class="sell-n">Odhad z průměrných cen v lokalitě. Přesnou cenu vám doložím prodeji z okolí do 48&nbsp;hodin po prohlídce.</p>
+      <button class="btn btn--p" type="button" data-ocen>Chci přesné ocenění <i class="dot" aria-hidden="true"></i></button>
     </div>
-    <p class="sell-hint">Zdarma a bez e-mailu. Výsledek hned, přesné ocenění po prohlídce do 48 hodin.</p>
+    <p class="sell-hint">Zdarma, bez e-mailu, výsledek hned.</p>
   </form>
 </section>
 
 <section class="sec offer" id="nabidka" aria-labelledby="h-offer">
-  <div class="sec-h"><div><p class="eyebrow">Nabídka</p><h2 id="h-offer" class="h2">Co právě nabízím?</h2></div><p class="note">Ukázková nabídka. Po spuštění se načítá sama z realitního systému Urbio.</p></div>
+  <div class="sec-h"><div><p class="eyebrow">Nabídka</p><h2 id="h-offer" class="h2">Právě prodávám</h2></div><!-- DEMO, potvrdit: Urbio --><p class="note">Ukázková nabídka. Po spuštění se načítá přímo z realitního systému Urbio. Vidíte tu totéž co na portálech. Prodávám najednou nejvýš 8 nemovitostí, a to je záměr: každé se věnuji osobně. Volná místa: 4 z 8.</p></div>
   <div class="filters" role="group" aria-label="Filtr nabídky">
     <div class="chips" role="radiogroup" aria-label="Prodej nebo pronájem">
       <button type="button" role="radio" aria-checked="true" data-rezim="prodej">Prodej</button>
@@ -117,89 +119,130 @@
     </div>
     <p class="f-sum" id="f-sum"></p>
     <button class="lnk f-reset" type="button" id="f-reset" hidden>Zrušit filtr</button>
-    <a class="lnk" href="#najit">Upravit hledání <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+    <a class="lnk" href="#najit">Upravit hledání <i class="dot" aria-hidden="true"></i></a>
     <p class="count" aria-live="polite" id="f-count"></p>
   </div>
   <ul class="cards" id="cards"></ul>
-  <div class="offer-cta"><p>Nenašli jste? Pošlu vám nové nabídky dřív, než se objeví na portálech.</p><a class="btn btn--o" href="#kontakt" data-zamer="koupit">Hlídat nabídky pro mě <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></div>
+  <!-- DEMO, potvrdit: přednostní rozesílka nových nabídek -->
+  <div class="offer-cta"><p>Nenašli jste? Nové nabídky vám pošlu dřív, než je zveřejním na portálech.</p><a class="btn btn--o" href="#kontakt" data-zamer="koupit">Hlídat nabídky pro mě <i class="dot" aria-hidden="true"></i></a></div>
 </section>
 
 <section class="facts" aria-label="Jak pracuji v číslech">
-  <div><b>Do 24 h</b><span>odpovím na každou zprávu</span></div>
-  <div><b>48 h</b><span>přesné ocenění po prohlídce</span></div>
-  <div><b>1 člověk</b><span>od nabídky po předání klíčů</span></div>
-  <div><b>0 Kč</b><span>za ocenění a první konzultaci</span></div>
+  <div><b>8</b><span>nemovitostí prodávám najednou. Víc ne.</span></div>
+  <div><b>48&nbsp;h</b><span>ocenění s rozborem prodejů v okolí</span></div>
+  <div><b>Každý pátek</b><span>report: prohlídky, zájemci, nabídky</span></div>
+  <div><b>0&nbsp;Kč</b><span>zaplatíte, dokud se neprodá</span></div>
 </section>
 
 <section class="sec me" id="simona" aria-labelledby="h-me">
-  <figure class="me-ph"><img src="assets/img/simona.jpg" alt="Ing. Simona Svobodová (ilustrační fotka, nahradí se skutečnou)" width="880" height="1100" loading="lazy"></figure>
+  <figure class="me-ph"><img src="assets/img/simona.jpg" alt="Ing. Simona Svobodová" width="880" height="1100" loading="lazy"><figcaption class="cap">Ing. Simona Svobodová · SVOBODOVA. GROUP, Ostrava</figcaption></figure>
+  <!-- DEMO: ilustrační fotka, nahradí se skutečnou portrétní fotkou klientky -->
   <div class="me-txt">
     <p class="eyebrow">O mně</p>
-    <h2 id="h-me" class="h2">Proč právě se mnou?</h2>
-    <!-- DEMO, potvrdit s klientkou: životopis, roky praxe -->
-    <p class="me-lead">Nejsem call centrum ani řetězec s desítkami makléřů. SVOBODOVA. GROUP jsem já, Simona. Kdo mi zavolá kvůli prodeji, se mnou projde i prohlídky, vyjednávání a podpis u notáře.</p>
-    <p>Vystudovala jsem ekonomii, a tak u každé nemovitosti nejdřív počítám: za kolik se v okolí opravdu prodávalo, kolik stojí čekání a co se vyplatí opravit před prodejem. Teprve pak navrhnu cenu.</p>
+    <h2 id="h-me" class="h2">Za každý prodej ručím osobně</h2>
+    <p class="me-lead">SVOBODOVA. GROUP jsem já, Ing. Simona Svobodová. Firmu otevírám 1.&nbsp;února 2027 a dala jsem jí své jméno. Ne náhodou.</p>
+    <!-- DEMO, potvrdit: prohlídky osobně, strop 8 nemovitostí -->
+    <p>Kdo mi zavolá kvůli prodeji, mluví se mnou až po podpis smlouvy. Prohlídky dělám já. Vyjednávám já. Telefon zvedám já. Proto beru nejvýš 8 nemovitostí najednou.</p>
+    <p>Hodnocení od klientů zatím nemám a nebudu je předstírat. Místo nich vám dám podmínky do smlouvy. Černé na bílém.</p>
+    <!-- DOPLNIT (jen po potvrzení klientkou): obor studia a předchozí praxe, jedna věta -->
+    <!-- DEMO, potvrdit: citát, jsou to její slova? -->
     <blockquote>„Vyšší standard pro mě znamená, že víte, co se děje, aniž byste se museli ptát.“</blockquote>
+    <!-- DEMO: podpis sazbou, sken dodá klientka -->
+    <p class="sign" role="img" aria-label="Podpis: Simona Svobodová">Simona Svobodová</p>
     <div class="me-ct"><a class="btn btn--p" href="tel:+420778033655"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 3h2.6l1.3 3.6-1.8 1.2a9 9 0 0 0 4.6 4.6l1.2-1.8 3.6 1.3v2.6A1.6 1.6 0 0 1 15.4 16 12.5 12.5 0 0 1 4 4.6 1.6 1.6 0 0 1 5.5 3z"/></svg> +420 778 033 655</a><a class="btn btn--o" href="mailto:simona@svobodovagroup.cz"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="1.5"/><path d="m3.5 6 6.5 5 6.5-5"/></svg> Napsat e-mail</a></div>
   </div>
   
 </section>
 
 <section class="sec probs" aria-labelledby="h-probs">
-  <p class="eyebrow">Co stojí peníze</p>
-  <h2 id="h-probs" class="h2">Kde se při prodeji<br>ztrácí nejvíc peněz?</h2>
+  <p class="eyebrow">Kde se ztrácí peníze</p>
+  <h2 id="h-probs" class="h2">Tady prodávající tratí nejvíc</h2>
   <ol class="prob-list">
-    <li><span class="n">01</span><h3>Špatně nastavená cena</h3><p>Příliš vysoko a inzerát zestárne, příliš nízko a přijdete o statisíce. Cenu stavím z <b>prodaných</b> nemovitostí ve vaší ulici, ne z nabídek, které visí půl roku.</p></li>
-    <li><span class="n">02</span><h3>Slabá prezentace</h3><p>Tmavé fotky z mobilu prodávají pod cenou. Každá nemovitost u mě dostane profesionální fotky, půdorys a podle potřeby video nebo home staging.</p></li>
-    <li><span class="n">03</span><h3>Chaos v papírech</h3><p>Katastr, energetický štítek, úschova kupní ceny, hypotéka kupujícího. Hlídám termíny i peníze a vy podepisujete jen hotové a zkontrolované.</p></li>
+    <li><span class="n">01</span><h3>Cena od oka</h3><p>Moc vysoko a inzerát zestárne. Pak přijde sleva větší, než bylo nutné. Moc nízko a přijdete o statisíce. Cenu proto nejdřív doložím prodeji z okolí a teprve pak navrhnu.</p></li>
+    <!-- DEMO, potvrdit: fotky a půdorys v ceně -->
+    <li><span class="n">02</span><h3>Fotky z mobilu</h3><p>Kupující se rozhoduje během pár vteřin na portálu. Každá nemovitost u mě dostane fotky od fotografa a půdorys. Platíte je z provize, ne navíc.</p></li>
+    <!-- DEMO, potvrdit: páteční report -->
+    <li><span class="n">03</span><h3>Ticho po podpisu</h3><p>Smlouva podepsaná a makléř se ozve za měsíc. U mě dostanete každý pátek report: kolik bylo prohlídek, co zájemci řekli, jaké přišly nabídky.</p></li>
   </ol>
 </section>
 
 <section class="sec srv" id="sluzby" aria-labelledby="h-srv">
-  <div class="sec-h"><div><p class="eyebrow">Služby</p><h2 id="h-srv" class="h2">S čím vám pomůžu?</h2></div><p>Prodávající i kupující u mě mají jednoho člověka a jedno telefonní číslo.</p></div>
-  <!-- DEMO, potvrdit s klientkou: ceny a rozsah služeb -->
+  <div class="sec-h"><div><p class="eyebrow">Služby</p><h2 id="h-srv" class="h2">Prodám, najdu, pronajmu, ocením</h2></div><p>Na všechno jeden člověk a jedno telefonní číslo.</p></div>
+  <!-- DEMO, potvrdit: rozsah, provize, právní servis a úschova (přes koho), služba pro kupující, ceny, lhůta ocenění -->
   <div class="srv-grid">
-    <article class="srv-c srv-c--main"><span class="n">01</span><h3>Prodej bytu a domu</h3><p>Ocenění, příprava, fotky, inzerce na všech hlavních portálech, prohlídky, vyjednávání, smlouvy a úschova.</p><p class="from">od 3 % z kupní ceny</p><a class="btn btn--p" href="#kontakt" data-ocen>Chci prodat <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></article>
-    <article class="srv-c"><span class="n">02</span><h3>Koupě na míru</h3><p>Hledám i to, co ještě není v inzerci. Prověřím právní stav a pomůžu s cenou.</p><p class="from">dohodou</p><a class="lnk" href="#nabidka">Prohlédnout nabídku <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></article>
-    <article class="srv-c"><span class="n">03</span><h3>Pronájem</h3><p>Najdu a prověřím nájemníka, připravím smlouvu a předávací protokol.</p><p class="from">1 měsíční nájem</p><a class="lnk" href="#kontakt" data-zamer="pronajem">Pronajmout byt <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></article>
-    <article class="srv-c"><span class="n">04</span><h3>Ocenění</h3><p>Orientačně hned online, přesně po prohlídce do 48 hodin. Zdarma a bez závazku.</p><p class="from">zdarma</p><a class="lnk" href="#kontakt" data-ocen>Objednat ocenění <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></article>
+    <article class="srv-c srv-c--main"><span class="n">01</span><h3>Prodej bytu a domu</h3><p>Od ocenění po klíče. Každá nemovitost dostane:</p>
+      <ul class="dots">
+        <li>ocenění s rozborem prodejů v okolí</li>
+        <li>fotky od fotografa a půdorys</li>
+        <li>inzerci na hlavních realitních portálech</li>
+        <li>prohlídky a vyjednávání se mnou osobně</li>
+        <li>kupní smlouvu, úschovu kupní ceny a návrh na vklad do katastru</li>
+        <li>report každý pátek až do prodeje</li>
+      </ul>
+      <p class="from">3&nbsp;% z kupní ceny, až po prodeji</p><a class="btn btn--p" href="#kontakt" data-ocen>Chci prodat <i class="dot" aria-hidden="true"></i></a></article>
+    <article class="srv-c"><span class="n">02</span><h3>Hledání nemovitosti</h3><p>Řeknete mi, co hledáte a kolik můžete dát. Hlídám i nabídky, které ještě nejsou na portálech. Před rezervací prověřím list vlastnictví.</p><p class="from">dohodou</p><a class="lnk" href="#nabidka">Prohlédnout nabídku <i class="dot" aria-hidden="true"></i></a></article>
+    <article class="srv-c"><span class="n">03</span><h3>Pronájem</h3><p>Najdu nájemníka a prověřím ho. Připravím nájemní smlouvu a předávací protokol s fotkami.</p><p class="from">1 měsíční nájem</p><a class="lnk" href="#kontakt" data-zamer="pronajem">Pronajmout byt <i class="dot" aria-hidden="true"></i></a></article>
+    <article class="srv-c"><span class="n">04</span><h3>Ocenění</h3><p>Orientačně hned tady na webu. Přesně do 48&nbsp;hodin po prohlídce, s prodeji z okolí na papíře. Zdarma a bez závazku.</p><p class="from">zdarma</p><a class="lnk" href="#kontakt" data-ocen>Objednat ocenění <i class="dot" aria-hidden="true"></i></a></article>
   </div>
 </section>
 
 <section class="sec steps" id="postup" aria-labelledby="h-steps">
-  <div class="sec-h"><div><p class="eyebrow">Postup</p><h2 id="h-steps" class="h2">Jak prodej probíhá<br>krok za krokem?</h2></div><p>Pět kroků. U každého víte, co se děje a kdy přijde další.</p></div>
-  <!-- DEMO, potvrdit s klientkou: lhůty -->
+  <div class="sec-h"><div><p class="eyebrow">Postup</p><h2 id="h-steps" class="h2">Pět kroků od hovoru po klíče</h2></div><p>U každého kroku víte, kdy přijde další.</p></div>
+  <!-- DEMO, potvrdit: všechny lhůty; kdo platí energetický štítek -->
   <ol class="step-list">
-    <li><span class="n">1</span><h3>Hovor</h3><p>15 minut, zdarma. Řeknete mi, co prodáváte a kdy potřebujete peníze.</p><small>Ještě tentýž den</small></li>
-    <li><span class="n">2</span><h3>Prohlídka a ocenění</h3><p>Přijedu, projdu nemovitost i papíry a navrhnu cenu s důkazy z okolí.</p><small>Do 48 h</small></li>
-    <li><span class="n">3</span><h3>Příprava</h3><p>Fotky, půdorys, popis a cílení na správné kupující.</p><small>Do 7 dní</small></li>
-    <li><span class="n">4</span><h3>Prohlídky a vyjednávání</h3><p>Zájemce prověřím předem, nabídky vám pošlu přehledně vedle sebe.</p><small>Průběžně</small></li>
-    <li><span class="n">5</span><h3>Smlouvy a klíče</h3><p>Rezervace, úschova u advokáta nebo notáře, vklad do katastru, předání.</p><small>Do vyplacení peněz</small></li>
+    <li><span class="n">01</span><h3>Hovor</h3><p>15&nbsp;minut, zdarma. Řeknete mi, co prodáváte a kdy potřebujete peníze.</p><small>Týž pracovní den</small></li>
+    <li><span class="n">02</span><h3>Prohlídka a ocenění</h3><p>Přijedu a projdu nemovitost i papíry. Cenu navrhnu s prodeji z okolí na papíře.</p><small>Do 48&nbsp;h</small></li>
+    <li><span class="n">03</span><h3>Příprava</h3><p>Fotky, půdorys, popis. Energetický štítek, pokud chybí.</p><small>Do 7&nbsp;dní od podpisu</small></li>
+    <li><span class="n">04</span><h3>Prohlídky a vyjednávání</h3><p>Zájemce prověřím předem. Nabídky vám pošlu vedle sebe. Rozhodujete vy.</p><small>Report každý pátek</small></li>
+    <li><span class="n">05</span><h3>Smlouvy a klíče</h3><p>Rezervace, kupní smlouva, úschova, vklad do katastru, předání.</p><small>Až do vyplacení peněz</small></li>
   </ol>
 </section>
 
-<section class="sec revs" aria-labelledby="h-revs">
-  <!-- DEMO, potvrdit s klientkou -->
-  <figure class="quote"><blockquote id="h-revs">„Prodej má jednoho člověka od prvního telefonátu po podpis u notáře. Vy vždycky víte, co se děje a co bude dál.“</blockquote><figcaption>Simona Svobodová, SVOBODOVA. GROUP</figcaption></figure>
+<section class="sec commit" id="zavazek" aria-labelledby="h-commit">
+  <!-- DEMO, potvrdit: všechny čtyři závazky (právní kontrola smlouvy) -->
+  <div class="cm-head">
+    <span class="seal" aria-hidden="true">Písemně</span>
+    <div><p class="eyebrow">Bez referencí, zato písemně</p><h2 id="h-commit" class="h2">Co vám podepíšu</h2>
+    <p class="cm-intro">Nová firma nemá reference od klientů. Já mám tyhle čtyři body. Dávám je do smlouvy, ne do reklamy.</p></div>
+  </div>
+  <ol class="cm-list">
+    <li><span class="n">01</span><h3>Neprodám, neplatíte</h3><p>Provize je jen z kupní ceny. Když se nemovitost neprodá, nezaplatíte nic. Ani fotky, ani inzerci.</p></li>
+    <li><span class="n">02</span><h3>Odejít můžete kdykoli</h3><p>Exkluzivní smlouva na 3&nbsp;měsíce, výpověď 14&nbsp;dní. Bez sankce a bez udání důvodu.</p></li>
+    <li><span class="n">03</span><h3>Cenu bez vás nezměním</h3><p>Každou úpravu ceny vám předem zdůvodním čísly z reportu. Bez vašeho podpisu se nemění.</p></li>
+    <li><span class="n">04</span><h3>Ozvu se do 24&nbsp;hodin</h3><p>Na každou zprávu a zmeškaný hovor v pracovní dny. Když to nestihnu, napíšu, kdy se ozvu.</p></li>
+  </ol>
+  <div class="cm-sign">
+    <!-- DEMO: podpis sazbou, sken dodá klientka -->
+    <p class="sign" role="img" aria-label="Podpis: Simona Svobodová">Simona Svobodová</p>
+    <!-- DEMO, potvrdit: funkce „jednatelka“ podle právní formy -->
+    <p class="cm-who">Ing. Simona Svobodová, jednatelka SVOBODOVA. GROUP</p>
+  </div>
+  <!-- DEMO, potvrdit: počet míst, sleva; počítadlo musí být pravdivé a ručně aktualizované -->
+  <div class="founders">
+    <div><h3>Zakládající klienti 2027</h3><p>Prvních 10 prodávajících, kteří se mnou podepíšou smlouvu, platí provizi 2,5&nbsp;% místo 3&nbsp;%.</p><p class="fn"><b>Volná místa: 10 z 10</b><small>Platí pro smlouvy podepsané od 1.&nbsp;2.&nbsp;2027.</small></p></div>
+    <a class="btn btn--p" href="#kontakt" data-zamer="prodat">Chci být mezi prvními <i class="dot" aria-hidden="true"></i></a>
+  </div>
 </section>
 
 <section class="sec faq" aria-labelledby="h-faq">
   <div><p class="eyebrow">Časté otázky</p>
-  <h2 id="h-faq" class="h2">Na co se lidé ptají?</h2></div>
-  <!-- DEMO, potvrdit s klientkou: odpovědi -->
+  <h2 id="h-faq" class="h2">Na tohle se ptáte nejčastěji</h2></div>
+  <!-- DEMO, potvrdit: všechny odpovědi (3 %, 3 měsíce, 14 dní, 30 dní, 48 h, kdo platí štítek) -->
   <div class="faq-list">
-    <details><summary>Kolik stojí vaše služby?</summary><p>Ocenění a první konzultace jsou zdarma. Za prodej platíte provizi od 3 % z kupní ceny, až když se prodá. Pronájem stojí jeden měsíční nájem. Částku máte předem ve smlouvě.</p></details>
-    <details><summary>Jak dlouho prodej trvá?</summary><p>Správně naceněný byt v Ostravě se obvykle prodá během několika týdnů. Konkrétní odhad pro vaši nemovitost dostanete s oceněním.</p></details>
-    <details><summary>Musím podepsat exkluzivní smlouvu?</summary><p>Doporučuji ji, protože jen tak můžu nemovitost prezentovat jednotně a hlídat cenu. Délku a podmínky si nastavíme spolu a můžete ji ukončit.</p></details>
-    <details><summary>Jaké doklady budu potřebovat?</summary><p>Stačí, co máte. Výpis z katastru, energetický štítek i potvrzení od SVJ obstarám a řeknu vám, co chybí.</p></details>
-    <details><summary>Pomůžete i kupujícímu s hypotékou?</summary><p>Ano. Spolupracuji s nezávislými hypotečními poradci a hlídám, aby termíny banky seděly s kupní smlouvou.</p></details>
+    <details><summary>Jste nová firma. Proč bych vám měl věřit?</summary><p>Hodnocení od klientů zatím nemám a vymýšlet je nebudu. Proto dávám podmínky do smlouvy: neprodám, neplatíte. Smlouvu vypovíte bez sankce. Každý pátek dostanete report. Zavolejte a ptejte se na cokoli, než něco podepíšete.</p></details>
+    <details><summary>Kolik zaplatím a kdy?</summary><p>Ocenění a první hovor jsou zdarma. Za prodej platíte provizi 3&nbsp;% z kupní ceny, až když se prodá. Pronájem stojí jeden měsíční nájem. Částku máte předem ve smlouvě.</p></details>
+    <details><summary>Musím podepsat exkluzivní smlouvu?</summary><p>Ano, na 3&nbsp;měsíce. Jen tak můžu nemovitost prezentovat jednotně a hlídat cenu. Vypovědět ji můžete kdykoli se lhůtou 14&nbsp;dní. Bez sankce.</p></details>
+    <details><summary>Jak rychle prodáte?</summary><p>Termín od stolu neslíbím. S oceněním do 48&nbsp;hodin dostanete i to, jak dlouho se podobné nemovitosti u vás prodávaly. A každý pátek uvidíte, jak to jde.</p></details>
+    <details><summary>Co když se nemovitost nebude prodávat?</summary><p>Po 30&nbsp;dnech spolu projdeme report: prohlídky, reakce zájemců, nabídky. Navrhnu změnu – prezentace, cílení, nebo cena. Rozhodujete vy. Cenu bez vašeho souhlasu nesnížím.</p></details>
+    <details><summary>Jaké doklady budu potřebovat?</summary><p>Stačí, co máte doma. Výpis z katastru, energetický štítek i potvrzení od SVJ obstarám. Řeknu vám, co ještě chybí.</p></details>
   </div>
 </section>
 
 <section class="sec contact" id="kontakt" aria-labelledby="h-ct">
   <div class="ct-txt">
-    <h2 id="h-ct" class="h2">Nevíte, jak začít?<br>Napište mi</h2>
-    <p>Odpovím do 24 hodin, obvykle ještě týž den. Nebo zavolejte rovnou.</p>
+    <h2 id="h-ct" class="h2">Řekněte mi, co prodáváte</h2>
+    <!-- DEMO, potvrdit: lhůty -->
+    <p>Ozvu se do 24&nbsp;hodin, v pracovní dny obvykle týž den. Prvních 15&nbsp;minut hovoru je zdarma a k ničemu vás nezavazuje.</p>
     <a class="ct-tel" href="tel:+420778033655">+420 778 033 655</a>
     <a class="ct-mail" href="mailto:simona@svobodovagroup.cz">simona@svobodovagroup.cz</a>
     <div class="ct-who"><img src="assets/img/simona.jpg" alt="" width="64" height="64"><span><b>Ing. Simona Svobodová</b>SVOBODOVA. GROUP, Ostrava</span></div>
@@ -216,28 +259,29 @@
       <label class="fld"><span>Telefon</span><input name="tel" type="tel" autocomplete="tel" required pattern="[+0-9 ]{9,}"></label>
     </div>
     <label class="fld"><span>E-mail <small>(nepovinné)</small></span><input name="email" type="email" autocomplete="email"></label>
-    <label class="fld"><span>Zpráva</span><textarea name="zprava" rows="4" placeholder="Např. byt 3+1, Poruba, chci prodat do léta."></textarea></label>
-    <label class="agree"><input type="checkbox" name="souhlas" required><span>Souhlasím se zpracováním údajů kvůli odpovědi na dotaz.</span></label>
-    <button class="btn btn--p btn--l" type="submit">Odeslat Simoně <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button>
-    <p class="err" role="alert" hidden>Doplňte prosím jméno, telefon a souhlas.</p>
+    <label class="fld"><span>Zpráva</span><textarea name="zprava" rows="4" placeholder="Např. byt 3+1 v Porubě, chci prodat do léta."></textarea></label>
+    <!-- Checkbox souhlasu vs. jen informace: ověřit skillem web-legal-compliance-cz -->
+    <label class="agree"><input type="checkbox" name="souhlas" required><span>Vaše údaje použiji jen k odpovědi na tento dotaz. Víc v zásadách ochrany osobních údajů.</span></label>
+    <button class="btn btn--p btn--l" type="submit">Odeslat Simoně <i class="dot" aria-hidden="true"></i></button>
+    <p class="err" role="alert" hidden>Doplňte prosím jméno a telefon, ať vám můžu zavolat.</p>
   </form>
-  <div class="ct-thanks" hidden tabindex="-1"><h3>Děkuji, ozvu se do 24 hodin</h3><p>V ukázce se zpráva nikam neodeslala. Na ostrém webu přijde Simoně e-mailem.</p></div>
+  <div class="ct-thanks" hidden tabindex="-1"><h3>Děkuji, mám to</h3><p>Ozvu se do 24&nbsp;hodin z čísla +420 778 033 655. Ať víte, komu to zvedáte.</p><p><small>V ukázce se zpráva nikam neodeslala.</small></p></div>
 </section>
 </main>
 
 <footer class="foot">
   <div class="foot-top">
     <a class="logo" href="#hlavni" aria-label="SVOBODOVA. GROUP"><svg><use href="#wm"/></svg></a>
-    <p class="claim">Realitní služby s vyšším standardem.</p>
-    <a class="btn btn--p" href="#kontakt" data-ocen>Ocenění zdarma <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+    <p class="claim">Prodej bytů a domů v Ostravě. Osobně a písemně.</p>
+    <a class="btn btn--p" href="#kontakt" data-ocen>Ocenění zdarma <i class="dot" aria-hidden="true"></i></a>
   </div>
   <div class="foot-cols">
     <div><h3>Kontakt</h3><a href="tel:+420778033655">+420 778 033 655</a><a href="mailto:simona@svobodovagroup.cz">simona@svobodovagroup.cz</a><span>Ostrava a okolí</span></div>
     <div><h3>Služby</h3><a href="#sluzby">Prodej</a><a href="#nabidka">Koupě</a><a href="#sluzby">Pronájem</a><a href="#kontakt" data-ocen>Ocenění</a></div>
-    <!-- DEMO, potvrdit s klientkou: firma, IČO, sídlo -->
-    <div><h3>Firma</h3><span>SVOBODOVA. GROUP s.r.o.</span><span>IČO doplníme</span><span>Zápis v obchodním rejstříku doplníme</span></div>
+    <!-- DEMO, potvrdit: právní forma, IČO, sídlo, zápis v rejstříku -->
+    <div><h3>Firma</h3><span>SVOBODOVA. GROUP</span><span>Ostrava, údaje o společnosti budou doplněny</span></div>
   </div>
-  <p class="foot-b"><span>© 2027 SVOBODOVA. GROUP</span><span>Ochrana osobních údajů · Cookies</span><span>Ukázka webu: Le Artist</span></p>
+  <p class="foot-b"><span>© 2027 SVOBODOVA. GROUP</span><span>Ochrana osobních údajů · Cookies</span><span>Web: Le Artist</span></p>
 </footer>
 
 <div class="mbar"><a class="btn btn--o" href="tel:+420778033655"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 3h2.6l1.3 3.6-1.8 1.2a9 9 0 0 0 4.6 4.6l1.2-1.8 3.6 1.3v2.6A1.6 1.6 0 0 1 15.4 16 12.5 12.5 0 0 1 4 4.6 1.6 1.6 0 0 1 5.5 3z"/></svg> Zavolat</a><a class="btn btn--p" href="#kontakt" data-ocen>Ocenění zdarma</a></div>
@@ -251,7 +295,7 @@
     <p class="dlg-price" id="d-price"></p>
     <dl class="dlg-specs" id="d-specs"></dl>
     <p id="d-text"></p>
-    <div class="dlg-ct"><a class="btn btn--p" href="#kontakt" data-zamer="koupit" data-close>Domluvit prohlídku <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a><a class="btn btn--o" href="tel:+420778033655"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 3h2.6l1.3 3.6-1.8 1.2a9 9 0 0 0 4.6 4.6l1.2-1.8 3.6 1.3v2.6A1.6 1.6 0 0 1 15.4 16 12.5 12.5 0 0 1 4 4.6 1.6 1.6 0 0 1 5.5 3z"/></svg> Zavolat Simoně</a></div>
+    <div class="dlg-ct"><a class="btn btn--p" href="#kontakt" data-zamer="koupit" data-close>Domluvit prohlídku <i class="dot" aria-hidden="true"></i></a><a class="btn btn--o" href="tel:+420778033655"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 3h2.6l1.3 3.6-1.8 1.2a9 9 0 0 0 4.6 4.6l1.2-1.8 3.6 1.3v2.6A1.6 1.6 0 0 1 15.4 16 12.5 12.5 0 0 1 4 4.6 1.6 1.6 0 0 1 5.5 3z"/></svg> Zavolat Simoně</a></div>
   </div>
 </dialog>
 <script src="assets/js/v5.js" defer></script>

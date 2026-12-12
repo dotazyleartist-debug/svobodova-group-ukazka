@@ -7,17 +7,11 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const LOK = { "ostrava-centrum": "Ostrava – centrum", poruba: "Ostrava – Poruba", zabreh: "Ostrava – Zábřeh a Hrabůvka", "ostrava-jih": "Ostrava – ostatní části", frydek: "Frýdek-Místek", havirov: "Havířov a Karviná", opava: "Opava", okoli: "Obce v okolí Ostravy", beskydy: "Beskydy" };
 const L = [
   { id: 1, typ: "byt", rezim: "prodej", img: "byt-centrum", title: "Byt 3+kk v cihlovém domě", lok: "ostrava-centrum", price: 5990000, m2: 92, disp: "3+kk", extra: "Vysoké stropy, sklep", stav: "Po rekonstrukci", text: "Světlý byt v cihlovém činžovním domě z počátku 20. století, nové rozvody, původní dřevěná okna po renovaci. Pár minut od centra." },
-  { id: 2, typ: "byt", rezim: "prodej", img: "byt-poruba", title: "Byt 3+1 po rekonstrukci", lok: "poruba", price: 3790000, m2: 68, disp: "3+1", extra: "Balkon, sklep", stav: "Po rekonstrukci", text: "Byt v revitalizovaném panelovém domě, nová koupelna a podlahy. Klidná strana do zeleně, školy a obchody u domu." },
-  { id: 3, typ: "byt", rezim: "prodej", img: "novostavba", title: "Byt 2+kk v novostavbě", lok: "zabreh", price: 4390000, m2: 56, disp: "2+kk", extra: "Lodžie, parkovací stání", stav: "Novostavba", text: "Nový byt v pětipodlažním domě, podlahové topení a lodžie orientovaná na západ." },
-  { id: 4, typ: "dum", rezim: "prodej", img: "dum-rodinny", title: "Rodinný dům 5+kk", lok: "okoli", price: 8900000, m2: 148, disp: "5+kk", extra: "Pozemek 1 120 m²", stav: "Novostavba", text: "Nízkoenergetický dům s dřevěným obkladem, tepelným čerpadlem a velkým prosklením do zahrady." },
   { id: 5, typ: "dum", rezim: "prodej", img: "radovka", title: "Řadový dům 4+kk", lok: "opava", price: 6850000, m2: 118, disp: "4+kk", extra: "Zahrádka, 2 parkovací stání", stav: "Novostavba", text: "Koncový dům z řadové zástavby v klidné části Opavy, podlahové topení a předzahrádka." },
-  { id: 6, typ: "dum", rezim: "prodej", img: "dum-frydek", title: "Dům 4+1 se zahradou", lok: "frydek", price: 7450000, m2: 136, disp: "4+1", extra: "Pozemek 780 m², garáž", stav: "Po rekonstrukci", text: "Cihlový dům s novou střechou a okny, vzrostlou zahradou a výhledem na Beskydy." },
   { id: 7, typ: "vila", rezim: "prodej", img: "vila-hulvaky", title: "Městská vila, Hulváky", lok: "ostrava-jih", price: 14900000, m2: 210, disp: "5+kk", extra: "Zahrada, dvojgaráž", stav: "Po rekonstrukci", text: "Funkcionalistická vila z 30. let po citlivé rekonstrukci, původní okna a soukromá zahrada." },
   { id: 8, typ: "chalupa", rezim: "prodej", img: "chalupa-beskydy", title: "Chalupa v Beskydech", lok: "beskydy", price: 5950000, m2: 126, disp: "4+1", extra: "Pozemek 2 300 m²", stav: "Po rekonstrukci", text: "Chalupa s novou střechou a výhledem na hřebeny. Celoroční přístup, vhodná i k rekreaci." },
   { id: 9, typ: "byt", rezim: "pronajem", img: "novostavba", title: "Pronájem bytu 2+kk", lok: "zabreh", price: 19500, m2: 58, disp: "2+kk", extra: "Lodžie, parkování", stav: "Novostavba", text: "Kompletně vybavená kuchyň, podlahové topení a lodžie na západ." },
   { id: 10, typ: "byt", rezim: "pronajem", img: "interier-byt", title: "Pronájem bytu 3+1", lok: "ostrava-centrum", price: 21000, m2: 82, disp: "3+1", extra: "Sklep, vybavená kuchyň", stav: "Po rekonstrukci", text: "Světlý byt v činžovním domě u centra, nové rozvody a koupelna." },
-  { id: 11, typ: "dum", rezim: "pronajem", img: "dum-frydek", title: "Pronájem domu 4+1", lok: "frydek", price: 29000, m2: 136, disp: "4+1", extra: "Zahrada, garáž", stav: "Po rekonstrukci", text: "Rodinný dům se zahradou, 10 minut do centra Frýdku-Místku." },
-  { id: 12, typ: "dum", rezim: "pronajem", img: "dum-rodinny", title: "Pronájem domu 4+kk", lok: "okoli", price: 34000, m2: 140, disp: "4+kk", extra: "Zahrada, garáž", stav: "Novostavba", text: "Nízkoenergetický dům na okraji obce, 15 minut do centra Ostravy." },
 ];
 const TYP = { byt: "Byt", dum: "Dům", vila: "Vila", chalupa: "Chalupa" };
 const PM2 = { "ostrava-centrum": 62000, poruba: 52000, zabreh: 50000, "ostrava-jih": 42000, frydek: 48000, havirov: 33000, opava: 47000, okoli: 40000 };
@@ -81,7 +75,7 @@ function fillSelects() {
 
 function card(o) {
   return `<li class="cd"><button type="button" class="cd-b" data-id="${o.id}" aria-label="Detail: ${o.title}, ${priceTxt(o)}">
-    <span class="cd-ph"><img src="assets/img/${o.img}.jpg" alt="" loading="lazy" width="1448" height="1086"><span class="cd-tag">${o.rezim === "prodej" ? "Prodej" : "Pronájem"} · ${TYP[o.typ]}</span></span>
+    <span class="cd-ph"><img src="assets/img/${o.img}.jpg" alt="${o.title}" loading="lazy" width="1448" height="1086"><span class="cd-tag">${o.rezim === "prodej" ? "Prodej" : "Pronájem"} · ${TYP[o.typ]}</span></span>
     <span class="cd-t">${o.title}</span>
     <span class="cd-l">${LOK[o.lok]}</span>
     <span class="cd-s">${o.disp} · ${o.m2} m² · ${o.stav}</span>
@@ -91,7 +85,8 @@ function card(o) {
 function render() {
   const list = L.filter((o) => match(o));
   const box = $("#cards");
-  if (box) box.innerHTML = list.length ? list.map(card).join("") : `<li class="cd-empty"><p>Tomu teď nic neodpovídá.</p><button type="button" class="btn btn--o" data-reset>Zrušit filtr</button></li>`;
+  /* DEMO: text prázdného výsledku, potvrdit se Simonou */
+  if (box) box.innerHTML = list.length ? list.map(card).join("") : `<li class="cd-empty"><p>Tohle teď v nabídce nemám. Napište mi, co hledáte.</p><button type="button" class="btn btn--o" data-reset>Zrušit filtr</button></li>`;
   const n = list.length;
   const cnt = $("#f-count");
   if (cnt) cnt.textContent = `${n} ${plural(n, "nemovitost", "nemovitosti", "nemovitostí")}`;
