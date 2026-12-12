@@ -238,8 +238,8 @@ document.addEventListener("click", (e) => {
 dlg?.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 
 /* ---------- Hlavička, menu, mobilní lišta ---------- */
-const top = $(".top"), mbtn = $(".menu-btn");
-const onScroll = () => top.classList.toggle("is-solid", scrollY > 40);
+const hdr = $(".top"), mbtn = $(".menu-btn");
+const onScroll = () => hdr.classList.toggle("is-solid", scrollY > 40);
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
 mbtn?.addEventListener("click", () => {
   const o = mbtn.getAttribute("aria-expanded") !== "true";
