@@ -138,13 +138,19 @@
     if (st.type === 'byt') { var a = st.area; var k = a < 45 ? 0 : a < 62 ? 1 : a < 85 ? 2 : a < 110 ? 3 : 4; var L = ['1+kk', '2+kk', '3+kk', '4+kk', '5+kk']; disp = [L[Math.max(0, k - 1)], L[k], L[k]]; if (k === 2) disp = ['2+1', '3+kk', '3+1']; }
     else if (st.type === 'dum') disp = ['RD 4+1', 'RD 5+kk', 'RD 5+1'];
     else disp = ['Stavební pozemek', 'Stavební pozemek', 'Zahrada'];
-    var html = '';
+    var html = '', DAYS = [38, 54], GAP = [-1.8, -3.4];
     for (var i = 0; i < 2; i++) {
       var m2 = Math.round(st.area * vm[i]);
       var pr = r10k(c.ppm * m2 * vp[i]);
-      html += '<li><div>' + disp[i] + ', ' + fmt(m2) + ' m²<span style="display:block">' + D[st.id][0].split(' ')[0] + ', ' + STREETS[(idx + i) % STREETS.length] + ' · ' + MONTHS[i] + '</span></div><b>' + fmt(pr) + ' Kč</b></li>';
+      var dn = DAYS[i] + (idx % 5) * 3, gp = GAP[i] - (idx % 3) * .3;
+      var gtxt = (gp < 0 ? '−' : '+') + Math.abs(gp).toFixed(1).replace('.', ',') + ' %';
+      html += '<li class="sale"><p class="sale-h"><b>' + disp[i] + ', ' + fmt(m2) + ' m²</b><span>' + D[st.id][0].split(' ')[0] + ', ' + STREETS[(idx + i) % STREETS.length] + ' · ' + MONTHS[i] + '</span></p>' +
+        '<p class="sale-pr">' + fmt(pr) + ' <small>Kč</small></p>' +
+        '<dl class="sale-s"><div><dt>Kč/m²</dt><dd>' + fmt(Math.round(pr / m2 / 10) * 10) + '</dd></div><div><dt>Prodáno za</dt><dd>' + dn + ' dní</dd></div><div><dt>Proti nabídce</dt><dd>' + gtxt + '</dd></div></dl></li>';
     }
     $('#sales').innerHTML = html;
+    var trz = Math.round((YEARS[YEARS.length - 1][1] / YEARS[0][1] - 1) * 100);
+    if ($('#zc-ppm')) { $('#zc-ppm').textContent = fmt(Math.round(c.ppm / 100) * 100); $('#zc-tr').textContent = '+' + trz + ' % od ' + YEARS[0][0]; $('#zc-obv').textContent = D[st.id][0]; }
     // minigraf v kartě: vývoj Kč/m² v obvodu (DEMO)
     var sp = $('#spark');
     if (sp) {
