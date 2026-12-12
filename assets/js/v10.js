@@ -146,7 +146,7 @@
       var pr = r10k(c.ppm * m2 * vp[i]);
       var dn = DAYS[i] + (idx % 5) * 3, gp = GAP[i] - (idx % 3) * .3;
       var gtxt = (gp < 0 ? '−' : '+') + Math.abs(gp).toFixed(1).replace('.', ',') + ' %';
-      html += '<li class="sale"><p class="sale-h"><b>' + disp[i] + ', ' + fmt(m2) + ' m²</b><span>' + D[st.id][0].split(' ')[0] + ', ' + STREETS[(idx + i) % STREETS.length] + ' · ' + MONTHS[i] + '</span></p>' +
+      html += '<li class="sale"><span class="tag sale-tag">Ukázka</span><p class="sale-h"><b>' + disp[i] + ', ' + fmt(m2) + ' m²</b><span>' + D[st.id][0].split(' ')[0] + ', ' + STREETS[(idx + i) % STREETS.length] + ' · ' + MONTHS[i] + '</span></p>' +
         '<p class="sale-pr">' + fmt(pr) + ' <small>Kč</small></p>' +
         '<dl class="sale-s"><div><dt>Kč/m²</dt><dd>' + fmt(Math.round(pr / m2 / 10) * 10) + '</dd></div><div><dt>Prodáno za</dt><dd>' + dn + ' dní</dd></div><div><dt>Proti nabídce</dt><dd>' + gtxt + '</dd></div></dl></li>';
     }

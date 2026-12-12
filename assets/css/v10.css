@@ -868,3 +868,36 @@ h1{font:800 clamp(56px,5.9vw,96px)/.98 var(--head);letter-spacing:-.04em;color:#
   .hdr{top:42px}
   .bar-off .hdr{top:10px}
 }
+/* v10 kolo 3: důvěra nové firmy, hlas Simony, kratší příběh */
+.nw{white-space:nowrap}
+.sign-av{display:flex;align-items:center;justify-content:center;white-space:nowrap;width:56px;height:56px;flex:none;border-radius:50%;background:#fff;color:var(--ink);font:800 24px/1 var(--head)}
+.sign b{font-size:18px;font-weight:700}
+.lead-q{display:block;margin-bottom:6px;color:#fff;font-weight:600}
+.w-per .sign-av{width:48px;height:48px;background:var(--ink);color:#fff;font-size:20px}
+.zc-src{font-size:14px;color:rgba(255,255,255,.7)}
+.sales li.sale{position:relative}
+.sales .sale-tag{left:auto;right:24px;top:22px;background:var(--surface);color:var(--ink);font-size:12px;grid-row:auto}
+.sales .sale-h{padding-right:88px}
+.sl-k li{background:var(--ink);color:#fff}
+.sl-k li:nth-child(2){background:var(--accent)}
+.sl-k h3{color:#fff}
+.sl-k p:not(.sl-n){color:rgba(255,255,255,.82)}
+.sl-r li{border:0;border-top:2px solid var(--ink);border-radius:0;padding:22px 0}
+@media (min-width:768px){
+  .story{padding:120px 0}
+  .story-h{margin-bottom:72px}
+  .chs{gap:96px}
+  .ch-wide .ch-fig img{aspect-ratio:16/9;object-fit:cover}
+  .ch-txt .ch-t{grid-column:2/9}
+  .ch-t p{font-size:18px;line-height:1.55;max-width:520px}
+  .ch-t h3{font-size:clamp(30px,2.6vw,40px)}
+  .story-end{margin-top:96px;padding-top:72px}
+  .story-end .ch-t{grid-column:1/11}
+  .ch-t .story-q{max-width:none;font-size:clamp(34px,3.2vw,46px)}
+  .ch-n{font-size:72px}
+}
+@media (max-width:767px){
+  .sign-av{width:44px;height:44px;font-size:20px}
+  .sales .sale-tag{right:16px;top:16px}
+}
+@media (max-width:1100px){ .sl-r li{flex-direction:column;gap:6px} }
