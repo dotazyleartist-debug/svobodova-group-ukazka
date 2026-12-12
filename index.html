@@ -7,9 +7,9 @@
 <meta name="description" content="Nastavte typ, čtvrť, plochu a stav a hned uvidíte orientační cenu své nemovitosti v Ostravě. Přesné ocenění z prodejů v katastru doloží Simona Svobodová.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/v7.css">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/v8.css">
 </head>
 <body>
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -19,8 +19,8 @@
     <a class="logo" href="#top" aria-label="Svobodova Group, domů">SVOBODOVA<span class="dot">.</span> GROUP</a>
     <nav class="nav" id="nav" aria-label="Hlavní menu">
       <a href="#oceneni" aria-current="page">Ocenění</a>
-      <a href="#nabidka">Nabídka</a>
       <a href="#jak-prodavam">Jak prodávám</a>
+      <a href="#nabidka">Nabídka</a>
       <a href="#o-mne">O mně</a>
       <a href="#kontakt">Kontakt</a>
       <a class="nav-tel" href="tel:+420778033655">+420 778 033 655</a>
@@ -33,39 +33,41 @@
 <main id="obsah">
 <section class="hero" id="oceneni">
   <div class="wrap">
-    <p class="eyebrow">Ocenění nemovitosti · Ostrava</p>
-    <h1>Kolik stojí váš <span class="tw" data-type-word>byt</span> v Ostravě<span class="q">?</span></h1>
-    <p class="lead">Nastavte čtyři věci a hned uvidíte orientační cenu. Přesnou vám doložím z prodejů v katastru.</p>
-
-    <div class="card" id="nastroj">
-      <div class="col col-in">
-        <fieldset class="blk b-typ">
-          <legend><span class="num">1</span>Typ</legend>
-          <div class="seg" id="seg" style="--i:0">
-            <i class="seg-thumb" aria-hidden="true"></i>
-            <label><input type="radio" name="typ" value="byt" checked><span>Byt</span></label>
-            <label><input type="radio" name="typ" value="dum"><span>Dům</span></label>
-            <label><input type="radio" name="typ" value="pozemek"><span>Pozemek</span></label>
-          </div>
-        </fieldset>
-
-        <div class="blk b-plocha">
-          <div class="lbl"><label for="area-num"><span class="num">3</span>Plocha</label></div>
-          <p class="big-area"><span id="area-out">68</span> m²</p>
-          <input class="range" id="area-rng" type="range" min="20" max="200" step="1" value="68" aria-label="Plocha v metrech čtverečních">
-          <div class="range-ends"><span id="rmin">20 m²</span><span class="num-wrap"><input id="area-num" type="number" inputmode="numeric" min="20" max="200" step="1" value="68"><b>m²</b></span><span id="rmax">200 m²</span></div>
-        </div>
-
-        <fieldset class="blk b-stav">
-          <legend><span class="num">4</span><span id="stav-title">Stav</span></legend>
-          <div class="stav" id="stav"></div>
-        </fieldset>
+    <div class="hero-grid">
+      <div class="hero-l">
+        <p class="eyebrow">Ocenění nemovitosti · Ostrava</p>
+        <h1>Kolik stojí váš <em class="tw" data-type-word>byt</em> v Ostravě<span class="q">?</span></h1>
+        <p class="lead">Nastavte čtyři věci a hned uvidíte orientační cenu. Přesnou vám doložím z prodejů v katastru.</p>
+        <button class="btn btn-b hero-cta" type="button" id="wiz-open">Ocenit byt za 30 s</button>
+        <p class="facts">Bez registrace · Bez závazku · Přesně do 48 h</p>
+        <p class="sign"><img src="assets/img/simona.jpg" alt="Ing. Simona Svobodová" width="40" height="40"><span>Ing. Simona Svobodová <small>ilustrační foto</small></span></p>
       </div>
 
-      <div class="col col-map">
-        <div class="blk b-map">
-          <div class="lbl"><span class="num">2</span>Čtvrť <span class="hint">23 obvodů Ostravy</span></div>
-          <svg class="map" id="map" viewBox="0 0 560 587" role="group" aria-label="Mapa 23 městských obvodů Ostravy, vyberte čtvrť">
+      <div class="hero-r">
+        <div class="hero-photo">
+          <img src="assets/img/ostrava-hero.jpg" alt="Dolní Vítkovice v Ostravě za slunečného dne" width="1500" height="1200" fetchpriority="high">
+          <p class="photo-credit">Foto: Czech Tea · <a href="https://commons.wikimedia.org/wiki/File:Doln%C3%AD_Oblast_V%C3%ADtkovice_2024.jpg" target="_blank" rel="noopener">CC BY 4.0</a></p>
+        </div>
+
+        <div class="card" id="nastroj">
+          <div class="q-row">
+            <span class="q-l" id="l-typ">Typ</span>
+            <div class="q-c"><div class="seg" id="seg" style="--i:0" role="radiogroup" aria-labelledby="l-typ">
+              <i class="seg-thumb" aria-hidden="true"></i>
+              <label><input type="radio" name="typ" value="byt" checked><span>Byt</span></label>
+              <label><input type="radio" name="typ" value="dum"><span>Dům</span></label>
+              <label><input type="radio" name="typ" value="pozemek"><span>Pozemek</span></label>
+            </div></div>
+          </div>
+
+          <div class="q-row">
+            <span class="q-l" id="l-obvod">Obvod</span>
+            <div class="q-c">
+              <button class="combo" id="combo" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="pop" aria-labelledby="l-obvod combo-v"><span id="combo-v">Poruba</span><i class="chev" aria-hidden="true"></i></button>
+              <div class="pop" id="pop" role="dialog" aria-label="Vyberte obvod Ostravy" hidden>
+                <ul class="pop-list" id="pop-list" role="listbox" aria-label="Obvody Ostravy"></ul>
+                <div class="pop-map">
+          <svg class="map" id="map-src" viewBox="0 0 560 587" role="group" aria-label="Mapa 23 městských obvodů Ostravy, vyberte čtvrť">
 <g role="radiogroup" aria-label="Čtvrť Ostravy">
 <path class="map-d" id="d-pustkovec" data-id="pustkovec" data-cx="110.3" data-cy="231.1" role="radio" aria-checked="false" tabindex="-1" aria-label="Pustkovec" d="M91.4 204.7L92.5 208.2L99.7 226.8L105 235.7L107.1 237.3L114.9 238.8L121.2 232.8L121.7 235.5L127.1 240.3L128.4 239.5L124.3 235.7L123.6 228.4L132.1 232.7L140.8 231.2L140.9 236.9L145.6 238.7L147.2 237.6L144.9 234.2L146.3 233.5L150 233.5L152 236.4L158.8 238.1L158.8 236.9L169.4 233L168.1 230.6L172.2 228.5L170.7 226.5L156.1 229.7L145.8 221.6L142.5 220.7L142.5 224L140.1 224.3L140 223.1L133.5 222.6L132.2 220.4L119.9 222.2L120.7 224.2L119.2 224.5L119.3 227.8L117.2 228.6L110.4 222.2L100.4 212.9L93.9 207Z"/>
 <path class="map-d" id="d-trebovice" data-id="trebovice" data-cx="198.6" data-cy="253" role="radio" aria-checked="false" tabindex="-1" aria-label="Třebovice" d="M197 269.3L203.5 271.8L206.8 271.4L210.2 273.7L215.8 270.4L214.6 268.7L218.8 269.5L226.7 267.6L227.3 279.3L241.3 281.3L242.1 279.7L248 268.2L249 256.5L248.1 249.3L247.2 249.3L243.5 254.2L236.1 255.1L227.7 248.6L208.5 241.3L199.8 229.1L198.9 217.2L198.5 215.6L194.2 214.6L193 216.7L179.3 224.6L177.6 225.3L177.9 225.7L174.1 228.8L181.4 234.5L184.4 240.8L184.2 245.8L180.5 252.6L180.9 255.4L183.9 258.8L183.1 263Z"/>
@@ -91,55 +93,113 @@
 <path class="map-d" id="d-plesna" data-id="plesna" data-cx="103" data-cy="178.6" role="radio" aria-checked="false" tabindex="-1" aria-label="Plesná" d="M67.5 156.4L67.3 157.1L72.8 157.1L76.3 165.3L78.4 174.3L78.4 183.4L77.5 184.8L76.3 186.4L75.5 187.2L73.5 188.4L91.1 204.4L91.4 204.7L93.9 207L100.4 212.9L103 215.3L104.5 215.3L105.4 212.8L113.6 211L116.8 203.3L115 200.5L118.2 198.7L126.3 197.4L128.3 195.4L136.5 200.7L141.8 202.2L144 200.6L143.3 198.3L143.4 197.8L144.6 189.4L139.7 180.8L143 176.7L143.6 172.1L140.9 170L134.2 169.6L133.8 169.6L130.4 165L120.6 160.9L122 155.8L120.8 151L106.7 141.5L101.7 132.2L94.6 130.1L94.7 132.5L91.7 136L95.8 147.6L92.9 152.3L89.1 152.7L82.6 143.6L77.6 139.6L69 123.9L67.3 125.3L67.6 129.2L62.5 136.3L64.3 138.9L64.1 146.5Z"/>
 <path class="map-d" id="d-proskovice" data-id="proskovice" data-cx="192.2" data-cy="514.2" role="radio" aria-checked="false" tabindex="-1" aria-label="Proskovice" d="M166.4 502.7L166.9 503.5L169.4 507.4L167.3 508.5L169.2 512.2L168.5 515.7L167.2 516.1L167.6 522.2L168.6 523.8L173.4 525.2L173.6 532.6L176.8 531.9L173.5 537.6L179.4 538.6L183.9 542.4L192.6 540.3L196.5 543.7L198.9 542.5L202 544.1L204.1 543.3L209.8 548.5L217.2 547.7L217.1 546.5L217 545.4L218 531.7L214.2 524.6L213.2 518L214.8 509.2L212.9 483.4L209.4 474.7L198.7 471.4L197.2 471.2L197.1 471.8L195.2 473.7L192.2 471.7L193.1 476.4L190.2 478.3L189.3 481.3L184.7 480.8L186.3 488.4L183.6 490.3L179.2 490.3L181.2 492.8L180.7 496.3L174.6 496.7L171.3 502.4Z"/>
 </g>
-<path id="ring" class="map-ring" aria-hidden="true" d=""/>
+<path class="map-ring" aria-hidden="true" d=""/>
 <g class="map-rivers" aria-hidden="true"><path class="map-river" data-river="Odra" d="M161.7 505.9L163.4 501.2L165.3 498.7L169.4 498.8L170.3 500.6L169 502.9L170.7 504.1L174 501.5L173 497.8L175.7 494.9L179.4 494.6L180 495L179.5 497.7L182.4 497.4L182.5 494.5L177.9 488.5L179.2 487.1L183.8 489.5L186.4 489L186.6 486L183.7 479.9L183.8 477.5L186.2 476.9L188.7 480.7L191 480.8L191.6 479.7L188.6 474.8L188.5 472.9L189.8 471.9L192.8 472.6L193.6 471.9L193.6 470.7L191 470.1L190 468L190.7 467L193.9 467.4L195.2 466.7L194.9 463.3L190.3 462.3L192 457.3L189.6 457.7L187.1 460.3L185.3 458.7L184.8 454.5L185.7 450.9L188.7 450.1L190.9 453.5L191.9 446.8L190 444.9L185.1 443.7L186 441.7L185.2 439L187.6 435.7L193.4 433.9L195.1 426.1L196.8 422.5L196.9 417.7L198.3 414.6L207.5 412.3L211.5 408.2L216.2 405.6L219.7 399.8M220.4 397.4L228.1 388.5L231.2 380L236.1 373.8L238.7 364.2L246.6 342.4L247.1 337.3L246.1 330.5L241.5 319.5L239.6 311.7L239.4 288.9L241.3 281.4L247.4 269.6L249.1 263.2L246.7 237L247 232.6L250 224.2L254.6 217.7L268.1 206.9L272.2 201.9L275.5 194.1L276.3 189.2M277.4 182L279.5 175.9L284.7 170.6L290.3 168.2L299 168M301.7 168L307.6 167.3L311.4 165.7L322 157L330.1 155.4L341.6 156L349.5 153.5L353.8 150.6L358.8 144.9L374.5 132.9L402 119.7L406.2 116.9L408.4 114.1M410.9 101.7L411.3 93.8L414.1 86.7L418.6 81.4L424.7 77.4M445 55.1L447.6 47.4L449.9 44.5M450.5 16.5L447.5 13.4L445.7 9.2L445.5 2.3"/><path class="map-river" data-river="Ostravice" d="M412.1 461.6L401 448.3L392.8 432.9L384.5 422.4L381.5 409.9L373.2 397.2L369.8 379.1L363.1 364.1L362.8 361.7L364.3 357.2L371.8 344.2L380.4 318.7L384.8 297.3L382.9 282.3L383.5 278.5L393.3 261L398.9 255.1L400.3 248.9L399.4 240.7L393.8 229.6L390.7 219.6L390.5 214.2L393.2 205.6L391.1 197.1L388.4 193L382.7 188.9L379.1 184.9L377.5 181.9L374.8 170L372.5 166.9L366.1 161.7L364.5 158.9L363.7 150.5L367.2 138.7"/></g>
-<g id="pin" class="pin" aria-hidden="true"><circle r="7"/></g>
 </svg>
-          <p class="map-credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
-          <p class="map-cur"><strong id="map-name">Poruba</strong></p>
-          <label class="sel-l" for="sel">Nebo vyberte ze seznamu</label>
-          <select id="sel"><option value="pustkovec">Pustkovec</option><option value="trebovice">Třebovice</option><option value="krasne-pole">Krásné Pole</option><option value="martinov">Martinov</option><option value="svinov">Svinov</option><option value="poruba">Poruba</option><option value="nova-ves">Nová Ves</option><option value="hostalkovice">Hošťálkovice</option><option value="petrkovice">Petřkovice</option><option value="lhotka">Lhotka</option><option value="marianske-hory">Mariánské Hory a Hulváky</option><option value="moravska-ostrava">Moravská Ostrava a Přívoz</option><option value="slezska">Slezská Ostrava</option><option value="michalkovice">Michálkovice</option><option value="radvanice">Radvanice a Bartovice</option><option value="vitkovice">Vítkovice</option><option value="jih">Ostrava-Jih</option><option value="hrabova">Hrabová</option><option value="polanka">Polanka nad Odrou</option><option value="stara-bela">Stará Bělá</option><option value="nova-bela">Nová Bělá</option><option value="plesna">Plesná</option><option value="proskovice">Proskovice</option></select>
-        </div>
-      </div>
-
-      <div class="col col-res" id="res-col">
-        <div class="res" id="res">
-          <p class="res-tag">Orientační odhad · DEMO data</p>
-          <p class="res-range"><span class="n" id="lo">0</span><span class="n" id="hi">0</span></p>
-          <p class="sr-only" id="live" aria-live="polite"></p>
-          <p class="res-m2">≈ <b id="m2">0</b> Kč/m²</p>
-
-          <div class="axis">
-            <div class="axis-line"><i class="axis-dot" id="axis-dot"></i></div>
-            <div class="axis-lab"><span>levnější</span><span>dražší</span></div>
-            <p class="axis-cap" id="axis-cap"></p>
+                  <p class="map-credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div class="person">
-            <img src="assets/img/simona.jpg" alt="Ing. Simona Svobodová" width="56" height="56">
-            <p><strong>Ing. Simona Svobodová <span class="ilu">ilustrační foto</span></strong>Přesnou cenu vám doložím z prodejů v katastru do 48 h.</p>
-          </div>
-          <button class="btn btn-w" type="button" data-open-form>Chci přesné ocenění</button>
-
-          <div class="chart-w">
-            <p class="sub">Kč/m² v obvodu, 2022–2026 <span>DEMO</span></p>
-            <div class="chart" id="chart"></div>
+          <div class="q-row">
+            <label class="q-l" for="area-rng">Plocha</label>
+            <div class="q-c q-c-plocha">
+              <input class="range" id="area-rng" type="range" min="20" max="200" step="1" value="68" aria-label="Plocha v metrech čtverečních">
+              <label class="area-v"><input id="area-num" type="text" inputmode="numeric" maxlength="4" value="68" aria-label="Plocha v m², klepnutím upravíte"><b>m²</b></label>
+            </div>
           </div>
 
-          <div class="sales">
-            <p class="sub">Podobné prodeje <span>DEMO</span></p>
-            <ul id="sales"></ul>
+          <div class="q-row">
+            <span class="q-l" id="stav-title">Stav</span>
+            <div class="q-c"><div class="chips" id="stav" role="radiogroup" aria-labelledby="stav-title"></div><span class="chip-cap" id="stav-cap"></span></div>
+          </div>
+
+          <div class="res" id="res">
+            <p class="res-tag">Orientační odhad · DEMO data</p>
+            <p class="res-range" id="res-range"><span class="n" id="lo">0</span><span class="n" id="hi">0</span></p>
+            <p class="sr-only" id="live" aria-live="polite"></p>
+            <p class="res-m2">≈ <b id="m2">0</b> Kč/m²</p>
+            <div class="res-foot">
+              <div class="axis">
+                <div class="axis-line"><i class="axis-dot" id="axis-dot"></i></div>
+                <div class="axis-lab"><span>levnější</span><span>dražší</span></div>
+                <p class="axis-cap" id="axis-cap"></p>
+              </div>
+              <button class="btn btn-b btn-cta" type="button" data-open-form>Chci přesné ocenění</button>
+            </div>
           </div>
         </div>
       </div>
     </div>
+  </div>
+</section>
 
-    <p class="facts">Bez registrace · Bez závazku · Přesné ocenění zdarma do 48 h <span class="demo">DEMO</span></p>
+<!-- ZA ČÍSLEM -->
+<section class="zc" id="za-cislem" aria-labelledby="h-zc">
+  <div class="wrap">
+    <div class="zc-h">
+      <h2 id="h-zc">Co je za číslem</h2>
+      <p>Stejná data jako v odhadu nahoře: <b id="zc-ctx">byty v Porubě</b>. Přesnou cenu doložím z reálných prodejů v katastru.</p>
+    </div>
+    <div class="zc-g">
+      <div class="zc-c">
+        <p class="sub">Kč/m² v obvodu, 2022–2026 <span>DEMO</span></p>
+        <div class="chart" id="chart"></div>
+      </div>
+      <div class="zc-c sales">
+        <p class="sub">Podobné prodeje <span>DEMO</span></p>
+        <ul id="sales"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PŘÍBĚH PRODEJE -->
+<section class="story" id="jak-prodavam" aria-labelledby="h-story">
+  <div class="wrap">
+    <header class="story-h">
+      <p class="eyebrow">Příběh prodeje · 5 kroků</p>
+      <h2 id="h-story">Tohle číslo je začátek. Takhle pokračujeme<span class="dot">.</span></h2>
+      <p class="sec-lead">Od prvního hovoru po předání klíčů. U každého kroku víte, co dělám a kdy se ozvu.</p>
+    </header>
+
+    <ol class="chs" id="chs">
+      <li class="ch ch-wide" data-rv>
+        <figure class="ch-fig"><picture><source type="image/webp" srcset="assets/img/pribeh/pribeh-1-oceneni-800.webp 800w, assets/img/pribeh/pribeh-1-oceneni.webp 1280w" sizes="(max-width:767px) 100vw, 56vw"><img src="assets/img/pribeh/pribeh-1-oceneni.jpg" alt="Makléřka měří obývací pokoj laserovým metrem a zapisuje do tabletu" width="1280" height="1024" loading="lazy" decoding="async"></picture><figcaption>Ilustrační foto</figcaption></figure>
+        <div class="ch-t"><span class="ch-n">01</span><h3>Ocenění u vás doma</h3><p>Přijedu, byt projdu a změřím. Cenu nestavím na dojmu, ale na prodejích z katastru ve vašem domě a okolí, třeba v Porubě nebo Zábřehu.</p><p class="ch-m">Do 48 h písemně · zdarma · bez závazku</p></div>
+      </li>
+      <li class="ch ch-tall" data-rv>
+        <figure class="ch-fig"><picture><source type="image/webp" srcset="assets/img/pribeh/pribeh-2-priprava-foto.webp 546w" sizes="(max-width:767px) 100vw, 40vw"><img src="assets/img/pribeh/pribeh-2-priprava-foto.jpg" alt="Fotograf na stativu fotí připravený obývací pokoj" width="546" height="724" loading="lazy" decoding="async"></picture><figcaption>Ilustrační foto</figcaption></figure>
+        <div class="ch-t"><span class="ch-n">02</span><h3>Příprava a fotky</h3><p>Než byt ukážu lidem, ukážu ho fotografovi. Poradím s úklidem a světlem, objednám fotky a půdorys. Inzerát vám pošlu ke schválení a bez vás nic nezveřejním.</p><p class="ch-m">Fotograf a půdorys v ceně <span class="demo">DEMO, potvrdit</span></p></div>
+      </li>
+      <li class="ch ch-wide" data-rv>
+        <figure class="ch-fig"><picture><source type="image/webp" srcset="assets/img/pribeh/pribeh-3-prohlidka-800.webp 800w, assets/img/pribeh/pribeh-3-prohlidka.webp 1066w" sizes="(max-width:767px) 100vw, 56vw"><img src="assets/img/pribeh/pribeh-3-prohlidka.jpg" alt="Mladý pár si při prohlídce prázdného bytu prohlíží výhled z okna" width="1066" height="853" loading="lazy" decoding="async"></picture><figcaption>Ilustrační foto</figcaption></figure>
+        <div class="ch-t"><span class="ch-n">03</span><h3>Prohlídky dělám já</h3><p>Zájemce si předem prověřím, takže k vám nechodí turisté. Každý pátek vám pošlu, kdo byl, co říkal a co nabídl.</p><p class="ch-m">Přehled každý pátek</p></div>
+      </li>
+      <li class="ch ch-tall" data-rv>
+        <figure class="ch-fig"><picture><source type="image/webp" srcset="assets/img/pribeh/pribeh-4-podpis.webp 756w" sizes="(max-width:767px) 100vw, 40vw"><img src="assets/img/pribeh/pribeh-4-podpis.jpg" alt="Ruka s perem podepisuje smlouvu na dřevěném stole" width="756" height="740" loading="lazy" decoding="async"></picture><figcaption>Ilustrační foto</figcaption></figure>
+        <div class="ch-t"><span class="ch-n">04</span><h3>Vyjednání a smlouvy</h3><p>Nabídky vám položím vedle sebe a řeknu, kterou bych vzala já. Rozhodujete vy. Smlouvy připraví advokát a peníze leží v úschově, dokud se nezapíše vklad.</p><p class="ch-m">Advokátní úschova <span class="demo">DEMO, potvrdit</span></p></div>
+      </li>
+      <li class="ch ch-wide" data-rv>
+        <figure class="ch-fig"><picture><source type="image/webp" srcset="assets/img/pribeh/pribeh-5-klice-800.webp 800w, assets/img/pribeh/pribeh-5-klice.webp 1280w" sizes="(max-width:767px) 100vw, 56vw"><img src="assets/img/pribeh/pribeh-5-klice.jpg" alt="Předání klíčů ve dveřích bytu" width="1280" height="1024" loading="lazy" decoding="async"></picture><figcaption>Ilustrační foto</figcaption></figure>
+        <div class="ch-t"><span class="ch-n">05</span><h3>Předání klíčů</h3><p>U předání jsem s vámi. Zapíšeme stavy měřičů, přepíšeme energie a podepíšeme protokol. Provizi platíte až z kupní ceny, po prodeji.</p><p class="ch-m">Provize 3 % z kupní ceny <span class="demo">DEMO, potvrdit</span></p></div>
+      </li>
+    </ol>
+
+    <div class="story-end" data-rv>
+      <figure class="ch-fig"><picture><source type="image/webp" srcset="assets/img/pribeh/pribeh-6-ostrava-800.webp 800w, assets/img/pribeh/pribeh-6-ostrava.webp 1016w" sizes="(max-width:767px) 100vw, 40vw"><img src="assets/img/pribeh/pribeh-6-ostrava.jpg" alt="Ranní ulice v centru Ostravy s věží Nové radnice" width="1016" height="1024" loading="lazy" decoding="async"></picture><figcaption>Ilustrační foto</figcaption></figure>
+      <div class="ch-t">
+        <p class="eyebrow">Ostrava a okolí</p>
+        <p class="story-q">Prodávám jen tady. Znám domy v Porubě, ulice v Moravské Ostravě i ceny v Zábřehu.</p>
+        <div class="story-a"><a class="btn btn-b" href="#oceneni" data-start>Začít oceněním</a><a class="lnk" href="tel:+420778033655">+420 778 033 655</a></div>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- NABÍDKA -->
-<section class="sec" id="nabidka" aria-labelledby="h-nab">
+<section class="sec sec-alt" id="nabidka" aria-labelledby="h-nab">
   <div class="wrap">
     <div class="sec-h">
       <div>
@@ -216,25 +276,6 @@
   </div>
 </section>
 
-<!-- JAK PRODÁVÁM -->
-<section class="sec sec-alt" id="jak-prodavam" aria-labelledby="h-jak">
-  <div class="wrap">
-    <div class="sec-h">
-      <div>
-        <p class="eyebrow">Jak prodávám</p>
-        <h2 id="h-jak">Čtyři kroky od ocenění po klíče<span class="dot">.</span></h2>
-        <p class="sec-lead">U každého kroku víte, co dělám a kdy se ozvu.</p>
-      </div>
-    </div>
-    <ol class="steps">
-      <li><span class="st-n">01.</span><h3>Přesné ocenění.</h3><p>Odhad z webu je orientační. Přesné ocenění vám doložím prodeji z katastru do 48&nbsp;hodin, zdarma a bez závazku.</p></li>
-      <li><span class="st-n">02.</span><h3>Příprava a inzerce.</h3><p>Fotky od fotografa, půdorys, popis. Pak inzerát na hlavních realitních portálech. Cenu bez vašeho podpisu nezměním.</p></li>
-      <li><span class="st-n">03.</span><h3>Prohlídky a jednání.</h3><p>Prohlídky dělám já. Zájemce prověřím předem a nabídky vám pošlu vedle sebe. Každý pátek víte, jak to jde. Rozhodujete vy.</p></li>
-      <li><span class="st-n">04.</span><h3>Smlouvy a klíče.</h3><p>Rezervace, kupní smlouva, úschova peněz, vklad do katastru, předání. Provizi platíte jen z kupní ceny, až po prodeji: 3&nbsp;%. <span class="demo">DEMO, potvrdit: výše provize, splatnost, co je v ceně</span></p></li>
-    </ol>
-  </div>
-</section>
-
 <!-- O MNĚ -->
 <section class="sec" id="o-mne" aria-labelledby="h-mne">
   <div class="wrap about">
@@ -307,16 +348,62 @@
     <div class="ftr-top">
       <a class="logo" href="#top">SVOBODOVA<span class="dot">.</span> GROUP</a>
       <p>Prodávám byty a domy v Ostravě a okolí. Jeden člověk, jedno číslo: <a href="tel:+420778033655">+420&nbsp;778&nbsp;033&nbsp;655</a>.</p>
-      <nav aria-label="Patička"><a href="#nabidka">Nabídka</a><a href="#jak-prodavam">Jak prodávám</a><a href="#o-mne">O mně</a><a href="#kontakt">Kontakt</a></nav>
+      <nav aria-label="Patička"><a href="#jak-prodavam">Jak prodávám</a><a href="#nabidka">Nabídka</a><a href="#o-mne">O mně</a><a href="#kontakt">Kontakt</a></nav>
     </div>
     <p class="ftr-legal">SVOBODOVA. GROUP, IČO 000 00 000 <span class="demo">DEMO</span> · © 2027 · Ochrana osobních údajů · Cookies · Web: Le Artist</p>
     <p class="ftr-legal">Orientační odhad je vypočten z ukázkových dat a nenahrazuje znalecký posudek.</p>
   </div>
 </footer>
 
-<div class="sticky" id="sticky" aria-hidden="true">
-  <p><small>Orientační odhad</small><strong id="st-val">–</strong></p>
-  <button class="btn btn-b" type="button" data-open-form tabindex="-1">Chci přesné ocenění</button>
+<div class="wiz" id="wiz" role="dialog" aria-modal="true" aria-label="Ocenění nemovitosti" hidden>
+  <div class="wiz-top">
+    <button class="wiz-ib" type="button" id="w-back" aria-label="Zpět">&larr;</button>
+    <p id="w-count" aria-live="polite">Krok 1 z 4</p>
+    <button class="wiz-ib" type="button" id="w-x" aria-label="Zavřít průvodce">&times;</button>
+  </div>
+  <div class="wiz-bar" id="w-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wiz-body">
+    <section class="ws" data-step="1" aria-labelledby="w-h1">
+      <h2 id="w-h1" tabindex="-1">Co chcete ocenit?</h2>
+      <div class="tiles" id="w-typ"></div>
+    </section>
+    <section class="ws" data-step="2" aria-labelledby="w-h2">
+      <h2 id="w-h2" tabindex="-1">Kde se nachází?</h2>
+      <input class="w-search" id="w-q" type="search" placeholder="Hledat obvod" aria-label="Hledat obvod" autocomplete="off">
+      <div class="w-tog"><button type="button" id="w-tl" aria-pressed="true">Seznam</button><button type="button" id="w-tm" aria-pressed="false">Mapa</button></div>
+      <ul class="w-list" id="w-list" role="listbox" aria-label="Obvody Ostravy"></ul>
+      <div class="w-map" id="w-map" hidden></div>
+    </section>
+    <section class="ws" data-step="3" aria-labelledby="w-h3">
+      <h2 id="w-h3" tabindex="-1">Jaká je plocha?</h2>
+      <p class="w-area"><span id="w-area-out">68</span><b>m²</b></p>
+      <div class="w-pm"><button type="button" id="w-minus" aria-label="Ubrat 1 m²">&minus;</button><input class="range" id="w-rng" type="range" min="20" max="200" step="1" value="68" aria-label="Plocha v metrech čtverečních"><button type="button" id="w-plus" aria-label="Přidat 1 m²">+</button></div>
+      <div class="w-ends"><span id="w-rmin">20 m²</span><span id="w-rmax">200 m²</span></div>
+      <div class="w-fix"><button class="btn btn-b" type="button" id="w-next3">Pokračovat</button></div>
+    </section>
+    <section class="ws" data-step="4" aria-labelledby="w-h4">
+      <h2 id="w-h4" tabindex="-1">V jakém je stavu?</h2>
+      <div class="tiles" id="w-stav"></div>
+    </section>
+    <section class="ws w-res" data-step="5" aria-labelledby="w-h5">
+      <h2 id="w-h5" tabindex="-1">Váš orientační odhad</h2>
+      <div class="res">
+        <p class="res-tag">Orientační odhad · DEMO data</p>
+        <p class="res-range"><span class="n" id="wlo">0</span><span class="n" id="whi">0</span></p>
+        <p class="sr-only" id="w-live" aria-live="polite"></p>
+        <p class="res-m2">≈ <b id="wm2">0</b> Kč/m²</p>
+        <div class="res-foot"><div class="axis">
+          <div class="axis-line"><i class="axis-dot" id="wdot"></i></div>
+          <div class="axis-lab"><span>levnější</span><span>dražší</span></div>
+          <p class="axis-cap" id="wcap"></p>
+        </div></div>
+      </div>
+      <div class="w-sum"><span id="w-sum"></span><button type="button" id="w-edit">Upravit</button></div>
+      <div class="w-zc"><p class="w-zc-h">Co je za číslem <span>DEMO</span></p><ul id="w-zc"></ul></div>
+      <p class="w-per"><img src="assets/img/simona.jpg" alt="Ing. Simona Svobodová" width="48" height="48"><span><strong>Ing. Simona Svobodová</strong>Přesnou cenu vám doložím z prodejů v katastru do 48 h.</span></p>
+      <div class="w-fix"><button class="btn btn-b" type="button" id="w-cta">Chci přesné ocenění</button></div>
+    </section>
+  </div>
 </div>
 
 <dialog class="dlg" id="dlg" aria-labelledby="dlg-t">
@@ -342,6 +429,6 @@
   </div>
 </dialog>
 
-<script src="assets/js/v7.js"></script>
+<script src="assets/js/v8.js"></script>
 </body>
 </html>
