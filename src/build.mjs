@@ -81,7 +81,7 @@ const COPY = {
   b: { eye: "Ing. Simona Svobodová · realitní makléřka",
     h1: 'Prodej vašeho domova povedu <em class="hl">osobně a bez starostí<i class="dot"></i></em>',
     lead: "Jsem Simona a celý prodej vedu sama: ocenění, fotky, prohlídky, vyjednávání i smlouvy. Vy se dozvíte jen to podstatné a podepíšete hotové." },
-  c: { eye: "Real estate for a higher standard",
+  c: { eye: "Realitní makléřka · Ostrava a okolí",
     h1: '<span>Prodám váš domov</span><span class="acc">za nejlepší cenu</span>',
     lead: "Osobně, od ocenění po předání klíčů. Bez call centra a bez přeposílání mezi makléři." },
 };
@@ -103,9 +103,6 @@ const hero = (k) => `<section class="hero" aria-labelledby="h1">
     <!-- DEMO, potvrdit s klientkou: provize, lhůty -->
     <ul class="proof">
       <li class="proof-who"><img src="assets/img/simona.jpg" alt="" width="48" height="48"><span><b>Ing. Simona Svobodová</b>mluvíte přímo se mnou</span></li>
-      <li><b>Do 24 h</b>odpověď</li>
-      <li><b>0 Kč</b>ocenění</li>
-      <li><b>Od 3 %</b>provize</li>
     </ul>
   </div>
   <button class="hero-pause" type="button" aria-pressed="false" hidden><span class="hp-i" aria-hidden="true"></span><span class="hp-t">Pozastavit video</span></button>
@@ -241,9 +238,8 @@ const sections = () => `
 </section>
 
 <section class="sec revs" aria-labelledby="h-revs">
-  <div class="sec-h"><h2 id="h-revs" class="h2">Co říkají klienti</h2><p>Kancelář startuje 1. 2. 2027. Sem přijdou doslovné recenze z Google profilu, s odkazem, žádné vymyšlené.</p></div>
-  <!-- DEMO: místo pro recenze. Nevkládat vymyšlené. Po startu napojit Google profil (hodnocení + odkaz i do hero). -->
-  <div class="rev-slots" aria-hidden="true"><div class="rev-slot"><span class="stars">★★★★★</span><i></i><i></i><i class="s"></i><small>Recenze z Googlu</small></div><div class="rev-slot"><span class="stars">★★★★★</span><i></i><i></i><i class="s"></i><small>Recenze z Googlu</small></div><div class="rev-slot"><span class="stars">★★★★★</span><i></i><i></i><i class="s"></i><small>Recenze z Googlu</small></div></div>
+  <!-- DEMO, potvrdit s klientkou -->
+  <figure class="quote"><blockquote id="h-revs">„Prodej má jednoho člověka od prvního telefonátu po podpis u notáře. Vy vždycky víte, co se děje a co bude dál.“</blockquote><figcaption>Simona Svobodová, SVOBODOVA. GROUP</figcaption></figure>
 </section>
 
 <section class="sec faq" aria-labelledby="h-faq">
