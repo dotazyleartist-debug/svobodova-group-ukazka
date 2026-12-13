@@ -16,8 +16,10 @@ main h2,.ft h2{margin:0;font:500 clamp(1.875rem,1.2rem + 1.9vw,2.75rem)/1.08 var
 main h3,.ft h3{margin:0;text-wrap:balance}
 main p,.ft p,main li{text-wrap:pretty}
 .sell__t,.fq summary,.nb__n,.ag__f dd{text-wrap:balance}
-main :focus-visible,.ft :focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:4px}
-.credit{position:absolute;z-index:2;right:14px;bottom:12px;font:500 12px/1.2 var(--t);color:rgba(255,255,255,.82);text-shadow:0 1px 6px rgba(0,0,0,.55)}
+main :focus-visible,.ft :focus-visible{outline:2px solid var(--a);outline-offset:3px}
+/* tmavé plochy: světlý ring */
+.std :focus-visible,.ft__dk :focus-visible,.val__txt :focus-visible,.sell:focus-visible{outline-color:var(--a-l)}
+.credit{position:absolute;z-index:2;right:14px;bottom:12px;padding:3px 8px;border-radius:4px;background:rgba(14,15,15,.62);font:500 12px/1.2 var(--t);color:#fff}
 .sd{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--a);flex:none}
 .cd{font:700 14px/1 var(--t);font-variant-numeric:tabular-nums;color:var(--a)}
 
@@ -122,7 +124,7 @@ main :focus-visible,.ft :focus-visible{outline:2px solid var(--a);outline-offset
 
 /* ---------- 3 PRODEJ S NÁMI ---------- */
 .sl{padding:var(--sec) 0;background:var(--surface)}
-.sl__hd{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 48px;align-items:end;margin-bottom:56px}
+.sl__hd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px var(--gx);align-items:end;margin-bottom:56px}
 .sl__hd p{margin:0;font-size:19px;line-height:1.58;color:var(--mute);max-width:44ch}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);counter-reset:s}
 .steps li{position:relative;padding-top:24px;border-top:2px solid var(--ink);display:flex;flex-direction:column;gap:10px}
@@ -132,10 +134,11 @@ main :focus-visible,.ft :focus-visible{outline:2px solid var(--a);outline-offset
 .steps .cd{margin-top:auto;padding-top:8px}
 .steps li:last-child{border-bottom:0}
 /* provize transparentně: jeden bílý panel na šedé, výpočet jako účtenka (tabular), ne metrika */
-.fee{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:32px var(--gx);margin-top:72px;padding:clamp(28px,3vw,48px);border-radius:var(--r2);background:#fff}
+/* 1. sloupec končí tak, aby 2. začínal na ose 5/7 stránky (x≈655 při 1440) */
+.fee{--fp:clamp(28px,3vw,48px);display:grid;grid-template-columns:calc((100% + 2*var(--fp) - var(--gx))*5/12 - var(--fp)) minmax(0,4fr) minmax(0,3fr);gap:32px var(--gx);margin-top:72px;padding:var(--fp);border-radius:var(--r2);background:#fff}
 .fee h3{font:600 clamp(1.5rem,1.2rem + .9vw,2rem)/1.15 var(--d);letter-spacing:-.018em}
 .fee__lead{margin:12px 0 0;color:var(--mute);max-width:40ch}
-.fee__calc{margin:28px 0 0;max-width:380px;font-variant-numeric:tabular-nums}
+.fee__calc{margin:28px 0 0;font-variant-numeric:tabular-nums}
 .fee__calc div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--ln)}
 .fee__calc dt{color:var(--mute)}
 .fee__calc dd{margin:0;font-weight:600}
@@ -154,7 +157,7 @@ main :focus-visible,.ft :focus-visible{outline:2px solid var(--a);outline-offset
 .std__ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:saturate(.95) contrast(1.1) brightness(1.12)}
 .std::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,15,15,.2) 0,rgba(14,15,15,.5) 200px,rgba(14,15,15,.86) 400px,rgba(14,15,15,.97) 560px,var(--ink) 700px)}
 .std .credit{top:14px;bottom:auto}
-.std__hd{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:end;margin-bottom:48px}
+.std__hd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px var(--gx);align-items:end;margin-bottom:48px}
 .std__hd h2{color:#fff;grid-row:span 2;font-size:clamp(2.375rem,1.2rem + 3.4vw,4.25rem);letter-spacing:-.03em;line-height:1}
 .std .dot{color:var(--a-l)}
 .std__hd p{margin:0;font-size:19px;line-height:1.55;color:#E3E6E4;max-width:40ch;text-shadow:0 1px 12px rgba(0,0,0,.45)}
@@ -162,7 +165,9 @@ main :focus-visible,.ft :focus-visible{outline:2px solid var(--a);outline-offset
 .std__pr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
 .std__pr:hover{background:#fff;color:var(--ink)}
 .std__l{list-style:none;margin:0;padding:0;border-top:1px solid rgba(244,244,242,.22);counter-reset:none}
-.std__l li{display:grid;grid-template-columns:96px minmax(0,440px) minmax(0,1fr);gap:8px 32px;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(244,244,242,.12);transition:background-color .2s var(--ease)}
+/* --std: kód | závazek | ověření; 3. sloupec na ose 5/7 (x≈655 při 1440) */
+.std{--std:96px calc((100% - var(--gx))*5/12 + var(--gx) - 160px) minmax(0,1fr)}
+.std__l li{display:grid;grid-template-columns:var(--std);gap:8px 32px;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(244,244,242,.12);transition:background-color .2s var(--ease)}
 .std__l li:target{background:rgba(61,214,160,.08)}
 .std__k{display:flex;align-items:center;gap:10px}
 .std__l b{font:700 15px/1 var(--t);font-variant-numeric:tabular-nums;color:#fff}
@@ -172,7 +177,8 @@ main :focus-visible,.ft :focus-visible{outline:2px solid var(--a);outline-offset
 .std .sd{background:var(--a-l)}
 .std .ver{vertical-align:2px}
 /* ručení majitelky: závěr Standardu */
-.std__ru{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:24px 32px;margin-top:48px;padding-left:128px;align-items:start}
+.std__ru{display:grid;grid-template-columns:var(--std);gap:24px 32px;margin-top:48px;align-items:start}
+.std__ru h3{grid-column:2}
 .std__ru h3{font:600 clamp(1.375rem,1.1rem + .8vw,1.75rem)/1.2 var(--d);letter-spacing:-.015em;color:#fff}
 .std__ru p{margin:0;color:var(--wt2);font-size:17px;max-width:52ch}
 .std__ru p+p{margin-top:12px}
@@ -183,8 +189,9 @@ main :focus-visible,.ft :focus-visible{outline:2px solid var(--a);outline-offset
 /* ---------- PATIČKA ---------- */
 .ft.contact{background:none;color:var(--ink);padding:0}
 .ft__con{padding:var(--sec) 0;background:#fff;border-top:1px solid var(--ln)}
-.ft__grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px var(--gx);align-items:start}
-.ft__lead{margin:20px 0 32px;font-size:19px;color:var(--mute);max-width:40ch}
+.ft__hd{margin-bottom:40px}
+.ft__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px var(--gx);align-items:stretch}
+.ft__lead{margin:20px 0 0;font-size:19px;color:var(--mute);max-width:40ch}
 .agc{display:flex;gap:20px;align-items:center;padding:20px;border:1px solid var(--ln);border-radius:var(--r2);max-width:480px}
 .agc img{width:96px;height:120px;object-fit:cover;border-radius:4px;flex:none}
 .agc p{margin:0}
@@ -208,8 +215,8 @@ main :focus-visible,.ft :focus-visible{outline:2px solid var(--a);outline-offset
 .kf .fine{font-size:14px}
 /* Co se stane po kontaktu: osa pod kartou makléře (vyplní levý sloupec) */
 .nxt{list-style:none;margin:40px 0 0;padding:0;max-width:480px;border-top:1px solid var(--ln)}
-.nxt li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--ln);font-size:16px;line-height:1.45;color:var(--mute)}
-.nxt time,.nxt .nxt__w{font:600 15px/1.45 var(--t);color:var(--a-d);font-variant-numeric:tabular-nums}
+.nxt li{display:grid;grid-template-columns:124px minmax(0,1fr);gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--ln);font-size:16px;line-height:1.45;color:var(--mute)}
+.nxt time,.nxt .nxt__w{white-space:nowrap;font:600 15px/1.45 var(--t);color:var(--a-d);font-variant-numeric:tabular-nums}
 .nxt b{display:block;color:var(--ink);font-weight:600}
 .nxt__h{margin:40px 0 0;font:600 18px/1.3 var(--d)}
 .nxt__h+.nxt{margin-top:12px}
@@ -253,7 +260,6 @@ main :focus-visible,.ft :focus-visible{outline:2px solid var(--a);outline-offset
   .steps{grid-template-columns:1fr 1fr;row-gap:40px}
   .fee{grid-template-columns:1fr 1fr}
   .fee>div:first-child{grid-column:1/-1}
-  .std__ru{padding-left:0}
   .ft__cols{grid-template-columns:1fr 1fr}
 }
 @media (max-width:900px){
@@ -280,7 +286,7 @@ main :focus-visible,.ft :focus-visible{outline:2px solid var(--a);outline-offset
 @media (max-width:760px){
   .fee{grid-template-columns:1fr;margin-top:48px;padding:24px 20px}
   .fee>div:first-child{grid-column:auto}
-  .nxt li{grid-template-columns:88px minmax(0,1fr);gap:4px 14px}
+  .nxt li{grid-template-columns:120px minmax(0,1fr);gap:4px 14px}
   .std__l li{grid-template-columns:56px minmax(0,1fr);gap:6px 12px}
 }
 @media (max-width:760px){
@@ -314,7 +320,8 @@ main :focus-visible,.ft :focus-visible{outline:2px solid var(--a);outline-offset
 
 /* ---------- 4 MAKLÉŘ ---------- */
 .ag{padding:var(--sec) 0}
-.ag__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px var(--gx);align-items:center}
+.ag__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px var(--gx);align-items:start}
+.ag__txt h2{margin-top:-.12em}
 .ag__ph{position:relative;margin:0;border-radius:var(--r2);overflow:hidden;aspect-ratio:4/5;background:var(--surface)}
 .ag__ph img{width:100%;height:100%;object-fit:cover;display:block;filter:var(--ph)}
 .ag__ph figcaption{position:absolute;left:14px;bottom:14px}
@@ -362,7 +369,7 @@ main :focus-visible,.ft :focus-visible{outline:2px solid var(--a);outline-offset
 .fq summary{display:flex;justify-content:space-between;gap:24px;padding:24px 0;transition:color .2s var(--ease);cursor:pointer;list-style:none;font:600 20px/1.3 var(--d);letter-spacing:-.01em}
 .fq summary::-webkit-details-marker{display:none}
 .fq summary:hover{color:var(--a)}
-.fq summary::after{content:"+";font:400 26px/1 var(--t);color:var(--mute);transition:transform .2s var(--ease)}
+.fq summary::after{content:"+" / "";font:400 26px/1 var(--t);color:var(--mute);transition:transform .2s var(--ease)}
 .fq details[open] summary::after{transform:rotate(45deg)}
 .fq details p{margin:0 0 24px;max-width:62ch;color:var(--mute)}
 
@@ -415,15 +422,118 @@ a.cd:hover,a.cd:focus-visible{background-size:100% 1px}
 main .ver,.ft .ver{background:transparent;border:1px solid #C9CFCB;color:var(--mute);padding:3px 7px}
 main .ver--l,main .ver--d,.ft .ver--d{border-color:rgba(244,244,242,.32);color:var(--wt2);background:transparent}
 .ag__ph .ver--d{background:rgba(14,15,15,.55);color:#fff}
-.std__cols{display:grid;grid-template-columns:96px minmax(0,440px) minmax(0,1fr);gap:8px 32px;margin:0 0 12px;font:500 14px/1.2 var(--t);color:var(--wt2)}
+.std__cols{display:grid;grid-template-columns:var(--std);gap:8px 32px;margin:0 0 12px;font:500 14px/1.2 var(--t);color:var(--wt2)}
 .std__cols span:first-child{grid-column:2}
 .ft .nxt__h{margin-top:48px}
 .nxt__f{margin:12px 0 0;font-size:14px;color:var(--mute)}
-.kf{position:sticky;top:96px;align-self:start}
-@media (max-width:900px){.std__cols{display:none}.kf{position:static}}
+@media (max-width:900px){.std__cols{display:none}}
 @media (max-width:760px){
   .lst__ctl{width:100%;min-width:0}
   .lst__ctl>.flt{flex:1 1 100%;min-width:0}
   .ref{position:relative}
   .ref::after{content:"";position:absolute;inset:-12px -6px}
 }
+
+/* ---------- v20 kolo 1a: jedna komponenta štítku, stavy, řemeslo ---------- */
+/* štítek (DEMO, Ukázka, Zástupný portrét): šedý obrys, 12 px; na fotce s tmavým podkladem */
+main .ver,.ft .ver,.pc__tag,.now__img .tag,.ph{display:inline-block;padding:4px 7px;border:1px solid #C9CFCB;border-radius:4px;background:transparent;font:600 12px/1 var(--t);letter-spacing:.02em;text-transform:none;color:var(--mute);white-space:nowrap;vertical-align:middle}
+main .ver--l,main .ver--d,.ft .ver--d,.ft__dk .ver{border-color:rgba(244,244,242,.32);background:transparent;color:var(--wt2)}
+.pc__tag,.now__img .tag,.ph,.ag__ph .ver--d{border-color:rgba(255,255,255,.38);background:rgba(14,15,15,.62);color:#fff}
+@media (max-width:760px){main .ver,.ft .ver{white-space:normal}}
+/* hero odkazy na doklady: jedna velikost u checků i pod čísly */
+.checks .ref,.pledges .ref{height:auto;min-height:22px;padding:4px 7px;font:600 13px/1 var(--t);letter-spacing:.02em}
+.checks .ref .ref__w,.pledges .ref .ref__w{font:600 13px/1 var(--t);color:inherit;max-width:none}
+h1 .eb{word-spacing:-.12em}
+.nw{white-space:nowrap}
+
+/* chybový stav pole: červená vyhraje i nad zeleným focusem */
+.kf .f [aria-invalid="true"],.fl [aria-invalid="true"],.dlg [aria-invalid="true"]{border-color:#B42318;background:#FFF5F3}
+.kf .f [aria-invalid="true"]:focus-visible,.fl [aria-invalid="true"]:focus-visible,.dlg [aria-invalid="true"]:focus-visible{border-color:#B42318;outline-color:#B42318}
+.kf .f label small{font-size:13px}
+
+/* lepicí kontakt mimo obraz není v tab pořadí */
+.dock:not(.on){visibility:hidden;transition:transform .25s var(--ease),visibility 0s .25s}
+.dock.on{visibility:visible;transition:transform .25s var(--ease),visibility 0s}
+
+/* #kontakt: formulář dorovná výšku levého sloupce, roste pole zprávy */
+.kf{display:flex;flex-direction:column}
+.kf form{flex:1;display:flex;flex-direction:column}
+.kf form>.f:last-of-type{flex:1;display:flex;flex-direction:column}
+.kf form>.f:last-of-type textarea{flex:1;min-height:96px}
+.kf .ok{flex:1}
+
+/* živá oblast jen pro čtečky (hlásí výslednou hodnotu, ne snímky počítadla) */
+.v-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* drobnosti prohlížeče */
+html{color-scheme:light;scrollbar-color:#B9C0BB var(--surface)}
+input,textarea,select{caret-color:var(--a);accent-color:var(--a)}
+main ::placeholder,.ft ::placeholder{color:#6B726E;opacity:1}
+.fine a{text-underline-offset:3px}
+.lst__grid,.nb__grid{overscroll-behavior-x:contain}
+a,button{-webkit-tap-highlight-color:rgba(11,110,79,.15)}
+body:has(dialog[open]){overflow:hidden}
+.btn[disabled],.btn[aria-busy=true]{opacity:.55;pointer-events:none}
+
+@media (pointer:coarse){
+  .pc__std{min-height:44px}
+  .ft__dk nav{gap:0}
+  .ft__dk nav a,.ft__dk p a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media (max-width:900px){
+  .std__ru h3{grid-column:auto}
+}
+@media (max-width:760px){
+  /* overflow-x ořezává i osu Y: místo pro focus ring */
+  .flt,.lst__grid,.nb__grid{padding-block:8px;margin-block:-8px}
+}
+@media (max-width:480px){
+  .kf .seg{display:grid;grid-template-columns:1fr 1fr}
+}
+@media (forced-colors:active){
+  .seg input:checked+span,.flt button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}
+  .sd{forced-color-adjust:none}
+}
+@media (max-width:1100px){.fee__calc,.fee__calc+p{max-width:520px}}
+.agc__sep{display:none}
+.agc__h{display:block;white-space:nowrap}
+
+/* kolo 1b: štítek DEMO u pásu .pledges (desktop v prázdném horním okraji pásu, bez posunu; mobil pod pásem) */
+.rail__demo{position:static;display:block;width:fit-content;margin:12px max(var(--px),calc((100% - 1280px)/2)) 16px auto;padding:4px 8px;border:1px solid rgba(244,244,242,.32);background:transparent;color:rgba(255,255,255,.78);font:600 12px/1 var(--t)}
+@media (min-width:1360px){.rail__demo{position:absolute;top:8px;right:max(var(--px),calc((100% - 1280px)/2));margin:0;transform:none}}
+@media (max-width:760px){.rail__demo{margin:0 18px 16px}}
+
+/* ---------- v20 kolo 2 ---------- */
+/* chipy pod čísly v pásu na jedné základní lince, bez ohledu na délku popisku */
+.pledges li .ref{margin-top:auto}
+/* #lokality: lead na ose 5/7 */
+.nb__hd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px var(--gx);align-items:end}
+@media (max-width:900px){.nb__hd{grid-template-columns:1fr}}
+/* #kontakt: pole zprávy omezené, na ≤1100 jeden sloupec */
+.kf form>.f:last-of-type textarea{max-height:220px}
+.agc__v{display:inline-block;margin-top:10px}
+.nxt__h{text-wrap:pretty}
+@media (max-width:1100px){
+  .ft__grid{grid-template-columns:1fr}
+  .agc,.nxt{max-width:none}
+  .kf form>.f:last-of-type textarea{flex:none;height:160px}
+}
+/* chyba plochy v ceně: malý červený text, ne cenovka */
+.val__out .c-v.is-err{font-size:16px;font-weight:600;letter-spacing:0;color:#B42318}
+/* dock nezakrývá zaostřený prvek */
+@media (max-width:760px){
+  html{scroll-padding-bottom:88px}
+  .ft__dk{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+/* řemeslo polí */
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{appearance:none;margin:0}
+textarea{resize:vertical}
+input:-webkit-autofill{box-shadow:0 0 0 100px #fff inset;-webkit-text-fill-color:var(--ink)}
+.pc__save:focus-visible{outline:2px solid var(--a);box-shadow:0 0 0 5px #fff}
+
+/* kolo 3: dlaždice čtvrtí – odkaz pod názvem na všech šířkách (na 1024/1100 se uřezával) */
+.nb__n{flex-direction:column;align-items:start;gap:10px}
+.nb__n span{white-space:normal}
+html{scroll-padding-bottom:24px}
+@media (max-width:760px){html{scroll-padding-bottom:88px}}

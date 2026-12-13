@@ -13,6 +13,7 @@
   // Filtr nabídky: Vše / Byty / Domy / Pozemky, plynulý počet výsledků, prázdný stav s nabídkou hlídání
   const cards = $$(".pc"), empty = $(".lst__empty"), nEl = $("[data-n]"), nW = $("[data-nw]"), nV = $("[data-nv]");
   const slovo = n => n === 1 ? "nabídka" : n >= 2 && n <= 4 ? "nabídky" : "nabídek";
+  const sayN = $("[data-say-n]");
   let shown = cards.length, stopN = () => {};
   $$(".flt button").forEach(b => b.addEventListener("click", () => {
     $$(".flt button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
@@ -25,11 +26,28 @@
     empty.hidden = n > 0;
     if (n === 0 && !rm) empty.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220 });
     stopN(); const from = shown; shown = n; nW.textContent = slovo(n); nV.textContent = n === 1 ? "Zobrazena" : n >= 2 && n <= 4 ? "Zobrazeny" : "Zobrazeno";
-    stopN = tween(from, n, 320, v => { nEl.textContent = Math.round(v); });
+    // čtečka dostane jen výsledný počet, ne mezihodnoty počítadla
+    stopN = tween(from, n, 320, v => { nEl.textContent = Math.round(v); }, () => { if (sayN) sayN.textContent = `${nV.textContent} ${n} ${slovo(n)}`; });
   }));
 
   // Uložit nemovitost (ukázka, bez ukládání)
   $$(".pc__save").forEach(b => b.addEventListener("click", () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true")));
+
+  // Plocha mimo 15–250 m²: web.js by ji tiše ořízl, tady místo ceny ukážeme chybu (běží po výpočtu web.js)
+  const okM = m => { const v = +m.value; return m.value !== "" && v >= 15 && v <= 250; };
+  $$("[data-calc]").forEach(f => {
+    const m = $(".c-m", f), v = $(".c-v", f); if (!m || !v) return;
+    // jen pro byt: u domu, pozemku a jiného je plocha volná (cena po prohlídce)
+    const isByt = () => { const t = $("input[name=typ]:checked", f); return !t || t.value === "byt"; };
+    const chk = () => {
+      const bad = isByt() && !okM(m);
+      if (bad) m.setAttribute("aria-invalid", "true"); else m.removeAttribute("aria-invalid");
+      v.classList.toggle("is-err", bad && !f.classList.contains("is-txt"));
+      if (bad && !f.classList.contains("is-txt")) v.textContent = "Zadejte prosím plochu 15–250 m²";
+    };
+    f.addEventListener("change", e => { if (e.target.name === "typ") { if (isByt()) { m.min = 15; m.max = 250; } else { m.removeAttribute("min"); m.removeAttribute("max"); } chk(); } });
+    m.addEventListener("input", chk); chk();
+  });
 
   // Ocenění: dispozice jen u bytu, dům/pozemek/jiné = cena po prohlídce (logika z v17/v18)
   const w = $("[data-wiz]");
@@ -45,30 +63,35 @@
     const VAR = [[.92, 1.03, "10/2026"], [1.04, .97, "08/2026"], [1.11, 1.01, "06/2026"]];
     const comps = () => {
       const byt = typ() === "byt"; cmp.hidden = !byt; if (!byt) return;
-      const base = +obv.value, m = Math.max(15, Math.min(250, +plo.value || 0)), u = ULICE[obv.selectedOptions[0].text] || ULICE.Poruba;
+      if (!okM(plo)) { cmp.hidden = true; return; }
+      const base = +obv.value, m = +plo.value, u = ULICE[obv.selectedOptions[0].text] || ULICE.Poruba;
       cmpAvg.textContent = kc(base) + "/m²";
       cmpL.innerHTML = VAR.map(([a, k, d], i) => {
         const pl = Math.round(m * a), kpm = Math.round(base * k / 100) * 100, cena = Math.round(pl * kpm / 10000) / 100;
-        return `<li><span>${u[i]}, ${disp.value}, ${pl} m²</span><b>${kc(kpm)}/m²</b><span>prodáno ${d} za ${mil(cena)} mil. Kč</span></li>`;
+        return `<li><span>${u[i]}, ${disp.value}, ${pl} m²</span><b>${kc(kpm)}/m²</b><span>prodáno ${d} za ${mil(cena)} mil. Kč</span></li>`;
       }).join("");
     };
     // Výsledek se přičítá od předchozí hodnoty (web.js zapíše cílový text, tady ho jen rozpohybujeme)
     const parse = t => (t.match(/\d+,\d+/g) || []).map(x => +x.replace(",", "."));
-    let last = [0, 0], stopV = () => {}, lastW = "";
-    const fmt = ([a, b]) => mil(a) + " – " + mil(b) + " mil. Kč";
-    const roll = to => { stopV(); const from = last.slice(); last = to;
-      stopV = tween(0, 1, 560, p => { if (typ() !== "byt") return stopV(); lastW = out.textContent = fmt([from[0] + (to[0] - from[0]) * p, from[1] + (to[1] - from[1]) * p]); }); };
+    let last = [0, 0], cur = [0, 0], stopV = () => {}, lastW = "";
+    const fmt = ([a, b]) => mil(a) + " – " + mil(b) + " mil. Kč";
+    // rozjíždí se od právě zobrazené hodnoty (při rychlém psaní číslo neuskočí zpět)
+    const roll = to => { stopV(); const from = cur.slice(); last = to;
+      stopV = tween(0, 1, 560, p => { if (typ() !== "byt") return stopV(); cur = [from[0] + (to[0] - from[0]) * p, from[1] + (to[1] - from[1]) * p]; lastW = out.textContent = fmt(cur); }); };
+    // čtečka: jedno hlášení s výslednou hodnotou, až se psaní uklidní
+    const sayV = $("[data-say-v]", w); let tSay;
+    const say = t => { clearTimeout(tSay); tSay = setTimeout(() => { if (sayV) sayV.textContent = t; }, 700); };
     let seen = rm;
-    new MutationObserver(() => { if (out.textContent === lastW) return; const v = parse(out.textContent); if (v.length !== 2) { stopV(); return; } if (!seen) { last = v; return; } if (v[0] !== last[0] || v[1] !== last[1]) roll(v); })
+    new MutationObserver(() => { if (out.textContent === lastW) return; const v = parse(out.textContent); if (v.length !== 2) { stopV(); say(out.textContent); return; } say(fmt(v)); if (!seen) { last = cur = v; return; } if (v[0] !== last[0] || v[1] !== last[1]) roll(v); })
       .observe(out, { childList: true, characterData: true, subtree: true });
     // Poprvé se číslo načte od nuly, až panel vjede do obrazu
-    if (!rm) new IntersectionObserver(([e], io) => { if (!e.isIntersecting) return; io.disconnect(); seen = true; const v = parse(out.textContent); if (v.length === 2) { last = [0, 0]; roll(v); } }, { threshold: .4 }).observe(out);
-    else last = parse(out.textContent);
+    if (!rm) new IntersectionObserver(([e], io) => { if (!e.isIntersecting) return; io.disconnect(); seen = true; const v = parse(out.textContent); if (v.length === 2) { last = cur = [0, 0]; roll(v); } }, { threshold: .4 }).observe(out);
+    else last = cur = parse(out.textContent);
     const upd = () => {
       const byt = typ() === "byt";
       only.hidden = !byt; note.hidden = byt; w.classList.toggle("is-txt", !byt);
-      if (!byt) { stopV(); out.textContent = "Cenu řekneme po prohlídce"; lab.textContent = "U tohoto typu nemovitosti"; last = [0, 0]; }
-      else { lab.textContent = "Orientačně, z ukázkových dat"; $(".c-m", w).dispatchEvent(new Event("input")); }
+      if (!byt) { stopV(); out.textContent = "Cenu řekneme po prohlídce"; lab.textContent = "U tohoto typu nemovitosti"; last = cur = [0, 0]; }
+      else { lab.textContent = "Orientačně, z ukázkových dat"; $(".c-m", w).dispatchEvent(new Event("input")); }
       comps();
     };
     w.addEventListener("change", e => { if (e.target.name === "typ") upd(); else comps(); });
@@ -87,13 +110,23 @@
     const r = $(`[data-wiz] input[name=typ][value=${a.dataset.typSet}]`); if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
   }));
 
+  // CTA na ocenění (hlavička, hero, dock, .sell, čtvrti): posun na panel #cena a fokus prvního pole; modální dialog se nepoužívá
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest('[data-ocenit], a[href="#cena"]'); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    const menu = $("#menu"), pn = $("#cena"); if (!pn) return;
+    if (menu && menu.open) menu.close();
+    if (a.hasAttribute("data-ocenit")) { e.preventDefault(); e.stopPropagation(); history.replaceState(null, "", "#cena"); pn.scrollIntoView({ behavior: rm ? "auto" : "smooth", block: "start" }); }
+    setTimeout(() => { const f = $("[data-wiz] input[name=typ]:checked") || $("#w-o"); if (f) f.focus({ preventScroll: true }); }, 60);
+  }, true);
+
   // Tisk Standardu D1–D7
   $$("[data-tisk]").forEach(b => b.addEventListener("click", () => print()));
 
   // Vynořování při scrollu: skupina vjede do obrazu, její děti se postupně zprůhlední a posunou o 20 px.
   // Při reduced-motion se nic neschovává.
   if (!rm && "IntersectionObserver" in window) {
-    const groups = $$(".lst .w, .lst__grid, .val__in, .sl .w, .steps, .std .w, .std__l, .fee, .ag__grid, .ag__f, .nb .w, .nb__grid, .fq__grid, .ft__grid");
+    // jen čtyři skupiny, kde postupné pořadí něco říká (kroky, provize, závazky, čtvrti); podpisový pohyb je počítadlo ceny
+    const groups = $$(".steps, .fee, .std__l, .nb__grid");
     groups.forEach(g => { g.setAttribute("data-rv", ""); [...g.children].forEach((c, i) => c.style.setProperty("--i", Math.min(i, 7))); });
     document.documentElement.classList.add("rv-on");
     const io = new IntersectionObserver(es => es.forEach(e => {
