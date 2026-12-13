@@ -664,3 +664,23 @@ html{scroll-padding-bottom:24px}
   .std__ru .std__k{font-size:24px}
   .cmp__l b{font-size:14px}
 }
+
+/* ---------- drobnosti z v21 (krok 2) ---------- */
+/* dlaždice Standardu bez prázdného vzduchu: výška podle nejvyšší dlaždice v řádku */
+@media (min-width:1101px){.std__g>li{min-height:0}.std__top{padding-bottom:28px}}
+/* mobil: D7 přes celou šířku, ať nezůstane sám v půlce řádku */
+@media (max-width:760px){
+  .std__g>#d7{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) 44px;align-items:center;gap:4px 14px}
+  .std__g>#d7 .std__top{display:contents}
+  .std__g>#d7 .std__k{grid-row:1/3}
+  .std__g>#d7 .pg{grid-column:3;grid-row:1/3;width:40px;height:40px}
+  .std__g>#d7 h3{grid-column:2;grid-row:1}
+  .std__g>#d7 .std__w{grid-column:2;grid-row:2;margin:0}
+  .std__g>#d7 details{grid-column:1/-1}
+}
+/* provize: dvě vyvážené kolony (V provizi je | Platíte zvlášť + Neplatíte) */
+@media (min-width:761px){
+  .fee__cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto 1fr}
+  .fee__in{grid-row:1/3}
+  .fee__no{grid-column:2!important;grid-row:2;align-self:start;margin-top:8px}
+}

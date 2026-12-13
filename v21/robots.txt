@@ -1,0 +1,7 @@
+# Náhled v21: stránky mají <meta name="robots" content="noindex, nofollow">, vyhledávače je nezařadí.
+# GitHub Pages čte robots.txt jen z kořene domény; tento soubor je připravený pro ostrou doménu.
+# Při spuštění: smazat noindex v hlavičkách a ponechat Allow + Sitemap níže.
+User-agent: *
+Allow: /
+
+Sitemap: https://dotazyleartist-debug.github.io/svobodova-group-ukazka/v21/sitemap.xml
