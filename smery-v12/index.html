@@ -27,10 +27,8 @@ button,input,select{font:inherit;color:inherit}
 /* ---------- HERO ---------- */
 .hero{position:relative;min-height:100svh;color:#fff;background:#0A0A0B;display:grid;grid-template-rows:auto 1fr auto;isolation:isolate;overflow:hidden}
 .hero__bg{position:absolute;inset:0;z-index:-2}
-.hero__bg img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;filter:saturate(.7) contrast(1.05)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(90deg,rgba(10,10,11,.94) 0%,rgba(10,10,11,.82) 38%,rgba(10,10,11,.35) 70%,rgba(10,10,11,.55) 100%),
-             linear-gradient(0deg,rgba(10,10,11,.92) 0%,rgba(10,10,11,0) 38%)}
+.hero__bg{display:none}
+.hero::before{display:none}
 .credit{position:absolute;right:14px;top:50%;transform:rotate(90deg) translateX(50%);transform-origin:right top;font:500 10px/1 var(--t);letter-spacing:.04em;color:rgba(255,255,255,.5);text-decoration:none;white-space:nowrap}
 
 .top{display:flex;align-items:center;gap:28px;padding:26px clamp(20px,4vw,56px)}
@@ -43,10 +41,10 @@ button,input,select{font:inherit;color:inherit}
 .tel svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.2}
 .tel small{font:500 12px/1 var(--t);color:var(--mute);margin-left:2px}
 
-.stage{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(24px,4vw,72px);align-items:end;padding:0 clamp(20px,4vw,56px) 34px}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:end;padding:0 clamp(20px,4vw,56px) 34px}
 .nick{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;font:700 15px/1 var(--d);letter-spacing:.12em;text-transform:uppercase}
 .nick::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--a);box-shadow:0 0 0 6px rgba(255,74,28,.22)}
-h1{margin:0;font:800 clamp(64px,10.4vw,156px)/.86 var(--d);letter-spacing:-.045em}
+h1{margin:0;font:800 clamp(64px,10.4vw,156px)/.86 var(--d);letter-spacing:-.02em}
 h1>span{display:block}
 .lead{max-width:34ch;margin:26px 0 0;font-size:clamp(18px,1.5vw,21px);line-height:1.45;color:rgba(255,255,255,.86)}
 .lead b{color:#fff;font-weight:600}
@@ -59,16 +57,17 @@ h1>span{display:block}
 .btn--o{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(10,10,11,.25)}
 .btn--o:hover{border-color:#fff}
 
-.portrait{position:relative;margin:0;border-radius:22px;overflow:hidden;aspect-ratio:3/4;background:#222;box-shadow:0 30px 60px rgba(0,0,0,.45)}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.portrait{position:absolute;z-index:-1;top:-110px;right:calc(-1*clamp(20px,4vw,56px));bottom:-90px;width:min(52vw,760px);margin:0;overflow:hidden;background:#111}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0A0A0B 0%,rgba(10,10,11,.55) 26%,rgba(10,10,11,0) 55%),linear-gradient(0deg,#0A0A0B 0%,rgba(10,10,11,0) 30%)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;filter:contrast(1.08)}
 .portrait::before{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(0deg,rgba(10,10,11,.85),rgba(10,10,11,0));z-index:1}
-.portrait figcaption{z-index:2;position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;font:600 14px/1.25 var(--d)}
+.portrait figcaption{z-index:2;position:absolute;left:auto;right:clamp(20px,4vw,56px);bottom:110px;text-align:right;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;font:600 14px/1.25 var(--d)}
 .portrait figcaption small{display:block;font:500 12px/1.3 var(--t);opacity:.75}
-.ph{position:absolute;top:12px;left:12px;font:700 10px/1 var(--t);letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,.92);color:var(--ink)}
+.ph{position:absolute;z-index:2;top:130px;right:clamp(20px,4vw,56px);font:700 10px/1 var(--t);letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,.92);color:var(--ink)}
 
 /* spodní pruh: obvody + první nabídka */
-.rail{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:18px clamp(20px,4vw,56px) 24px;border-top:1px solid rgba(255,255,255,.16)}
-.areas{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;font:700 13px/1 var(--d);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.rail{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;background:#0A0A0B;gap:24px;align-items:center;padding:18px clamp(20px,4vw,56px) 24px;border-top:1px solid rgba(255,255,255,.16)}
+.areas{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 26px;font:700 15px/1 var(--d);letter-spacing:.12em;text-transform:uppercase;color:#fff}
 .areas li:first-child{color:#fff}
 .areas li:first-child::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--a);margin-left:8px;vertical-align:2px}
 .areas .lbl{color:rgba(255,255,255,.42);font-weight:500;letter-spacing:.08em}
@@ -109,13 +108,11 @@ dialog::backdrop{background:rgba(10,10,11,.7)}
 .x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#F1F1F2;cursor:pointer;font-size:20px}
 
 @media (max-width:1100px){
-  .stage{grid-template-columns:minmax(0,1fr) 280px}
   .nav{display:none}
   .tel{margin-left:auto}
 }
 /* ---------- MOBIL: vlastní kompozice, Simona přes celou šířku ---------- */
 @media (max-width:760px){
-  body{padding-bottom:76px}
   .hero{min-height:auto;grid-template-rows:auto auto auto}
   .hero__bg{display:none}
   .hero::before{display:none}
@@ -126,11 +123,12 @@ dialog::backdrop{background:rgba(10,10,11,.7)}
   .tel span,.tel small{display:none}
   .tel i{width:32px;height:32px}
   .stage{grid-template-columns:1fr;padding:0;gap:0;position:relative}
-  .portrait{grid-row:1;border-radius:0;aspect-ratio:auto;height:min(60svh,500px);box-shadow:none}
+  .portrait{position:relative;z-index:auto;inset:auto;width:auto;grid-row:1;height:min(60svh,500px)}
+  .portrait::after{background:linear-gradient(0deg,#0A0A0B 0%,rgba(10,10,11,.55) 34%,rgba(10,10,11,0) 60%),linear-gradient(180deg,rgba(10,10,11,.55) 0%,rgba(10,10,11,0) 22%)}
   .portrait img{object-position:50% 12%}
   .portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0A0A0B 0%,rgba(10,10,11,.55) 34%,rgba(10,10,11,0) 60%),linear-gradient(180deg,rgba(10,10,11,.55) 0%,rgba(10,10,11,0) 22%)}
   .portrait figcaption{display:none}
-  .ph{top:72px;left:18px;z-index:2}
+  .ph{top:72px;left:18px;right:auto;z-index:2}
   .portrait::before{display:none}
   .portrait,.copy{grid-column:1}
   .copy{grid-row:2;margin-top:-118px;position:relative;z-index:2;padding:0 18px 4px}
@@ -146,7 +144,8 @@ dialog::backdrop{background:rgba(10,10,11,.7)}
   .listing img{width:76px;height:64px}
   .listing .price{font-size:18px;margin-left:auto}
   .listing .arr{display:none}
-  .dock{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(10,10,11,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .dock{display:grid;transform:translateY(110%);transition:transform .25s ease;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(10,10,11,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .dock.on{transform:none}
   .dock a{min-height:52px;font-size:16px;padding:0 12px}
   .promise{grid-template-columns:1fr}
 }
@@ -156,10 +155,6 @@ dialog::backdrop{background:rgba(10,10,11,.7)}
 <body>
 
 <header class="hero" id="top">
-  <div class="hero__bg">
-    <img src="media/ostrava-poruba-2000.jpg" alt="" width="2000" height="1332" fetchpriority="high">
-  </div>
-  <a class="credit" href="https://commons.wikimedia.org/wiki/File:Ostrava,_Poruba,_Hlavn%C3%AD_t%C5%99%C3%ADda_pozd%C4%9B_odpoledne.jpg" target="_blank" rel="noopener">Foto: Poruba, Hlavní třída · Aktron, CC BY 3.0</a>
 
   <div class="top">
     <a class="wm" href="#top" aria-label="SVOBODOVA. GROUP, úvod">SVOBODOVA<span class="dot">.</span> GROUP</a>
@@ -194,15 +189,9 @@ dialog::backdrop{background:rgba(10,10,11,.7)}
 
   <div class="rail" id="nabidka">
     <ul class="areas" aria-label="Kde prodávám">
-      <li class="lbl">Prodávám</li>
+      <li class="lbl">Prodávám v Ostravě</li>
       <li>Poruba</li><li>Zábřeh</li><li>Moravská Ostrava</li><li>Hrabůvka</li><li>Výškovice</li>
     </ul>
-    <a class="listing" href="#nabidka" aria-label="První nabídka, ukázka: byt 3+1, 74 m², Poruba, 4 290 000 Kč">
-      <img src="media/d-byt-1.jpg" alt="" width="960" height="720" loading="lazy">
-      <p><span class="tag">Ukázka</span>Poruba<b>Byt 3+1, 74 m²</b></p>
-      <span class="price">4 290 000 Kč</span>
-      <span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </a>
   </div>
 </header>
 
@@ -247,6 +236,8 @@ dialog::backdrop{background:rgba(10,10,11,.7)}
   [o,m].forEach(e=>e.addEventListener("input",calc));calc();
   document.querySelectorAll("[data-ocenit]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();d.showModal();}));
   if(location.hash==="#ocenit")d.showModal();
+  const dk=document.querySelector(".dock"),c=document.querySelector(".hero .ctas");
+  new IntersectionObserver(([e])=>dk.classList.toggle("on",!e.isIntersecting&&e.boundingClientRect.top<0)).observe(c);
 })();
 </script>
 </body>
