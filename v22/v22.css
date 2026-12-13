@@ -230,3 +230,4 @@ dl.pghd__sd dd{margin:0;font-weight:600;font-size:16px}
 
 @media print{.zl__h{font:600 22pt/1.1 var(--d);margin:0 0 14pt}}
 @media (prefers-reduced-motion:reduce){.nbm__d path,.nbm__l li,.nbm__lb circle{transition:none}}
+.pc__std b,.lst__std b{white-space:nowrap}

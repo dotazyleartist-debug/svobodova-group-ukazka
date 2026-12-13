@@ -184,7 +184,7 @@ const SIDE_KANC = `<dl class="pghd__sd" aria-label="Údaje kanceláře">
 const SIDE_TEL = `<div class="pghd__sd pghd__tel">
         <span class="pghd__k"><svg class="pi" aria-hidden="true"><use href="#i-tel"/></svg>Telefon do kanceláře</span>
         <a href="tel:+420778033655">778&nbsp;033&nbsp;655</a>
-        <span>po–pá 8–19&nbsp;h</span>
+        <span>po–pá 8–19&nbsp;h <span class="ver">DEMO</span></span>
       </div>`;
 // kontaktní blok (karta + kroky + formulář) jako sekce v obsahu stránky
 const contact = (pg, chci) => {
