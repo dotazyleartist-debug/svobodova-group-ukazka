@@ -10,7 +10,7 @@ let head = lines.slice(0, end).join("\n")
   .replace('<link rel="stylesheet" href="../media/web.css">', `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>
 /* Náhled v17: 3 finalisté písma, ?pismo=1|2|3 (výchozí 1) */
-(function(){var P={1:"Overpass:wght@400..800",2:"Host+Grotesk:wght@400..800",3:"Albert+Sans:wght@400..800"};
+(function(){var P={1:"Host+Grotesk:wght@400..800",2:"Albert+Sans:wght@400..800",3:"Overpass:wght@400..800"};
 var n=(location.search.match(/pismo=([123])/)||[])[1]||"1";document.documentElement.setAttribute("data-pismo",n);
 var l=document.createElement("link");l.rel="stylesheet";l.id="pismo-css";l.href="https://fonts.googleapis.com/css2?family="+P[n]+"&display=swap";document.head.appendChild(l);
 window.__PISMA=P;})();

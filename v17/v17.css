@@ -1,14 +1,13 @@
 /* SVOBODOVA. GROUP – náhled v17. Hero v15 beze změny (media/web.css), sekce pod hero podle vzorců TOP českých realitek:
    důvody → průvodce „co prodáváte“ s cenou → očíslované kroky → makléřka s doklady → nabídka → otázky → tmavý pás s formulářem.
-   Písmo: 3 finalisté přes [data-pismo] (Overpass / Host Grotesk / Albert Sans). Tokeny: inkoust, bílá, #F6F6F4, zelená #0B6E4F, karty 16, tlačítka 56/6. */
+   Písmo: 3 finalisté přes [data-pismo] (Host Grotesk / Albert Sans / Overpass). Tokeny: inkoust, bílá, #F6F6F4, zelená #0B6E4F, karty 16, tlačítka 56/6. */
 
-[data-pismo="1"]{--d:"Overpass",system-ui,sans-serif;--t:"Overpass",system-ui,sans-serif;--ls:-.02em;--ls1:-.03em}
-[data-pismo="2"]{--d:"Host Grotesk",system-ui,sans-serif;--t:"Host Grotesk",system-ui,sans-serif;--ls:-.025em;--ls1:-.035em}
-[data-pismo="3"]{--d:"Albert Sans",system-ui,sans-serif;--t:"Albert Sans",system-ui,sans-serif;--ls:-.025em;--ls1:-.035em}
+[data-pismo="1"]{--d:"Host Grotesk",system-ui,sans-serif;--t:"Host Grotesk",system-ui,sans-serif;--ls:-.015em;--ls1:-.035em}
+[data-pismo="2"]{--d:"Albert Sans",system-ui,sans-serif;--t:"Albert Sans",system-ui,sans-serif;--ls:-.015em;--ls1:-.035em}
+[data-pismo="3"]{--d:"Overpass",system-ui,sans-serif;--t:"Overpass",system-ui,sans-serif;--ls:-.015em;--ls1:-.03em}
 h1{letter-spacing:var(--ls1)}
 h2,.pledges b,.bigtel,.ok__t{letter-spacing:var(--ls)}
-[data-pismo="1"] h1{font-weight:700}
-[data-pismo="1"] body{font-size:17.5px}
+[data-pismo="3"] body{font-size:17.5px}
 
 /* hlavička je uvnitř .hero (isolation:isolate) – bez z-indexu by ji při scrollu překrývaly relativní prvky v main */
 .hero{z-index:29}
@@ -27,10 +26,11 @@ h2,.pledges b,.bigtel,.ok__t{letter-spacing:var(--ls)}
 
 /* ---------- 1 Proč se mnou (3 důvody jako řádky: slib · vysvětlení · doklad) ---------- */
 .why__list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.why__list li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) minmax(0,3fr);gap:clamp(20px,3vw,48px);align-items:baseline;padding:clamp(26px,2.6vw,36px) 0;border-bottom:1px solid var(--line)}
+.why__list li{display:grid;grid-template-columns:clamp(90px,10vw,150px) minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,48px);align-items:baseline;padding:clamp(28px,3vw,44px) 0;border-bottom:1px solid var(--line)}
+.why__n{font:800 clamp(64px,7vw,112px)/.8 var(--d);letter-spacing:-.05em;color:var(--ink)}
+.why__n .dot{color:var(--a)}
 .s17 .why__list h3{font-size:clamp(22px,2vw,28px);line-height:1.15}
 .why__list p{margin:0;color:var(--mute);max-width:46ch}
-.why__list .why__in{justify-self:end;text-align:right;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;font:600 15px/1.3 var(--t);color:var(--ink)}
 
 /* ---------- 2 Řekněte mi, co prodáváte (průvodce) ---------- */
 .sell{background:var(--soft)}
@@ -74,11 +74,14 @@ h2,.pledges b,.bigtel,.ok__t{letter-spacing:var(--ls)}
 .mk{background:var(--soft)}
 .mk__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center}
 .mk__ph{position:relative;margin:0;border-radius:16px;overflow:hidden;background:#D8D8D4;aspect-ratio:4/5}
-.mk__ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.mk__ph picture,.mk__ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .mk__ph .ph{top:16px;right:16px}
-.mk__ph figcaption{position:absolute;left:16px;right:16px;bottom:16px;padding:16px 18px;border-radius:12px;background:#fff;display:grid;gap:4px}
-.mk__ph figcaption b{font:800 20px/1.15 var(--d);letter-spacing:-.01em}
-.mk__ph figcaption span{font-size:15px;color:var(--mute)}
+.mk__ph .card{position:absolute;left:20px;right:20px;bottom:20px;padding:22px 24px;border-radius:12px;background:#fff;display:grid;gap:4px;box-shadow:0 20px 40px -20px rgba(0,0,0,.45)}
+.mk__ph .card .wm{font-size:14px;margin-bottom:14px}
+.mk__ph .card b{font:800 24px/1.15 var(--d);letter-spacing:-.015em}
+.mk__ph .card>span:not(.wm){font-size:15px;color:var(--mute)}
+.mk__ph .card a{margin-top:12px;font:800 22px/1 var(--d);color:var(--ink);text-decoration:none}
+.mk__ph .card small{margin-top:6px;font-size:13px;color:var(--mute)}
 .mk__lead{margin:22px 0 0;font-size:19px;line-height:1.6;color:var(--mute);max-width:52ch}
 .dl{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dl li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;align-items:center;padding:14px 16px;border-radius:12px;background:#fff;scroll-margin-top:calc(var(--hh) + 24px)}
@@ -125,8 +128,9 @@ h2,.pledges b,.bigtel,.ok__t{letter-spacing:var(--ls)}
   .wiz__type label>span{min-height:96px}
 }
 @media (max-width:900px){
-  .why__list li{grid-template-columns:1fr;gap:10px;padding:24px 0}
-  .why__list .why__in{justify-self:start;text-align:left;justify-content:flex-start;padding-top:4px}
+  .why__list li{grid-template-columns:72px 1fr;column-gap:16px;row-gap:8px;padding:24px 0}
+  .why__list li>p{grid-column:2}
+  .why__n{font-size:64px;grid-row:span 2}
   .mk__grid{grid-template-columns:1fr}
   .mk__ph{aspect-ratio:auto;height:460px;max-width:560px}
   .hd--row{grid-template-columns:1fr}
@@ -141,7 +145,6 @@ h2,.pledges b,.bigtel,.ok__t{letter-spacing:var(--ls)}
   .hd{gap:14px;margin-bottom:32px}
   .hd p{font-size:17px}
   .hd--c{text-align:left;justify-items:start}
-  .why__list .why__in{font-size:14px}
   .sell{padding-bottom:48px}
   .wiz{margin-inline:calc(-1*var(--px) + 8px);border-radius:14px}
   .wiz__type,.wiz__data{padding:20px 16px}
@@ -167,7 +170,8 @@ h2,.pledges b,.bigtel,.ok__t{letter-spacing:var(--ls)}
   .stp__list li:last-child .stp__in{color:var(--ink)}
   .stp__list .stp__in{padding-top:10px;font-size:14px}
   .mk__ph{height:auto;aspect-ratio:1/1;margin-inline:calc(-1*var(--px));border-radius:0}
-  .mk__ph img{object-position:50% 10%}
+  .mk__ph{aspect-ratio:4/5}
+  .mk__ph .card{left:12px;right:12px;bottom:12px;padding:18px}
   .dl{grid-template-columns:1fr;gap:8px}
   .mk__lead{font-size:17px}
   .offer__list{grid-auto-columns:82%}

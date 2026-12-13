@@ -1,7 +1,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
-  // Přepínač písma náhledu: 1 Overpass · 2 Host Grotesk · 3 Albert Sans (URL ?pismo=n)
-  const JM = { 1: "Overpass", 2: "Host Grotesk", 3: "Albert Sans" }, P = window.__PISMA, html = document.documentElement;
+  // Přepínač písma náhledu: 1 Host Grotesk · 2 Albert Sans · 3 Overpass (URL ?pismo=n)
+  const JM = { 1: "Host Grotesk", 2: "Albert Sans", 3: "Overpass" }, P = window.__PISMA, html = document.documentElement;
   const btn = $(".pis");
   const show = n => { $("b", btn).textContent = n; $("span", btn).textContent = JM[n]; btn.setAttribute("aria-label", `Písmo ${n} ze 3: ${JM[n]}. Přepnout na další`); };
   show(html.dataset.pismo);

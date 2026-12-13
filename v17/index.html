@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>
 /* Náhled v17: 3 finalisté písma, ?pismo=1|2|3 (výchozí 1) */
-(function(){var P={1:"Overpass:wght@400..800",2:"Host+Grotesk:wght@400..800",3:"Albert+Sans:wght@400..800"};
+(function(){var P={1:"Host+Grotesk:wght@400..800",2:"Albert+Sans:wght@400..800",3:"Overpass:wght@400..800"};
 var n=(location.search.match(/pismo=([123])/)||[])[1]||"1";document.documentElement.setAttribute("data-pismo",n);
 var l=document.createElement("link");l.rel="stylesheet";l.id="pismo-css";l.href="https://fonts.googleapis.com/css2?family="+P[n]+"&display=swap";document.head.appendChild(l);
 window.__PISMA=P;})();
@@ -99,29 +99,29 @@ window.__PISMA=P;})();
       </div>
       <ul class="why__list">
         <li>
+          <span class="why__n" aria-hidden="true">1<span class="dot">.</span></span>
           <h3>Jen se mnou, od odhadu po klíče</h3>
           <p>Žádné předávání kolegovi ani asistentce. Na prohlídky chodím já a telefon zvedám taky já.</p>
-          <p class="why__in">Najednou beru max. 8&nbsp;nemovitostí <a class="ref" href="#d1" aria-label="Doklad D1: IČO a sídlo">D1<span class="ref__w">IČO</span></a></p>
         </li>
         <li>
+          <span class="why__n" aria-hidden="true">2<span class="dot">.</span></span>
           <h3>Cena písemně do 48&nbsp;hodin</h3>
           <p>Cenu opřu o skutečné prodeje z vaší ulice a okolí. Každé číslo si ověříte v&nbsp;katastru sami.</p>
-          <p class="why__in">Ocenění zdarma, zůstane vám <a class="ref" href="#d5" aria-label="Doklad D5: smlouva">D5<span class="ref__w">smlouva</span></a></p>
         </li>
         <li>
+          <span class="why__n" aria-hidden="true">3<span class="dot">.</span></span>
           <h3>Platíte až po prodeji</h3>
           <p>Provize 3&nbsp;%, předem 0&nbsp;Kč. Peníze kupujícího leží v úschově, nikdy na mém účtu.</p>
-          <p class="why__in">Výpověď kdykoli bez sankce <a class="ref" href="#d6" aria-label="Doklad D6: výpověď">D6<span class="ref__w">výpověď</span></a></p>
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- 2 ŘEKNĚTE MI, CO PRODÁVÁTE: průvodce s dlaždicemi (vzorec RE/MAX „Řekněte nám, co prodáváte“, M&M, Reas, Maxima) -->
+  <!-- 2 ŘEKNĚTE MI, CO PRODÁVÁTE: průvodce s dlaždicemi (vzorec RE/MAX průvodce prodejem, M&M, Reas, Maxima) -->
   <section class="s17 sell" id="cena" aria-labelledby="h-sell">
     <div class="w">
       <div class="hd hd--c">
-        <h2 id="h-sell">Řekněte mi, co prodáváte<span class="dot">.</span></h2>
+        <h2 id="h-sell">Co prodáváte? Cenu uvidíte hned<span class="dot">.</span></h2>
         <p>Orientační cenu vidíte hned. Přesnou vám přinesu písemně do 48&nbsp;hodin, zdarma a bez podpisu.</p>
       </div>
       <form class="wiz calc" data-calc data-wiz aria-label="Co prodáváte a orientační cena">
@@ -152,19 +152,19 @@ window.__PISMA=P;})();
     </div>
   </section>
 
-  <!-- 3 POSTUP: šest očíslovaných kroků (vzorec RE/MAX „Šest kroků“, E&V 8 kroků, Maxima 9, Reas 3) -->
+  <!-- 3 POSTUP: šest očíslovaných kroků (vzorec RE/MAX 6 kroků, E&V 8 kroků, Maxima 9, Reas 3) -->
   <section class="s17 stp" id="jak-prodavam" aria-labelledby="h-steps">
     <div class="w">
       <div class="hd hd--row">
-        <h2 id="h-steps">Šest kroků k&nbsp;prodeji. Žádné překvapení<span class="dot">.</span></h2>
+        <h2 id="h-steps">Takhle prodávám. Od prohlídky po klíče<span class="dot">.</span></h2>
         <p>U každého kroku víte, co dělám já, co dostanete do ruky a kdy se ozvu.</p>
       </div>
       <ol class="stp__list">
         <li><span class="n">01</span><h3>Prohlídka a ocenění</h3><p>Přijedu, byt změřím a projdu. Do 48&nbsp;hodin máte cenu písemně i s prodeji, ze kterých vychází.</p><p class="stp__in">Do ruky: ocenění</p></li>
-        <li><span class="n">02</span><h3>Smlouva bez háčků</h3><p>Smlouvu si přečtete dopředu. Provize 3&nbsp;% až po prodeji, výpověď kdykoli bez sankce.</p><p class="stp__in">Do ruky: smlouva <a class="ref" href="#d5" aria-label="Doklad D5: smlouva">D5</a></p></li>
+        <li><span class="n">02</span><h3>Smlouva bez háčků</h3><p>Smlouvu si přečtete dopředu. Provize 3&nbsp;% až po prodeji, výpověď kdykoli bez sankce.</p><p class="stp__in">Do ruky: smlouva</p></li>
         <li><span class="n">03</span><h3>Fotky, půdorys, inzerát</h3><p>Objednám fotografa a půdorys, poradím s úklidem. Inzerát schválíte vy, bez vás nic nezveřejním.</p><p class="stp__in">V ceně: fotograf a inzerce</p></li>
-        <li><span class="n">04</span><h3>Prohlídky a páteční report</h3><p>Zájemce prověřím předem. Každý pátek vám pošlu, kdo byl, co říkal a co nabídl.</p><p class="stp__in">Každý pátek: report <a class="ref" href="#d7" aria-label="Doklad D7: report">D7</a></p></li>
-        <li><span class="n">05</span><h3>Nabídky, smlouvy, úschova</h3><p>Nabídky srovnám vedle sebe a rozhodnete vy. Smlouvy připraví advokát, peníze leží v&nbsp;úschově.</p><p class="stp__in">V ceně: advokát a úschova <a class="ref" href="#d4" aria-label="Doklad D4: úschova">D4</a></p></li>
+        <li><span class="n">04</span><h3>Prohlídky a páteční report</h3><p>Zájemce prověřím předem. Každý pátek vám pošlu, kdo byl, co říkal a co nabídl.</p><p class="stp__in">Každý pátek: report</p></li>
+        <li><span class="n">05</span><h3>Nabídky, smlouvy, úschova</h3><p>Nabídky srovnám vedle sebe a rozhodnete vy. Smlouvy připraví advokát, peníze leží v&nbsp;úschově.</p><p class="stp__in">V ceně: advokát a úschova</p></li>
         <li><span class="n">06</span><h3>Předání klíčů</h3><p>U předání jsem s vámi. Zapíšeme měřiče, přepíšeme energie. Provizi platíte až z kupní ceny.</p><p class="stp__in">Až teď: provize 3&nbsp;%</p></li>
       </ol>
     </div>
@@ -174,9 +174,14 @@ window.__PISMA=P;})();
   <section class="s17 mk" id="o-mne" aria-labelledby="h-me">
     <div class="w mk__grid">
       <figure class="mk__ph">
-        <img src="../media/portret-c.jpg" alt="Ilustrační portrét makléřky (zástupná fotka, nejde o Simonu)" width="720" height="1344" loading="lazy" decoding="async">
-        <span class="ph">Zástupný portrét</span>
-        <figcaption><b>Ing. Simona Svobodová</b><span>makléřka a majitelka · Ostrava a okolí</span></figcaption>
+        <picture><source media="(max-width:760px)" srcset="../media/ostrava-poruba-m.jpg"><img src="../media/ostrava-poruba-2000.jpg" alt="Hlavní třída v Ostravě-Porubě" width="2000" height="1332" loading="lazy" decoding="async"></picture>
+        <figcaption class="card">
+          <span class="wm">SVOBODOVA<span class="dot">.</span> GROUP</span>
+          <b>Ing. Simona Svobodová</b>
+          <span>makléřka a majitelka · Ostrava a okolí</span>
+          <a href="tel:+420778033655">778&nbsp;033&nbsp;655</a>
+          <small>Od 1. 2. 2027 · IČO doplníme <span class="ver ver--d">DEMO</span></small>
+        </figcaption>
       </figure>
       <div class="mk__txt">
         <h2 id="h-me">Recenze zatím nemám. Mám doklady<span class="dot">.</span></h2>
@@ -203,11 +208,11 @@ window.__PISMA=P;})();
         <a class="more" href="#kontakt" data-chci="Koupit">Hlídat nové nabídky <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <ul class="offer__list">
-        <li><div class="img"><img src="../media/d-byt-1.jpg" alt="Obývací pokoj se sedačkou a velkým oknem (ilustrační foto)" width="960" height="720" loading="lazy" decoding="async"><span class="tag">Ukázka</span></div>
+        <li><div class="img"><img src="../media/d-byt-1.jpg" alt="Obývací pokoj se sedačkou a velkým oknem (ilustrační foto)" width="960" height="720" loading="eager" decoding="async"><span class="tag">Ukázka</span></div>
           <p class="loc">Ostrava-Poruba</p><h3>Byt 3+1, 68 m²</h3><p class="par">5. patro · výtah · balkon</p><p class="pr">4&nbsp;150&nbsp;000&nbsp;Kč</p></li>
-        <li><div class="img"><img src="../media/d-byt-2.jpg" alt="Kuchyňská linka s lednicí (ilustrační foto)" width="960" height="720" loading="lazy" decoding="async"><span class="tag">Ukázka</span></div>
+        <li><div class="img"><img src="../media/d-byt-2.jpg" alt="Kuchyňská linka s lednicí (ilustrační foto)" width="960" height="720" loading="eager" decoding="async"><span class="tag">Ukázka</span></div>
           <p class="loc">Moravská Ostrava</p><h3>Byt 2+kk, 46 m²</h3><p class="par">3. patro · po rekonstrukci</p><p class="pr">3&nbsp;490&nbsp;000&nbsp;Kč</p></li>
-        <li><div class="img"><img src="../media/d-byt-3.jpg" alt="Šedá pohovka u dřevěného stolku (ilustrační foto)" width="960" height="720" loading="lazy" decoding="async"><span class="tag">Ukázka</span></div>
+        <li><div class="img"><img src="../media/d-byt-3.jpg" alt="Šedá pohovka u dřevěného stolku (ilustrační foto)" width="960" height="720" loading="eager" decoding="async"><span class="tag">Ukázka</span></div>
           <p class="loc">Ostrava-Zábřeh</p><h3>Byt 4+kk, 98 m²</h3><p class="par">terasa 18 m² · garážové stání</p><p class="pr">7&nbsp;450&nbsp;000&nbsp;Kč</p></li>
       </ul>
     </div>
@@ -234,11 +239,11 @@ window.__PISMA=P;})();
     </div>
   </section>
 
-  <!-- 7 KONTAKT: tmavý závěrečný pás s formulářem (RE/MAX „Připraveni prodat?“, E&V „Kontaktujte nás“) -->
+  <!-- 7 KONTAKT: tmavý závěrečný pás s formulářem (RE/MAX závěrečný pás, E&V „Kontaktujte nás“) -->
   <section class="s17 contact" id="kontakt" aria-labelledby="h-con">
     <div class="w contact__grid">
       <div class="contact__txt">
-        <h2 id="h-con">Připraveni prodat<span class="dot">?</span></h2>
+        <h2 id="h-con">Domluvíme prohlídku<span class="dot">?</span></h2>
         <p>Napište mi pár slov o bytu. Zavolám vám a domluvíme prohlídku. Zdarma a bez podpisu.</p>
         <a class="bigtel" href="tel:+420778033655">778&nbsp;033&nbsp;655</a>
         <ul class="cline">
