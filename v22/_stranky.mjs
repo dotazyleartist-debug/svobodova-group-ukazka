@@ -107,6 +107,7 @@ ${ICONS}
 <link rel="stylesheet" href="../media/web.css">
 <link rel="stylesheet" href="v21.css">
 <link rel="stylesheet" href="stranky.css">
+<link rel="stylesheet" href="v22.css">
 <script type="application/ld+json">
 ${JSON.stringify(graph, null, 1).replace(/</g, "\\u003c")}
 </script>
@@ -131,6 +132,7 @@ ${JSON.stringify(graph, null, 1).replace(/</g, "\\u003c")}
 </header>
 
 <main id="obsah">
+${body.includes("<symbol") ? "" : sprite}
 ${body}
 </main>
 
@@ -155,14 +157,16 @@ ${rel(ftDk, file.replace(".html", ""))}
 
 <script src="stranky.js" defer></script>
 ${js.map(s => `<script src="${s}" defer></script>`).join("\n")}
+<script src="v22.js" defer></script>
 </body>
 </html>
 `;
-  fs.writeFileSync(D + file, webp(fix(html)));
+  fs.writeFileSync(D + file, webp(fix(html)).replace(/href="#prodejni-denik"/g, 'href="index.html#prodejni-denik"'));
   return file;
 };
-const pageHead = (crumb, h1, lead) => `  <div class="pghd">
+const pageHead = (crumb, h1, lead, ic) => `  <div class="pghd${ic ? " pghd--ic" : ""}">
     <div class="w">
+      ${ic ? `<svg class="pg pghd__pg" aria-hidden="true"><use href="#${ic}"/></svg>` : ""}
       ${bc(crumb)}
       <h1>${h1}</h1>
       ${lead ? `<p class="pghd__lead">${lead}</p>` : ""}
@@ -177,6 +181,13 @@ const contact = (pg, chci) => {
   return `  <section class="ft contact" id="kontakt" aria-labelledby="h-con">\n${h}\n  </section>`;
 };
 const files = [];
+const pi = id => `<svg class="pi" aria-hidden="true"><use href="#${id}"/></svg>`;
+const STAV = {
+  "byt-3-1-poruba": [18, 7, 23, "Kuchyň působí na fotce tmavší, než je. Fotku vyměníme.", "Cenu doporučuji ponechat. K 5. patru přidáme do inzerátu větu, že dům má dva výtahy."],
+  "byt-4-kk-zabreh": [11, 3, 11, "Zájemci se ptají na garážové stání. Doplníme jeho fotku.", "Cenu ponecháváme. Zájemcům posíláme fotku stání a výpis ze smlouvy o jeho užívání."],
+  "byt-2-kk-moravska-ostrava": [24, 9, 31, "Dva zájemci čekají na hypotéku. Cenu ponecháváme.", "Dva zájemci čekají na schválení hypotéky. Do té doby cenu neměníme a prohlídky běží dál."]
+};
+const ssBar = slug => { const [d, p, q] = STAV[slug]; return `<div class="ss" role="group" aria-label="Stav prodeje, ukázková data: ${d} dní v nabídce, ${p} prohlídek, ${q} dotazů"><span class="ss__h">Stav prodeje</span><span class="ss__i">${pi("i-den")}<b>${d}</b> dní</span><span class="ss__i">${pi("i-proh")}<b>${p}</b> prohlídek</span><span class="ss__i">${pi("i-dotaz")}<b>${q}</b> dotazů</span><span class="ver">DEMO</span></div>`; };
 
 // ---------- 1 DETAIL NEMOVITOSTI (3×) ----------
 const kc = n => n.toLocaleString("cs-CZ").replace(/\s/g, "&nbsp;") + "&nbsp;Kč";
@@ -189,6 +200,8 @@ const card = (l, lazy = true) => `        <li class="pc" data-typ="byt">
             <p class="pc__pr">${kc(l.price)}</p>
             <h3 class="pc__t"><span>${l.title}</span></h3>
             <ul class="pc__ch" role="list">${l.chips.map(c => `<li>${c}</li>`).join("")}</ul>
+            ${ssBar(l.slug)}
+            <p class="pc__rep"><span>Z pátečního reportu</span>${STAV[l.slug][3]}</p>
           </div>
         </li>`;
 for (const l of LIST) {
@@ -217,6 +230,17 @@ for (const l of LIST) {
           </div>
         </div>
       </div>
+
+      <section class="sp" aria-labelledby="h-sp">
+        <div class="sp__hd"><h2 id="h-sp">Stav prodeje <small>k&nbsp;pátku 26.&nbsp;2.&nbsp;2027</small></h2><span class="ver">DEMO: ukázková data</span></div>
+        <ul class="sp__n" role="list">
+          <li>${pi("i-den")}<b>${STAV[l.slug][0]}</b><span>dní v&nbsp;nabídce</span></li>
+          <li>${pi("i-proh")}<b>${STAV[l.slug][1]}</b><span>prohlídek</span></li>
+          <li>${pi("i-dotaz")}<b>${STAV[l.slug][2]}</b><span>dotazů</span></li>
+        </ul>
+        <p class="sp__rep"><span>Z posledního reportu prodávajícímu</span>${STAV[l.slug][4]}</p>
+        <p class="sp__why">Stav prodeje ukazujeme veřejně stejně, jako ho každý pátek posíláme prodávajícímu v&nbsp;reportu, aby bylo vidět, že čísla nic neskrývají. Zveřejňujeme ho jen se souhlasem prodávajícího, který dává ve zprostředkovatelské smlouvě. <a href="index.html#prodejni-denik">Jak vypadá páteční report</a></p>
+      </section>
 
       <div class="gal__wrap">
         <span class="gal__tag">Ukázka · ilustrační foto</span>
@@ -386,7 +410,7 @@ ${contact("oceneni", "Ocenit")}`;
   const ag = rel(sec("ag"), "o-kancelari").replace('loading="lazy" decoding="async"', 'decoding="async"');
   const std = rel(sec("std"), "o-kancelari"), zl = sec("zl");
   const body = `${sprite}
-${pageHead([["O kanceláři"]], 'Kancelář, za kterou ručí majitelka<span class="dot">.</span>', 'SVOBODOVA. GROUP je nová realitní kancelář v&nbsp;Ostravě. Od 1.&nbsp;2.&nbsp;2027 ji vede Ing.&nbsp;Simona Svobodová. <b>Recenze zatím nemáme, proto stavíme na tom, co si ověříte sami.</b>')}
+${pageHead([["O kanceláři"]], 'Kancelář, za kterou ručí majitelka<span class="dot">.</span>', 'SVOBODOVA. GROUP je nová realitní kancelář v&nbsp;Ostravě. Od 1.&nbsp;2.&nbsp;2027 ji vede Ing.&nbsp;Simona Svobodová. <b>Recenze zatím nemáme, proto stavíme na tom, co si ověříte sami.</b>', "p-ru")}
 
 ${ag}
 
@@ -420,7 +444,7 @@ ${zl}`;
 
 // ---------- 4 KONTAKT ----------
 {
-  const body = `${pageHead([["Kontakt"]], 'Kontakt<span class="dot">.</span>', 'Zavolejte, napište nebo vyplňte formulář. Ozveme se do 24&nbsp;hodin. <span class="ver">DEMO</span>')}
+  const body = `${pageHead([["Kontakt"]], 'Kontakt<span class="dot">.</span>', 'Zavolejte, napište nebo vyplňte formulář. Ozveme se do 24&nbsp;hodin. <span class="ver">DEMO</span>', "p-d7")}
 
   <section class="blk" aria-labelledby="h-kt" style="padding-bottom:0">
     <div class="w">
