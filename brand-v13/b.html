@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Směr B · Černé na bílém | brand SVOBODOVA. GROUP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..800;1,7..72,400..700&family=Schibsted+Grotesk:wght@400..800&display=swap">
+<style>
+:root{--ink:#121110;--paper:#F4F0E8;--white:#fff;--grey:#6E685F;--line:#CFC7B9;--acc:#B5341C;
+  --serif:"Literata",Georgia,serif;--sans:"Schibsted Grotesk",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.dot{color:var(--acc)}
+.w{max-width:1280px;margin:0 auto;padding:0 40px}
+.bar{display:flex;justify-content:space-between;gap:20px;padding:18px 40px;font:600 13px/1.3 var(--sans);letter-spacing:.04em;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bar a{text-decoration:none}.bar b{color:var(--acc)}
+.intro{padding-top:72px;padding-bottom:56px}
+.k{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:18px;display:flex;gap:12px}
+.k span{color:var(--grey)}
+h1{font:600 clamp(48px,7vw,104px)/.92 var(--serif);font-variation-settings:"opsz" 72;letter-spacing:-.04em}
+.intro p{font:400 22px/1.5 var(--serif);max-width:36em;margin-top:26px}
+.intro p em{font-style:italic}
+.who{font:500 14px/1.4 var(--sans)!important;color:var(--grey);margin-top:18px!important}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font:600 clamp(30px,3.6vw,46px)/1.05 var(--serif);font-variation-settings:"opsz" 60;letter-spacing:-.025em;margin-bottom:12px}
+.note{font:400 16px/1.55 var(--sans);color:var(--grey);max-width:44em;margin-bottom:32px}
+/* náhledy hera */
+.frames{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
+.fr{background:var(--white);border:1px solid var(--line);overflow:hidden;position:relative}
+.fr iframe{border:0;display:block;transform-origin:0 0;background:var(--paper)}
+.cap{font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin-top:10px}
+/* wordmark */
+.wms{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
+.tile{min-height:220px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);position:relative}
+.tile small{position:absolute;left:14px;bottom:12px;font:500 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.wm{font:800 clamp(26px,3.4vw,44px)/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.wm b{font-weight:500;letter-spacing:.16em;margin-left:.2em}
+.t-w{background:var(--white)}.t-k{background:var(--ink);color:var(--white)}.t-p{background:var(--paper)}
+.fav{width:96px;height:96px;background:var(--ink);color:var(--white);display:flex;align-items:center;justify-content:center;font:800 54px/1 var(--sans)}
+.fav i{color:var(--acc);font-style:normal}
+.wm-s{font-size:18px}
+.mono{display:flex;flex-direction:column;align-items:center;gap:14px}
+/* písmo */
+.type{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.spec{background:var(--white);border:1px solid var(--line);padding:32px}
+.spec .nm{display:flex;justify-content:space-between;gap:10px;font:600 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin-bottom:22px;flex-wrap:wrap}
+.big-s{font:600 64px/.98 var(--serif);font-variation-settings:"opsz" 72;letter-spacing:-.035em}
+.big-s em{font-weight:500}
+.big-g{font:700 44px/1.02 var(--sans);letter-spacing:-.01em}
+.glyph{font-size:22px;margin-top:22px;word-break:break-word;line-height:1.35}
+.body-s{font:400 17px/1.6 var(--serif);margin-top:20px}
+.body-g{font:400 17px/1.6 var(--sans);margin-top:20px}
+.lic{font:500 13px/1.5 var(--sans);color:var(--grey);margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+.scale{margin-top:16px;display:grid;gap:6px}
+/* barvy */
+.cols{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.sw{border:1px solid var(--line);background:var(--white)}
+.sw div{height:130px}
+.sw p{padding:12px 14px;font:500 13px/1.45 var(--sans)}
+.sw p b{display:block;font:600 16px/1.2 var(--serif)}
+.ratio{margin-top:20px;display:flex;height:22px;border:1px solid var(--line)}
+/* foto */
+.photos{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px}
+.ph{margin:0}
+.ph .im{aspect-ratio:4/5;overflow:hidden;background:#ddd}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph figcaption{font:400 15px/1.5 var(--sans);margin-top:12px}
+.ph figcaption b{display:block;font:600 18px/1.3 var(--serif)}
+.bw{filter:grayscale(1) contrast(1.08)}
+.warm{filter:saturate(.7) contrast(1.05) sepia(.08)}
+.no{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px;font:500 14px/1.5 var(--sans)}
+.no div{border-top:2px solid var(--ink);padding-top:10px}
+/* podpis */
+.sig-hero{background:var(--white);border:1px solid var(--line);padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.clause{display:grid;grid-template-columns:64px 1fr;border-top:1px solid var(--ink);padding:18px 0}
+.clause:last-child{border-bottom:1px solid var(--ink)}
+.clause .n{font:600 14px/1.6 var(--sans);color:var(--acc)}
+.clause h3{font:600 28px/1.15 var(--serif);font-variation-settings:"opsz" 48;letter-spacing:-.015em}
+.clause h3::after{content:".";color:var(--acc)}
+.clause p{font:400 15px/1.5 var(--sans);color:var(--grey);margin-top:6px}
+.card{background:var(--ink);color:var(--white);aspect-ratio:85/55;padding:28px;display:flex;flex-direction:column;justify-content:space-between;max-width:440px}
+.card .nmc{font:600 34px/1 var(--serif);letter-spacing:-.02em}
+.card .row{display:flex;justify-content:space-between;align-items:flex-end;font:500 13px/1.5 var(--sans);gap:10px}
+.card .row b{font:700 20px/1 var(--sans);display:block}
+.signline{margin-top:28px;max-width:440px}
+.signline .l{border-bottom:1px solid var(--ink);height:44px;position:relative}
+.signline .l span{position:absolute;right:0;bottom:6px;font:italic 500 24px/1 var(--serif)}
+.signline p{font:500 13px/1.4 var(--sans);color:var(--grey);margin-top:8px}
+/* pravidla */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rules div{background:var(--white);border:1px solid var(--line);padding:28px}
+.rules h3{font:700 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.rules li{list-style:none;padding:10px 0;border-top:1px solid var(--line);font:400 16px/1.5 var(--sans)}
+.rules .ne h3{color:var(--acc)}
+footer{padding:40px;font:500 13px/1.5 var(--sans);color:var(--grey);border-top:1px solid var(--line)}
+@media (max-width:900px){
+  .w{padding:0 20px}.bar{padding:14px 20px}
+  .intro{padding-top:44px;padding-bottom:36px}.intro p{font-size:19px}
+  section{padding:44px 0}
+  .frames{grid-template-columns:minmax(0,1fr)}
+  .frames>div{min-width:0}
+  .frames .m{max-width:340px;width:100%;margin:0 auto}
+  .wms,.type,.photos,.sig-hero,.rules,.no{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr 1fr}
+  .cols .sw:first-child{grid-column:1/-1}
+  .tile{min-height:160px}
+  .spec{padding:22px}.big-s{font-size:44px}.big-g{font-size:32px}.glyph{font-size:18px}
+  .sig-hero{padding:22px;gap:30px}
+  .clause{grid-template-columns:44px 1fr}.clause h3{font-size:22px}
+  .card{padding:20px}.card .nmc{font-size:26px}
+  footer{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+<div class="bar"><a href="./">← Tři směry značky</a><span>Směr <b>B</b> · navrhl Claude</span></div>
+
+<header class="w intro">
+  <p class="k">Směr B <span>Černé na bílém</span></p>
+  <h1>Slib, který si můžete přečíst<span class="dot">.</span></h1>
+  <p>Nová makléřka nemá recenze ani prodeje. Má jen slovo. Proto značka vypadá jako dobře vysázená smlouva: klidné knižní písmo, číslované závazky a&nbsp;červená tečka za každým slibem. Simonina věta <em>„Všechno máte černé na bílém“</em> je celý brand.</p>
+  <p class="who">Navrhl Claude (Opus 5.5) · vychází z laťky makléřů v12 a schválené struktury webu</p>
+</header>
+
+<section>
+  <div class="w">
+    <p class="k">01 <span>Hero v tomto stylu</span></p>
+    <h2>Desktop 1440 a mobil 390</h2>
+    <p class="note">Skutečná stránka v rámu, ne obrázek. Jméno nese knižní Literata, provoz a tlačítka Schibsted Grotesk. Akcent je jen na tečce, paragrafu, podtržení a obvodech.</p>
+    <div class="frames">
+      <div><div class="fr" data-w="1440" data-h="900"><iframe src="b-hero.html" title="Hero směru B, desktop 1440"></iframe></div><p class="cap">Desktop 1440 × 900</p></div>
+      <div class="m"><div class="fr" data-w="390" data-h="844"><iframe src="b-hero.html" title="Hero směru B, mobil 390"></iframe></div><p class="cap">Mobil 390 × 844</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <p class="k">02 <span>Logotyp</span></p>
+    <h2>SVOBODOVA. GROUP</h2>
+    <p class="note">Dodaný wordmark zůstává, jen dostává sazbu: SVOBODOVA v&nbsp;tučné verzálce, GROUP lehčí a&nbsp;prostrkanější, tečka v&nbsp;akcentu. Na tmavé ploše i v černobílém tisku tečka smí být bílá nebo černá.</p>
+    <div class="wms">
+      <div class="tile t-w"><span class="wm">Svobodova<span class="dot">.</span><b>Group</b></span><small>Hlavní verze</small></div>
+      <div class="tile t-k"><span class="wm wm-s">Svobodova<span class="dot">.</span><b>Group</b></span><small>Na černé</small></div>
+      <div class="tile t-p"><div class="mono"><div class="fav">S<i>.</i></div><span class="wm wm-s" style="font-size:13px">Svobodova.<b>Group</b></span></div><small>Ikona a malá verze</small></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <p class="k">03 <span>Písmo</span></p>
+    <h2>Knižní hlas a věcné rozhraní</h2>
+    <p class="note">Literata navrhlo pražské studio TypeTogether pro dlouhé čtení, česká diakritika je kreslená, ne přilepená. Má optickou velikost: v&nbsp;nadpisu se zostří, v&nbsp;textu zůstane klidná. Schibsted Grotesk vznikl pro zpravodajství, takže čísla, ceny a tlačítka čte rychle.</p>
+    <div class="type">
+      <div class="spec">
+        <p class="nm"><span>Nadpisy a delší text · Literata 600 / 500 kurzíva</span><span>OFL · Google Fonts</span></p>
+        <p class="big-s">Kolik stojí váš byt v&nbsp;Ostravě? <em>Simona Svobodová</em></p>
+        <p class="glyph">ěščřžýáíéůú ĚŠČŘŽÝÁÍÉŮÚ 0123456789 Kč</p>
+        <p class="body-s">Cenu vašeho bytu srovnávám s&nbsp;prodeji z&nbsp;vaší ulice, ne z&nbsp;celého kraje. Najednou beru nejvýš osm nemovitostí, abych každý hovor zvedla sama. (17&nbsp;px)</p>
+        <p class="lic">fonts.google.com/specimen/Literata · SIL Open Font License 1.1 · před spuštěním stáhnout a&nbsp;hostovat u&nbsp;webu (latin-ext)</p>
+      </div>
+      <div class="spec">
+        <p class="nm"><span>Rozhraní, čísla, tlačítka · Schibsted Grotesk 400–700</span><span>OFL · Google Fonts</span></p>
+        <p class="big-g">Kolik stojí váš byt v&nbsp;Ostravě? Simona Svobodová</p>
+        <p class="glyph" style="font-family:var(--sans)">ěščřžýáíéůú ĚŠČŘŽÝÁÍÉŮÚ 0123456789 Kč</p>
+        <p class="body-g">Odhad ceny do 48&nbsp;hodin zdarma. Provize 3&nbsp;% až po prodeji, předem neplatíte nic. Zavolejte 778&nbsp;033&nbsp;655, zvedá Simona. (17&nbsp;px)</p>
+        <div class="scale" style="font-family:var(--sans)"><span style="font:700 17px/1 var(--sans)">Chci prodat byt →</span><span style="font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--grey)">Prodávám v Ostravě · Poruba</span></div>
+        <p class="lic">fonts.google.com/specimen/Schibsted+Grotesk · SIL Open Font License 1.1</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <p class="k">04 <span>Barvy</span></p>
+    <h2>Černá, bílá, papír a&nbsp;jedna razítková červeň</h2>
+    <p class="note">Červeň je barva razítka a&nbsp;ostravské rzi. Smí na tečku, číslo paragrafu, podtržení odkazu, oddělovače obvodů a&nbsp;najetí na tlačítko. Nikdy na plochu, fotku ani dlouhý text.</p>
+    <div class="cols">
+      <div class="sw"><div style="background:#121110"></div><p><b>Inkoust</b>#121110 · text, tlačítka, pás obvodů</p></div>
+      <div class="sw"><div style="background:#FFFFFF"></div><p><b>Bílá</b>#FFFFFF · karty, telefon</p></div>
+      <div class="sw"><div style="background:#F4F0E8"></div><p><b>Papír</b>#F4F0E8 · plátno stránky</p></div>
+      <div class="sw"><div style="background:#6E685F"></div><p><b>Tužka</b>#6E685F · popisky (4,9 : 1 na papíru)</p></div>
+      <div class="sw"><div style="background:#B5341C"></div><p><b>Razítko</b>#B5341C · akcent (6,0 : 1 s bílou)</p></div>
+    </div>
+    <div class="ratio" aria-label="Poměr barev"><i style="flex:46;background:#F4F0E8"></i><i style="flex:30;background:#121110"></i><i style="flex:20;background:#fff"></i><i style="flex:3;background:#6E685F"></i><i style="flex:1;background:#B5341C"></i></div>
+    <p class="cap">Poměr na stránce: papír 46 · inkoust 30 · bílá 20 · tužka 3 · razítko 1</p>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <p class="k">05 <span>Fotografie</span></p>
+    <h2>Simona černobíle, Ostrava v&nbsp;přirozeném světle</h2>
+    <p class="note">Portrét je vždy černobílý a&nbsp;s&nbsp;denním světlem, Simona při práci nebo v&nbsp;ulici, kterou prodává, ne ve studiu. Ostrava a&nbsp;byty zůstávají barevné, ale tlumené, aby se k&nbsp;papíru hodily. (Na ukázce zástupné fotky, Simonu vyfotíme.)</p>
+    <div class="photos">
+      <figure class="ph"><div class="im"><img class="bw" src="../media/portret-c.jpg" alt="Zástupný černobílý portrét makléřky"></div><figcaption><b>Portrét</b>ČB, kontrast +8&nbsp;%, výška očí v&nbsp;horní třetině, ruce v&nbsp;záběru.</figcaption></figure>
+      <figure class="ph"><div class="im"><img class="warm" src="../media/ostrava-poruba-2000.jpg" alt="Poruba, Hlavní třída pozdě odpoledne"></div><figcaption><b>Místo</b>Obvod ve zlaté hodině, sytost −30&nbsp;%. Foto Aktron, CC BY 3.0.</figcaption></figure>
+      <figure class="ph"><div class="im"><img class="warm" src="../media/d-byt-1.jpg" alt="Interiér bytu"></div><figcaption><b>Byt</b>Denní světlo z&nbsp;okna, rovné svislice, žádný širokoúhlý klam.</figcaption></figure>
+    </div>
+    <div class="no"><div>Ne ateliérový headshot na šedém pozadí</div><div>Ne AI ani CGI vizualizace</div><div>Ne barevné filtry a&nbsp;přeexponovaná okna</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <p class="k">06 <span>Podpisový prvek</span></p>
+    <h2>Paragraf a&nbsp;tečka za slibem</h2>
+    <p class="note">Každý závazek je číslovaný jako bod smlouvy a&nbsp;končí červenou tečkou. Z&nbsp;tečky se stává známka: na vizitce, na podpisovém řádku, u&nbsp;telefonu jako znamení „zvedá Simona“. Nic se nekreslí navíc, prvek je jen typografie.</p>
+    <div class="sig-hero">
+      <div>
+        <div class="clause"><span class="n">§ 1</span><div><h3>Předem neplatíte nic</h3><p>Odhad, fotky i inzerce jsou na mně.</p></div></div>
+        <div class="clause"><span class="n">§ 2</span><div><h3>Provize 3&nbsp;% až po prodeji</h3><p>Když neprodám, nedlužíte mi ani korunu.</p></div></div>
+        <div class="clause"><span class="n">§ 3</span><div><h3>Cena do 48 hodin</h3><p>Srovnám s&nbsp;prodeji z&nbsp;vaší ulice.</p></div></div>
+        <div class="clause"><span class="n">§ 4</span><div><h3>Jeden člověk od začátku do konce</h3><p>Volat budete vždy mně.</p></div></div>
+      </div>
+      <div>
+        <div class="card"><span class="wm" style="font-size:15px">Svobodova<span class="dot">.</span><b>Group</b></span><div><p class="nmc">Simona Svobodová<span class="dot">.</span></p></div><div class="row"><span><b>778 033 655</b>zvedá Simona</span><span>Ostrava</span></div></div>
+        <div class="signline"><div class="l"><span>Simona Svobodová</span></div><p>Podpisový řádek pod nabídkou a&nbsp;v&nbsp;e-mailu: jméno kurzívou Literaty, ne ručně kreslený podpis.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <p class="k">07 <span>Pravidla</span></p>
+    <h2>Jak značku držet</h2>
+    <div class="rules">
+      <div><h3>Dělejte</h3><ul><li>Jméno a&nbsp;sliby v&nbsp;Literatě, všechno, co se kliká nebo počítá, ve Schibsted Grotesk.</li><li>Za každým slibem jedna červená tečka, víc červené na obrazovce není.</li><li>Čísla pište celá a&nbsp;věcně: 3&nbsp;%, 48&nbsp;h, 0&nbsp;Kč, nikdy „nejlepší“.</li></ul></div>
+      <div class="ne"><h3>Nedělejte</h3><ul><li>Žádné hvězdičky, recenze ani odznaky, dokud nejsou skutečné.</li><li>Žádné přechody, stíny karet a&nbsp;zaoblené rohy větší než 0.</li><li>Kurzívu jen na přezdívku a&nbsp;podpis, ne na celé odstavce.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<footer>SVOBODOVA. GROUP · brand v13, směr B · interní návrh pro schválení, fotky jsou zástupné (zdroje v media/ZDROJE-FOTEK.txt)</footer>
+
+<script>
+function fit(){document.querySelectorAll('.fr').forEach(function(f){var w=+f.dataset.w,h=+f.dataset.h,s=f.clientWidth/w,i=f.querySelector('iframe');i.style.width=w+'px';i.style.height=h+'px';i.style.transform='scale('+s+')';f.style.height=(h*s)+'px';});}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
