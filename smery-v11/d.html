@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Směr D · Moderní realitní kancelář – SVOBODOVA. GROUP</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="media/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/d-hero-2400.jpg" as="image" media="(min-width:761px)">
+<link rel="stylesheet" href="zaklad.css">
+<style>
+body{background:#fff}
+/* ---------- první obrazovka ---------- */
+.frame{position:relative;margin:12px;border-radius:28px;overflow:hidden;isolation:isolate;background:#1b1d24;color:#fff;
+  min-height:max(660px,calc(100svh - 150px));display:flex;flex-direction:column}
+.bg{position:absolute;inset:0;z-index:-2}
+.bg picture,.bg img{width:100%;height:100%}
+.bg img{object-fit:cover;object-position:50% 55%;transform:scaleX(-1)}
+.frame::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(9,10,14,.82) 0%,rgba(9,10,14,.62) 34%,rgba(9,10,14,.08) 62%,rgba(9,10,14,0) 100%),
+             linear-gradient(0deg,rgba(9,10,14,.55) 0%,rgba(9,10,14,0) 34%)}
+
+.top{display:flex;align-items:center;gap:26px;margin:18px 18px 0;padding:10px 10px 10px 26px;background:#fff;color:var(--ink);border-radius:20px}
+.top nav{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:15px}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--k)}
+.top .ph{font-family:var(--d);font-weight:700;text-decoration:none;font-size:16px;margin-left:6px}
+.top .btn{min-height:46px;padding:0 20px;font-size:15px;background:var(--ink);color:#fff;border-radius:12px}
+
+.hero{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:30px 48px 24px}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:0 0 18px;opacity:.92}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#fff}
+h1{font-family:var(--d);font-weight:800;font-size:clamp(52px,6vw,96px);line-height:.92;letter-spacing:-.045em;margin:0 0 20px;max-width:8.6em}
+.slib{display:flex;gap:14px;align-items:flex-start;max-width:520px;margin:0 0 24px}
+.mono{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;font:800 18px/1 var(--d);flex:none}
+.mono b{color:var(--k)}
+.slib p{margin:0;font-size:18px;line-height:1.45}
+.slib small{display:block;font-size:14px;opacity:.75;margin-top:4px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.cta .b1{background:#fff;color:var(--ink)}
+.cta .b1:hover{background:#E9ECFF}
+.cta .b2{border-color:rgba(255,255,255,.6);color:#fff}
+.cta .b2:hover{background:rgba(255,255,255,.1)}
+
+/* panel se záložkami */
+.panel{background:#fff;color:var(--ink);border-radius:22px;max-width:980px;box-shadow:0 30px 80px -30px rgba(0,0,0,.55);overflow:hidden}
+.tabs{display:flex;gap:4px;padding:6px 14px 0;border-bottom:1px solid #E6E7EB}
+.tabs button{background:none;border:0;padding:14px 14px 12px;font:700 16px/1 var(--d);color:var(--mute);cursor:pointer;position:relative}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.tabs button[aria-selected=true]::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:3px;border-radius:3px;background:var(--k)}
+.tabs .free{margin-left:auto;align-self:center;font-size:13px;color:var(--mute)}
+.row{display:flex;align-items:stretch;padding:8px}
+.row[hidden]{display:none}
+.f{display:flex;flex-direction:column;justify-content:center;padding:8px 20px;min-width:0;border-right:1px solid #E6E7EB;flex:1 1 0}
+.f:last-of-type{border-right:0}
+.f label{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--mute)}
+.f select,.f input{border:0;background:none;padding:2px 0 0;font-family:var(--d);font-weight:700;font-size:20px;outline:0;appearance:none;-webkit-appearance:none;cursor:pointer;width:100%;min-width:0}
+.f select{padding-right:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230B0C10' stroke-width='2'/%3E%3C/svg%3E") right 2px center no-repeat}
+.f .in{display:flex;align-items:baseline;gap:6px}.f .in input{cursor:text}.f .in span{font-weight:600;color:var(--mute)}
+.f.m2{flex:0 0 150px}
+.row .btn{background:var(--k);color:#fff;min-height:64px;border-radius:14px;padding:0 28px;font-size:18px;flex:none}
+.row .btn:hover{background:var(--k-d)}
+.res{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:12px 28px;background:#F4F5F7;font-size:15px;color:#3A3D46}
+.res strong{font-family:var(--d);font-size:20px;color:var(--ink)}
+.res .tag{background:var(--ink);color:#fff}
+
+.trust{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:18px;font-size:14px}
+.trust span{display:flex;align-items:baseline;gap:7px;opacity:.92}
+.trust b{font-family:var(--d);font-size:17px}
+
+/* ---------- nabídky ---------- */
+.list{max-width:1416px;margin:0 auto;padding:34px 60px 80px}
+.lh{display:flex;align-items:end;gap:20px;margin-bottom:24px}
+.lh h2{font-family:var(--d);font-weight:800;font-size:clamp(32px,3.4vw,48px);letter-spacing:-.035em;line-height:1;margin:0}
+.lh p{margin:0 0 4px;color:var(--mute);font-size:15px}
+.lh .all{margin-left:auto;font-family:var(--d);font-weight:700;text-decoration:none;white-space:nowrap}
+.lh .all:hover{color:var(--k)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;list-style:none;margin:0;padding:0}
+.card a{display:block;text-decoration:none}
+.ph-wrap{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#E6E7EB}
+.ph-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card a:hover img{transform:scale(1.04)}
+.ph-wrap .tag{position:absolute;top:14px;left:14px;background:#fff;color:var(--ink)}
+.ph-wrap .st{position:absolute;top:14px;right:14px;background:var(--ink);color:#fff;font:600 13px/1 var(--t);padding:8px 11px;border-radius:999px}
+.card .price{font-family:var(--d);font-weight:800;font-size:28px;letter-spacing:-.02em;margin:16px 0 4px}
+.card .meta{display:flex;gap:8px;flex-wrap:wrap;font-weight:600;font-size:16px}
+.card .meta span+span::before{content:"·";margin-right:8px;color:var(--mute)}
+.card .loc{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:15px;margin-top:4px}
+.card .loc svg{width:14px;height:14px;flex:none}
+.note{color:var(--mute);font-size:13px;margin:22px 0 0}
+
+@media (max-width:1100px){.top nav{display:none}.top .ph{margin-left:auto}}
+@media (max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.cards li:nth-child(3){display:none}}
+
+/* ---------- mobil: vlastní kompozice ---------- */
+@media (max-width:760px){
+  .frame{margin:8px;border-radius:22px;min-height:0;display:block;color:var(--ink);background:#fff}
+  .frame::before{display:none}
+  .bg{position:relative;inset:auto;height:clamp(430px,62svh,560px);border-radius:22px;overflow:hidden}
+  .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,10,14,.86) 0%,rgba(9,10,14,.5) 42%,rgba(9,10,14,0) 70%),linear-gradient(180deg,rgba(9,10,14,.35) 0%,rgba(9,10,14,0) 22%)}
+  .bg img{object-position:50% 50%;transform:none}
+  .top{position:absolute;top:0;left:0;right:0;margin:10px;padding:8px 8px 8px 16px;gap:10px;border-radius:16px}
+  .top .wm{font-size:15px}
+  .top .ph{display:none}
+  .top .btn{margin-left:auto;min-height:40px;padding:0 14px;font-size:14px;border-radius:10px}
+  .hero{display:block;padding:0}
+  .hc{position:absolute;left:0;right:0;top:calc(clamp(430px,62svh,560px) - 8px);transform:translateY(-100%);padding:0 18px 20px;color:#fff}
+  .eyebrow{font-size:12px;margin-bottom:12px}
+  h1{font-size:clamp(42px,12.4vw,56px);margin:0 0 14px}
+  .slib{margin:0;gap:10px}
+  .slib .mono{width:36px;height:36px;font-size:15px}
+  .slib p{font-size:16px}.slib small{font-size:13px}
+  .cta{flex-direction:column;gap:10px;margin:18px 10px 20px}
+  .cta .btn{width:100%}
+  .cta .b1{background:var(--ink);color:#fff}
+  .cta .b2{border-color:var(--ink);color:var(--ink)}
+  .cta .b2:hover{background:#F4F5F7}
+  .panel{margin:0 2px;box-shadow:none;border:1px solid #E1E3E8;border-radius:20px}
+  .tabs{padding:4px 6px 0;gap:0}
+  .tabs button{padding:14px 12px 12px;font-size:16px}
+  .tabs button[aria-selected=true]::after{left:12px;right:12px}
+  .tabs .free{display:none}
+  .row{flex-wrap:wrap;padding:6px}
+  .f{flex:1 1 100%;border-right:0;border-bottom:1px solid #E6E7EB;padding:10px 12px}
+  .f.half{flex:1 1 40%}.f.half:first-child{border-right:1px solid #E6E7EB}
+  .f.m2{flex:1 1 40%}
+  .f select,.f input{font-size:19px}
+  .row .btn{width:100%;margin-top:6px;min-height:58px}
+  .res{padding:12px 16px;font-size:14px}.res strong{font-size:18px}
+  .trust{color:var(--ink);gap:8px 18px;margin:16px 10px 0;font-size:13px}
+  .trust b{font-size:15px}
+  .list{padding:40px 0 56px}
+  .lh{padding:0 18px;flex-wrap:wrap;gap:6px 14px}
+  .lh p{flex-basis:100%;order:3}
+  .lh h2{font-size:30px}.lh .all{font-size:15px}
+  .cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18px 6px;scrollbar-width:none}
+  .cards::-webkit-scrollbar{display:none}
+  .cards li{flex:0 0 84%;scroll-snap-align:start;scroll-margin-left:18px}
+  .cards li:nth-child(3){display:block}
+  .card .price{font-size:24px}
+  .note{padding:0 18px}
+}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="bg" aria-hidden="true">
+    <picture>
+      <source media="(max-width:760px)" srcset="media/d-hero-m.jpg">
+      <img src="media/d-hero-2400.jpg" alt="" fetchpriority="high">
+    </picture>
+  </div>
+
+  <header class="top">
+    <a class="wm" href="#">SVOBODOVA<b>.</b> GROUP</a>
+    <nav aria-label="Hlavní"><a href="#">Prodat</a><a href="#">Koupit</a><a href="#">Ocenit</a><a href="#">O Simoně</a><a href="#">Kontakt</a></nav>
+    <a class="ph" href="tel:+420778033655">778 033 655</a>
+    <a class="btn" href="#panel">Ocenit byt</a>
+  </header>
+
+  <section class="hero">
+    <div class="hc">
+      <p class="eyebrow"><i></i>Realitní kancelář · Ostrava</p>
+      <h1>Prodáme váš byt v&nbsp;Ostravě.</h1>
+      <div class="slib">
+        <span class="mono" aria-hidden="true">S<b>.</b></span>
+        <p>„Do 48 hodin po prohlídce znáte přesnou cenu. Telefon zvedám osobně.“<small>Ing. Simona Svobodová, makléřka</small></p>
+      </div>
+    </div>
+    <div class="cta">
+      <a class="btn b1" href="#panel">Chci prodat byt <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a>
+      <a class="btn b2" href="tel:+420778033655"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h3l1.5 4-2 1.3a10 10 0 005.2 5.2l1.3-2 4 1.5v3a2 2 0 01-2 2A15 15 0 013 4a2 2 0 012-2z" fill="currentColor"/></svg>Zavolat Simoně</a>
+    </div>
+
+    <form class="panel" id="panel" onsubmit="event.preventDefault()" aria-label="Prodat, ocenit nebo koupit">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="t-p" aria-controls="p-p" aria-selected="false">Prodat</button>
+        <button type="button" role="tab" id="t-o" aria-controls="p-o" aria-selected="true">Ocenit</button>
+        <button type="button" role="tab" id="t-k" aria-controls="p-k" aria-selected="false">Koupit</button>
+        <span class="free">Zdarma, bez registrace</span>
+      </div>
+
+      <div class="row" role="tabpanel" id="p-p" aria-labelledby="t-p" hidden>
+        <div class="f half"><label for="pt">Nemovitost</label><select id="pt"><option>Byt</option><option>Dům</option><option>Pozemek</option></select></div>
+        <div class="f half"><label for="po">Obvod</label><select id="po"><option>Poruba</option><option>Moravská Ostrava</option><option>Mariánské Hory</option><option>Zábřeh</option><option>Hrabůvka</option><option>Jiný</option></select></div>
+        <div class="f"><label for="pk">Kdy chcete prodat</label><select id="pk"><option>Do 3 měsíců</option><option>Do půl roku</option><option>Zatím zjišťuji</option></select></div>
+        <button class="btn" type="submit">Domluvit schůzku</button>
+      </div>
+
+      <div class="row" role="tabpanel" id="p-o" aria-labelledby="t-o">
+        <div class="f half"><label for="t">Nemovitost</label>
+          <select id="t"><option value="1">Byt</option><option value="1.12">Dům</option></select></div>
+        <div class="f half"><label for="o">Obvod</label>
+          <select id="o">
+            <option value="45">Poruba</option><option value="58">Moravská Ostrava</option><option value="47">Mariánské Hory</option>
+            <option value="44">Zábřeh</option><option value="42">Hrabůvka</option><option value="39">Dubina</option>
+            <option value="43">Výškovice</option><option value="36">Slezská Ostrava</option><option value="38">Vítkovice</option>
+          </select></div>
+        <div class="f m2"><label for="m">Plocha</label>
+          <div class="in"><input id="m" type="number" inputmode="numeric" min="15" max="400" value="68"><span>m²</span></div></div>
+        <button class="btn" type="submit">Ocenit zdarma <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+      </div>
+
+      <div class="row" role="tabpanel" id="p-k" aria-labelledby="t-k" hidden>
+        <div class="f half"><label for="kd">Dispozice</label><select id="kd"><option>1+kk / 1+1</option><option selected>2+kk / 2+1</option><option>3+kk / 3+1</option><option>4+1 a větší</option></select></div>
+        <div class="f half"><label for="ko">Obvod</label><select id="ko"><option>Kdekoli v Ostravě</option><option>Poruba</option><option>Moravská Ostrava</option><option>Mariánské Hory</option><option>Zábřeh</option></select></div>
+        <div class="f"><label for="kc">Cena do</label><select id="kc"><option>3 mil. Kč</option><option selected>4 mil. Kč</option><option>5 mil. Kč</option><option>bez limitu</option></select></div>
+        <button class="btn" type="submit">Hlídat nabídky</button>
+      </div>
+
+      <p class="res" id="res" aria-live="polite">Orientačně <strong><output id="out">2,9–3,2 mil. Kč</output></strong><span class="tag">Ukázka</span><span>Přesnou cenu z prodejů v katastru pošlu do 48 h.</span></p>
+    </form>
+
+    <div class="trust">
+      <span><b>0 Kč</b>za ocenění</span>
+      <span><b>48 h</b>přesná cena z katastru</span>
+      <span><b>1 h</b>a volám zpět</span>
+      <span><b>1</b>makléřka od prohlídky po klíče</span>
+    </div>
+  </section>
+</div>
+
+<section class="list" aria-labelledby="nh">
+  <div class="lh">
+    <h2 id="nh">Byty v nabídce</h2>
+    <p>Ostrava a okolí · ukázka, jak budou nabídky vypadat</p>
+    <a class="all" href="#">Celá nabídka →</a>
+  </div>
+  <ul class="cards">
+    <li class="card"><a href="#">
+      <div class="ph-wrap"><img src="media/d-byt-1.jpg" alt="Světlý pokoj s jídelním stolem a oknem do ulice" width="960" height="720" loading="lazy"><span class="tag">Ukázka</span><span class="st">Nové</span></div>
+      <p class="price">3 290 000 Kč</p>
+      <p class="meta" style="margin:0"><span>Byt 2+kk</span><span>52 m²</span><span>4. patro</span></p>
+      <p class="loc" style="margin-bottom:0"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.5A5 5 0 003 6.5C3 10.4 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="6.5" r="1.8" fill="currentColor"/></svg>Moravská Ostrava, Nádražní</p>
+    </a></li>
+    <li class="card"><a href="#">
+      <div class="ph-wrap"><img src="media/d-byt-2.jpg" alt="Moderní kuchyň s ostrůvkem a barovými židlemi" width="960" height="720" loading="lazy"><span class="tag">Ukázka</span></div>
+      <p class="price">4 190 000 Kč</p>
+      <p class="meta" style="margin:0"><span>Byt 3+1</span><span>74 m²</span><span>lodžie</span></p>
+      <p class="loc" style="margin-bottom:0"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.5A5 5 0 003 6.5C3 10.4 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="6.5" r="1.8" fill="currentColor"/></svg>Ostrava-Poruba, Hlavní třída</p>
+    </a></li>
+    <li class="card"><a href="#">
+      <div class="ph-wrap"><img src="media/d-byt-3.jpg" alt="Obývací pokoj se šedou pohovkou, knihovnou a rostlinami" width="960" height="720" loading="lazy"><span class="tag">Ukázka</span><span class="st">Rezervace</span></div>
+      <p class="price">2 890 000 Kč</p>
+      <p class="meta" style="margin:0"><span>Byt 2+1</span><span>56 m²</span><span>po rekonstrukci</span></p>
+      <p class="loc" style="margin-bottom:0"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.5A5 5 0 003 6.5C3 10.4 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="6.5" r="1.8" fill="currentColor"/></svg>Mariánské Hory, Hudební</p>
+    </a></li>
+  </ul>
+  <p class="note">Ukázka rozložení. Ceny a byty jsou ilustrační, fotky Unsplash. Skutečné nabídky od února 2027.</p>
+</section>
+
+<script>
+const t=document.getElementById('t'),o=document.getElementById('o'),m=document.getElementById('m'),out=document.getElementById('out'),res=document.getElementById('res');
+const f=n=>n.toLocaleString('cs-CZ',{minimumFractionDigits:1,maximumFractionDigits:1});
+function calc(){const a=Math.max(15,Math.min(400,+m.value||0));const p=(+o.value)*(+t.value)*a/1000;document.getElementById('out').textContent=f(p*.95)+'–'+f(p*1.05)+' mil. Kč';}
+[t,o,m].forEach(e=>e.addEventListener('input',calc));calc();
+const hint={'t-p':'Přijedu, prohlédnu byt a do 48 h máte cenu i plán prodeje. Zdarma.','t-k':'Nové byty podle vašeho přání vám pošlu e-mailem jako první.'};
+const resHTML=res.innerHTML;
+document.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[role=tab]').forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
+  if(b.id==='t-o'){res.innerHTML=resHTML;calc();}else{res.textContent=hint[b.id];}
+}));
+</script>
+</body>
+</html>
