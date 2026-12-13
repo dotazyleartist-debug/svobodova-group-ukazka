@@ -44,7 +44,6 @@ head = must(head, '<link rel="stylesheet" href="../media/web.css">', `<meta prop
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..800&display=swap">
-<link rel="preload" href="../media/d-byt-1.jpg" as="image" media="(min-width:1101px)">
 <link rel="stylesheet" href="../media/web.css">
 <link rel="stylesheet" href="v21.css">
 <link rel="stylesheet" href="v22.css">
@@ -57,7 +56,7 @@ head = must(head, /<nav class="nav" aria-label="Hlavní">[\s\S]*?<\/nav>/, `<nav
         <a href="#cena">Ocenění</a>
         <a href="#jak-prodavame">Prodej</a>
         <a href="#doklady">Standard</a>
-        <a href="#o-nas">Kdo jsme</a>
+        <a href="#o-nas">O kanceláři</a>
         <a href="#kontakt">Kontakt</a>
       </nav>`);
 head = must(head, ">Ocenit byt</a>", ">Zjistit cenu</a>");
@@ -74,7 +73,16 @@ head = must(head, /<ul class="checks">[\s\S]*?<\/ul>/, `<ul class="checks">
           <li>Výpověď kdykoli bez sankce ${ref("#d6", "D6", "výpověď", "Doklad D6: výpověď")}</li>
         </ul>`);
 head = must(head, /<a class="proof" href="#doklady">[^<]*/, '<a class="proof" href="#doklady">Žádné drobné písmo. U&nbsp;každého slibu bude doklad. Ověřte si nás sami ');
-head = head.replace("Teď prodávám: Ostrava", "Ukázka z nabídky: Ostrava").replace("<small>Teď prodávám</small>", "<small>Ukázka z&nbsp;nabídky</small>").replace("Kč (ukázka). Přejít na nabídku", "Kč. Přejít na nabídku");
+// v22 kolo 2: plovoucí karta bytu (portálový vzor) → malý Stav prodeje z pátečního reportu, odkaz na Prodejní deník
+const ic = id => `<svg class="pi" aria-hidden="true"><use href="#${id}"/></svg>`;
+head = must(head, /<a class="now" href="#nabidka"[\s\S]*?<\/a>\n/, `<a class="nows" href="#prodejni-denik" aria-label="Stav prodeje, ukázková data: byt 3+1 v Porubě, 18 dní v nabídce, 7 prohlídek, 23 dotazů. Přejít na Prodejní deník">
+        <span class="nows__hd"><span>Stav prodeje k&nbsp;pátku</span><span class="nows__tag">DEMO</span></span>
+        <b class="nows__t">Byt 3+1, Ostrava-Poruba</b>
+        <span class="nows__n"><span>${ic("i-den")}<b>18</b> dní</span><span>${ic("i-proh")}<b>7</b> prohlídek</span><span>${ic("i-dotaz")}<b>23</b> dotazů</span></span>
+        <span class="nows__rep"><small>Z pátečního reportu</small>Kuchyň působí na fotce tmavší, než je. Fotku vyměníme.</span>
+        <span class="nows__go">Prodejní deník každý pátek <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+`);
 head = must(head, '<h1><span class="eb">Realitní kancelář v&nbsp;Ostravě</span><span>Simona</span>', '<h1><span class="eb">Realitní kancelář v&nbsp;Ostravě</span> <span>Simona</span> ');
 head = must(head, /<ul class="w pledges"[\s\S]*?<\/ul>/, `<ul class="w pledges" aria-label="Ukázkové podmínky, potvrdí kancelář">
       <li><b>0&nbsp;Kč</b><span>předem za naše služby</span>${ref("#provize", "Kč", "rozpis", "Rozpis provize")}</li>

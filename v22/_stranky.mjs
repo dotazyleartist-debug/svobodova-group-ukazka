@@ -37,14 +37,14 @@ home = must(home, '<link rel="icon" href="../media/favicon.svg" type="image/svg+
 home = home.replace(/<meta name="theme-color"[^>]*>/, '<meta name="theme-color" content="#0E0F0F">');
 home = must(home, /<meta property="og:image" content="[^"]*">\n<meta property="og:image:alt" content="[^"]*">/, `<meta property="og:image" content="${URL}img/og.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="SVOBODOVA. GROUP, realitní kancelář v Ostravě">`);
 home = must(home, '<link rel="preload" href="../media/portret-c.jpg" as="image">', `<link rel="preload" as="image" href="${big("portret-c")}" imagesrcset="${ss("portret-c")}" fetchpriority="high">`);
-home = must(home, '<link rel="preload" href="../media/d-byt-1.jpg" as="image" media="(min-width:1101px)">', `<link rel="preload" as="image" href="img/d-byt-1-480.webp" media="(min-width:1101px)">`);
+// v22 kolo 2: preload fotky bytu v hero odpadl (karta nahrazena Stavem prodeje)
 // karty nabídky → detail
 const LIST = JSON.parse(fs.readFileSync(D + "nabidka.json", "utf8"));
 let ci = 0;
 home = home.replace(/<a class="pc__a" href="#kontakt" data-chci="Koupit"/g, () => `<a class="pc__a" href="${LIST[ci++].slug}.html"`);
 if (ci !== 3) throw new Error("karty: " + ci);
 home = home.replace(/<span class="pc__img"><img src="\.\.\/media\/d-byt-1\.jpg"/, '<span class="pc__img"><img src="../media/d-byt-1.jpg" fetchpriority="low"');
-home = must(home, '<a href="#ico">Zásady ochrany osobních údajů</a> doplníme. <span class="ver">DEMO</span>', 'Podrobnosti v&nbsp;<a href="ochrana-osobnich-udaju.html">zásadách ochrany osobních údajů</a>. <span class="ver">vzor</span>');
+home = must(home, '<a href="#ico">Zásady ochrany osobních údajů</a> doplníme.', 'Podrobnosti v&nbsp;<a href="ochrana-osobnich-udaju.html">zásadách ochrany osobních údajů</a>. <span class="ver">vzor</span>');
 home = must(home, '<a href="#kontakt">Zásady ochrany osobních údajů</a> · <a href="#kontakt">Cookies</a>', '<a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a><br><a href="cookies.html">Cookies</a><br><a href="kontakt.html#udaje">Právní údaje</a>');
 home = must(home, '<a href="#o-nas">Kdo za kanceláří stojí</a><a href="#otazky">Časté otázky</a></nav>', '<a href="o-kancelari.html">O kanceláři</a><a href="#otazky">Časté otázky</a><a href="kontakt.html">Kontakt</a></nav>');
 home = home.replace(/<h3>Kancelář<\/h3><a href="#nabidka">Nabídka nemovitostí<\/a><a href="#cena">Ocenění<\/a>/, '<h3>Kancelář</h3><a href="#nabidka">Nabídka nemovitostí</a><a href="oceneni.html">Ocenění zdarma</a>');
@@ -164,19 +164,33 @@ ${js.map(s => `<script src="${s}" defer></script>`).join("\n")}
   fs.writeFileSync(D + file, webp(fix(html)).replace(/href="#prodejni-denik"/g, 'href="index.html#prodejni-denik"'));
   return file;
 };
-const pageHead = (crumb, h1, lead, ic) => `  <div class="pghd${ic ? " pghd--ic" : ""}">
+// v22 kolo 2: místo šablonového piktogramu vpravo věcný údaj stránky (spisová hlavička: údaje kanceláře, telefon)
+const pageHead = (crumb, h1, lead, side) => `  <div class="pghd${side ? " pghd--sd" : ""}">
     <div class="w">
-      ${ic ? `<svg class="pg pghd__pg" aria-hidden="true"><use href="#${ic}"/></svg>` : ""}
+      <div class="pghd__m">
       ${bc(crumb)}
       <h1>${h1}</h1>
       ${lead ? `<p class="pghd__lead">${lead}</p>` : ""}
+      </div>
+      ${side || ""}
     </div>
   </div>`;
+const SIDE_KANC = `<dl class="pghd__sd" aria-label="Údaje kanceláře">
+        <div><dt>Založeno</dt><dd>1.&nbsp;2.&nbsp;2027</dd></div>
+        <div><dt>Působnost</dt><dd>Ostrava a&nbsp;okolí</dd></div>
+        <div><dt>Odpovídá</dt><dd>Ing.&nbsp;Simona Svobodová</dd></div>
+        <div><dt>IČO</dt><dd>doplníme po založení</dd></div>
+      </dl>`;
+const SIDE_TEL = `<div class="pghd__sd pghd__tel">
+        <span class="pghd__k"><svg class="pi" aria-hidden="true"><use href="#i-tel"/></svg>Telefon do kanceláře</span>
+        <a href="tel:+420778033655">778&nbsp;033&nbsp;655</a>
+        <span>po–pá 8–19&nbsp;h</span>
+      </div>`;
 // kontaktní blok (karta + kroky + formulář) jako sekce v obsahu stránky
 const contact = (pg, chci) => {
   let h = rel(ftCon, pg).replace('<form id="kform" novalidate>', '<form id="kform" novalidate data-form>').replace('id="kagain"', 'id="kagain" data-again');
-  h = h.replace('<a href="#ico">Zásady ochrany osobních údajů</a> doplníme. <span class="ver">DEMO</span>', 'Podrobnosti v&nbsp;<a href="ochrana-osobnich-udaju.html">zásadách ochrany osobních údajů</a>. <span class="ver">vzor</span>');
-  h = h.replace('<a href="kontakt.html#udaje">Zásady ochrany osobních údajů</a> doplníme. <span class="ver">DEMO</span>', 'Podrobnosti v&nbsp;<a href="ochrana-osobnich-udaju.html">zásadách ochrany osobních údajů</a>. <span class="ver">vzor</span>');
+  h = h.replace('<a href="#ico">Zásady ochrany osobních údajů</a> doplníme.', 'Podrobnosti v&nbsp;<a href="ochrana-osobnich-udaju.html">zásadách ochrany osobních údajů</a>. <span class="ver">vzor</span>');
+  h = h.replace('<a href="kontakt.html#udaje">Zásady ochrany osobních údajů</a> doplníme.', 'Podrobnosti v&nbsp;<a href="ochrana-osobnich-udaju.html">zásadách ochrany osobních údajů</a>. <span class="ver">vzor</span>');
   if (chci) h = h.replace(/(<input type="radio" name="chci" value="Prodat") checked>/, "$1>").replace(`value="${chci}">`, `value="${chci}" checked>`);
   return `  <section class="ft contact" id="kontakt" aria-labelledby="h-con">\n${h}\n  </section>`;
 };
@@ -410,7 +424,7 @@ ${contact("oceneni", "Ocenit")}`;
   const ag = rel(sec("ag"), "o-kancelari").replace('loading="lazy" decoding="async"', 'decoding="async"');
   const std = rel(sec("std"), "o-kancelari"), zl = sec("zl");
   const body = `${sprite}
-${pageHead([["O kanceláři"]], 'Kancelář, za kterou ručí majitelka<span class="dot">.</span>', 'SVOBODOVA. GROUP je nová realitní kancelář v&nbsp;Ostravě. Od 1.&nbsp;2.&nbsp;2027 ji vede Ing.&nbsp;Simona Svobodová. <b>Recenze zatím nemáme, proto stavíme na tom, co si ověříte sami.</b>', "p-ru")}
+${pageHead([["O kanceláři"]], 'Kancelář, za kterou ručí majitelka<span class="dot">.</span>', 'SVOBODOVA. GROUP je nová realitní kancelář v&nbsp;Ostravě. Od 1.&nbsp;2.&nbsp;2027 ji vede Ing.&nbsp;Simona Svobodová. <b>Recenze zatím nemáme, proto stavíme na tom, co si ověříte sami.</b>', SIDE_KANC)}
 
 ${ag}
 
@@ -444,7 +458,7 @@ ${zl}`;
 
 // ---------- 4 KONTAKT ----------
 {
-  const body = `${pageHead([["Kontakt"]], 'Kontakt<span class="dot">.</span>', 'Zavolejte, napište nebo vyplňte formulář. Ozveme se do 24&nbsp;hodin. <span class="ver">DEMO</span>', "p-d7")}
+  const body = `${pageHead([["Kontakt"]], 'Kontakt<span class="dot">.</span>', 'Zavolejte, napište nebo vyplňte formulář. Ozveme se do 24&nbsp;hodin.', SIDE_TEL)}
 
   <section class="blk" aria-labelledby="h-kt" style="padding-bottom:0">
     <div class="w">
