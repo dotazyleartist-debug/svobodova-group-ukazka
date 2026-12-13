@@ -35,3 +35,9 @@ ostrava-vily-why.jpg (1100×1448) – nový výřez z originálu Palickap (CC BY
 portret-who.jpg (720×1154) – kopie portret-c.jpg bez horních 190 px (bílý klín); hero dál používá portret-c.jpg.
 Fotky Ostravy na webu mají společné ladění v CSS (.ph-o: sytost 78 %, kontrast 110 %, jas 97 %); soubory nejsou přebarvené.
 Podpis na náhledu závazkového listu je písmo Mrs Saint Delafield (SIL OFL), zástupný, ne skutečný podpis.
+
+Kolo oprav v19 (2026-12-13):
+d-byt-4.jpg – "Empty room with wooden floor and large window", Christian Lue (Unsplash), Unsplash License
+  https://unsplash.com/photos/empty-room-with-wooden-floor-and-large-window-4YhNRgL59Fc
+  Úpravy: výřez 960×720. Ilustrační snímek evropského bytu (nahrazuje d-byt-2 s americkou kuchyní), ne nabídka Simony.
+ostrava-poruba-how.jpg / -m.jpg použity i jako tmavý fotografický pás za Standardem D1–D7 (kredit u fotky).
