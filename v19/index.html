@@ -91,52 +91,55 @@
     <div class="w">
       <div class="lst__hd">
         <h2 id="h-lst">Nemovitosti v&nbsp;nabídce</h2>
+        <div class="lst__ctl">
         <div class="flt" role="group" aria-label="Filtrovat nabídku">
           <button type="button" aria-pressed="true" data-f="vse">Vše <span>3</span></button>
           <button type="button" aria-pressed="false" data-f="byt">Byty <span>3</span></button>
           <button type="button" aria-pressed="false" data-f="dum">Domy <span>0</span></button>
           <button type="button" aria-pressed="false" data-f="pozemek">Pozemky <span>0</span></button>
         </div>
+        <p class="lst__n" aria-live="polite"><span data-nv>Zobrazeny</span> <b data-n>3</b> <span data-nw>nabídky</span></p>
+        </div>
       </div>
 
       <!-- slop-ok: karty nabídky nemovitostí (fotka, cena, parametry); ikona srdce je tlačítko Uložit, ne dekorace -->
-      <ul class="lst__grid" aria-live="polite">
+      <ul class="lst__grid">
         <li class="pc pc--big" data-typ="byt">
           <a class="pc__a" href="#kontakt" data-chci="Koupit" aria-label="Byt 3+1, 68 m², Ostrava-Poruba, 4 150 000 Kč">
-            <span class="pc__img"><img src="../media/d-byt-1.jpg" alt="Obývací pokoj se sedačkou a velkým oknem (ilustrační foto)" width="960" height="720"></span>
+            <span class="pc__img"><img src="../media/d-byt-1.jpg" srcset="../media/d-byt-1.jpg 960w" sizes="(max-width:760px) 84vw, (max-width:900px) 92vw, 56vw" decoding="async" fetchpriority="high" alt="Obývací pokoj se sedačkou a velkým oknem (ilustrační foto)" width="960" height="720"></span>
             <span class="pc__tag">Ukázka</span>
           </a>
           <button class="pc__save" type="button" aria-pressed="false" aria-label="Uložit byt v Porubě"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
           <div class="pc__body">
             <p class="pc__pr">4&nbsp;150&nbsp;000&nbsp;Kč</p>
-            <h3 class="pc__t">Byt 3+1, Ostrava-Poruba</h3>
-            <ul class="pc__ch"><li>68&nbsp;m²</li><li>5. patro</li><li>výtah</li><li>balkon</li></ul>
+            <h3 class="pc__t"><span>Byt 3+1, Ostrava-Poruba</span></h3>
+            <ul class="pc__ch"><li>68&nbsp;m²</li><li>5.&nbsp;patro</li><li>výtah</li><li>balkon</li></ul>
             <a class="pc__std" href="#doklady"><span class="sd" aria-hidden="true"></span>7 písemných závazků</a>
           </div>
         </li>
         <li class="pc" data-typ="byt">
           <a class="pc__a" href="#kontakt" data-chci="Koupit" aria-label="Byt 4+kk, 98 m², Ostrava-Zábřeh, 7 450 000 Kč">
-            <span class="pc__img"><img src="../media/d-byt-3.jpg" alt="Šedá pohovka u dřevěného stolku (ilustrační foto)" width="960" height="720"></span>
+            <span class="pc__img"><img src="../media/d-byt-3.jpg" srcset="../media/d-byt-3.jpg 960w" sizes="(max-width:760px) 84vw, (max-width:900px) 46vw, 40vw" decoding="async" loading="lazy" alt="Šedá pohovka u dřevěného stolku (ilustrační foto)" width="960" height="720"></span>
             <span class="pc__tag">Ukázka</span>
           </a>
           <button class="pc__save" type="button" aria-pressed="false" aria-label="Uložit byt v Zábřehu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
           <div class="pc__body">
             <p class="pc__pr">7&nbsp;450&nbsp;000&nbsp;Kč</p>
-            <h3 class="pc__t">Byt 4+kk, Ostrava-Zábřeh</h3>
+            <h3 class="pc__t"><span>Byt 4+kk, Ostrava-Zábřeh</span></h3>
             <ul class="pc__ch"><li>98&nbsp;m²</li><li>terasa 18&nbsp;m²</li><li>garážové stání</li></ul>
             <a class="pc__std" href="#doklady"><span class="sd" aria-hidden="true"></span>7 písemných závazků</a>
           </div>
         </li>
         <li class="pc" data-typ="byt">
           <a class="pc__a" href="#kontakt" data-chci="Koupit" aria-label="Byt 2+kk, 46 m², Moravská Ostrava, 3 490 000 Kč">
-            <span class="pc__img"><img src="../media/d-byt-4.jpg" alt="Prázdný pokoj s dřevěnou podlahou a velkými okny do ulice (ilustrační foto)" width="960" height="720"></span>
+            <span class="pc__img"><img src="../media/d-byt-4.jpg" srcset="../media/d-byt-4.jpg 960w" sizes="(max-width:760px) 84vw, (max-width:900px) 46vw, 40vw" decoding="async" loading="lazy" alt="Prázdný pokoj s dřevěnou podlahou a velkými okny do ulice (ilustrační foto)" width="960" height="720"></span>
             <span class="pc__tag">Ukázka</span>
           </a>
           <button class="pc__save" type="button" aria-pressed="false" aria-label="Uložit byt v Moravské Ostravě"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
           <div class="pc__body">
             <p class="pc__pr">3&nbsp;490&nbsp;000&nbsp;Kč</p>
-            <h3 class="pc__t">Byt 2+kk, Moravská Ostrava</h3>
-            <ul class="pc__ch"><li>46&nbsp;m²</li><li>3. patro</li><li>cihlový dům</li></ul>
+            <h3 class="pc__t"><span>Byt 2+kk, Moravská Ostrava</span></h3>
+            <ul class="pc__ch"><li>46&nbsp;m²</li><li>3.&nbsp;patro</li><li>cihlový dům</li></ul>
             <a class="pc__std" href="#doklady"><span class="sd" aria-hidden="true"></span>7 písemných závazků</a>
           </div>
         </li>
@@ -156,15 +159,15 @@
 
   <!-- 2 OCENĚNÍ: nástroj v bílém panelu nad fotkou Ostravy (laťka: Compass „know your…“, panel nad fotkou) -->
   <section class="val" id="cena" aria-labelledby="h-val">
-    <picture class="val__ph"><source media="(max-width:760px)" srcset="../media/ostrava-vitkovice-m.jpg"><img src="../media/ostrava-vitkovice-1920.jpg" alt="" width="1920" height="1131" loading="lazy"></picture>
+    <picture class="val__ph"><source media="(max-width:760px)" srcset="../media/ostrava-vitkovice-m.jpg 780w" sizes="100vw"><img src="../media/ostrava-vitkovice-1920.jpg" srcset="../media/ostrava-vitkovice-1920.jpg 1920w" sizes="100vw" alt="" width="1920" height="1131" loading="lazy" decoding="async"></picture>
     <small class="credit">Dolní Vítkovice · foto Oleksandr Dede, CC BY-SA 4.0</small>
     <div class="w val__in">
       <div class="val__txt">
         <h2 id="h-val">Kolik dnes stojí vaše nemovitost</h2>
         <ul class="val__get">
-          <li>Orientační cenu vidíte hned, z ukázkových dat.</li>
-          <li>Přesnou cenu máte písemně do 48&nbsp;hodin, opřenou o prodeje z katastru.</li>
-          <li>Zdarma a bez podpisu čehokoli.</li>
+          <li>Orientační cenu vidíte hned, z&nbsp;ukázkových dat.</li>
+          <li>Přesnou cenu máte písemně do 48&nbsp;hodin, opřenou o&nbsp;prodeje z&nbsp;katastru.</li>
+          <li>Zdarma a&nbsp;bez podpisu čehokoli.</li>
         </ul>
       </div>
       <form class="val__pn calc" data-calc data-wiz aria-label="Orientační cena nemovitosti">
@@ -180,13 +183,18 @@
             <option value="52000">Zábřeh</option><option value="50000">Výškovice</option><option value="47000">Hrabůvka</option><option value="44000">Vítkovice</option>
           </select></div>
         <div class="val__2">
-          <div class="fl" data-only="byt"><label for="w-d">Dispozice</label><select id="w-d"><option>1+kk</option><option>2+1</option><option selected>3+1</option><option>4+1</option><option>5+1 a větší</option></select></div>
+          <div class="fl" data-only="byt"><label for="w-d">Dispozice</label><select id="w-d"><option>1+kk</option><option>2+1</option><option selected>3+1</option><option>4+1</option><option>5+1 a&nbsp;větší</option></select></div>
           <div class="fl"><label for="w-m">Plocha (m²)</label><input id="w-m" class="c-m" type="number" inputmode="numeric" min="15" max="250" value="68"></div>
         </div>
         <div class="val__out" aria-live="polite">
-          <small data-out-lab>Orientačně, z ukázkových dat</small>
+          <small data-out-lab>Orientačně, z&nbsp;ukázkových dat</small>
           <b class="c-v">–</b>
-          <p class="val__note" data-out-note hidden>U domů a pozemků rozhoduje parcela, stav a přístup. Odhad po prohlídce je i tak zdarma.</p>
+          <p class="val__note" data-out-note hidden>U&nbsp;domů a&nbsp;pozemků rozhoduje parcela, stav a&nbsp;přístup. Odhad po prohlídce je i&nbsp;tak zdarma.</p>
+        </div>
+        <div class="cmp" data-cmp hidden>
+          <p class="cmp__h"><b>Co je za číslem</b> <span class="ver">DEMO</span></p>
+          <p class="cmp__avg">Průměr obvodu <b data-cmp-avg>–</b></p>
+          <ul class="cmp__l" data-cmp-l></ul>
         </div>
         <a class="btn btn--a" href="#kontakt" data-chci="Ocenit">Chci přesnou cenu písemně <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </form>
@@ -198,13 +206,13 @@
     <div class="w">
       <div class="sl__hd">
         <h2 id="h-sl">Prodej s&nbsp;námi. Od ceny po předání klíčů</h2>
-        <p>Provize 3&nbsp;% až po prodeji, předem 0&nbsp;Kč. U každého kroku víte, co dostanete a který závazek ho kryje.</p>
+        <p>Provize 3&nbsp;% až po prodeji, předem 0&nbsp;Kč. U&nbsp;každého kroku víte, co dostanete a&nbsp;který závazek ho kryje.</p>
       </div>
       <ol class="steps">
-        <li><span class="steps__n">1</span><h3>Ocenění písemně</h3><p>Do 48&nbsp;hodin od prohlídky, s prodeji z vaší ulice.</p><span class="cd">D5</span></li>
-        <li><span class="steps__n">2</span><h3>Smlouva bez háčků</h3><p>Výpověď kdykoli a bez sankce. Podmínky vidíte předem.</p><span class="cd">D6</span></li>
+        <li><span class="steps__n">1</span><h3>Ocenění písemně</h3><p>Do 48&nbsp;hodin od prohlídky, s&nbsp;prodeji z&nbsp;vaší ulice.</p><span class="cd">D5</span></li>
+        <li><span class="steps__n">2</span><h3>Smlouva bez háčků</h3><p>Výpověď kdykoli a&nbsp;bez sankce. Podmínky vidíte předem.</p><span class="cd">D6</span></li>
         <li><span class="steps__n">3</span><h3>Fotky, inzerce, prohlídky</h3><p>Každý pátek report: kdo byl, co říkal, jaké přišly nabídky.</p><span class="cd">D7</span></li>
-        <li><span class="steps__n">4</span><h3>Úschova a klíče</h3><p>Peníze kupujícího leží v úschově, nikdy na účtu kanceláře.</p><span class="cd">D4</span></li>
+        <li><span class="steps__n">4</span><h3>Úschova a&nbsp;klíče</h3><p>Peníze kupujícího leží v&nbsp;úschově, nikdy na účtu kanceláře.</p><span class="cd">D4</span></li>
       </ol>
 
     </div>
@@ -212,7 +220,7 @@
 
   <!-- 3b STANDARD D1–D7: nejvýraznější prvek stránky, tmavý pás přes celou šířku (podpis: tečka = splněný písemný závazek) -->
   <section class="std" id="doklady" aria-labelledby="h-std">
-    <picture class="std__ph"><source media="(max-width:760px)" srcset="../media/ostrava-poruba-how-m.jpg"><img src="../media/ostrava-poruba-how.jpg" alt="" width="1400" height="1361" loading="lazy"></picture>
+    <picture class="std__ph"><source media="(max-width:760px)" srcset="../media/ostrava-poruba-how-m.jpg 900w" sizes="100vw"><img src="../media/ostrava-poruba-how.jpg" srcset="../media/ostrava-poruba-how.jpg 1400w" sizes="100vw" alt="" width="1400" height="1361" loading="lazy" decoding="async"></picture>
     <small class="credit">Hlavní třída, Poruba · foto Aktron, CC BY 3.0</small>
     <div class="w">
       <div class="std__hd">
@@ -221,7 +229,7 @@
         <button class="std__pr" type="button" data-tisk>Vytisknout závazky <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 18H4v-7h16v7h-3M7 14h10v7H7z"/></svg></button>
       </div>
       <ol class="std__l">
-        <li id="d1"><span class="std__k"><b>D1</b><span class="sd" aria-hidden="true"></span></span>IČO a sídlo si ověříte v&nbsp;ARES</li>
+        <li id="d1"><span class="std__k"><b>D1</b><span class="sd" aria-hidden="true"></span></span>IČO a&nbsp;sídlo si ověříte v&nbsp;ARES</li>
         <li id="d2"><span class="std__k"><b>D2</b><span class="sd" aria-hidden="true"></span></span>Makléř s&nbsp;doloženým oprávněním</li>
         <li id="d3"><span class="std__k"><b>D3</b><span class="sd" aria-hidden="true"></span></span>Pojištění odpovědnosti</li>
         <li id="d4"><span class="std__k"><b>D4</b><span class="sd" aria-hidden="true"></span></span>Peníze jen v&nbsp;úschově</li>
@@ -236,13 +244,13 @@
   <!-- 4 MAKLÉŘ: kontakt na konkrétního člověka (portrét, citát, fakta, telefon) -->
   <section class="ag" id="o-mne" aria-labelledby="h-ag">
     <div class="w ag__grid">
-      <figure class="ag__ph"><img src="../media/portret-who.jpg" alt="Ing. Simona Svobodová (zástupný portrét)" width="720" height="1154" loading="lazy"><figcaption><span class="ver ver--d">Zástupný portrét</span></figcaption></figure>
+      <figure class="ag__ph"><img src="../media/portret-who.jpg" alt="Ing. Simona Svobodová (zástupný portrét)" width="720" height="1154" sizes="(max-width:900px) min(520px,92vw), 40vw" srcset="../media/portret-who.jpg 720w" loading="lazy" decoding="async"><figcaption><span class="ver ver--d">Zástupný portrét</span></figcaption></figure>
       <div class="ag__txt">
         <h2 id="h-ag">Váš makléř</h2>
         <blockquote class="ag__q"><p>„Kancelář nese moje jméno. Za každý slib na tomhle webu ručím já, ať vám prodává kdokoli z&nbsp;nás.“</p></blockquote>
-        <p class="ag__n"><b>Ing. Simona Svobodová</b> · makléřka, zakladatelka a majitelka</p>
+        <p class="ag__n"><b>Ing. Simona Svobodová</b> · makléřka, zakladatelka a&nbsp;majitelka</p>
         <dl class="ag__f">
-          <div><dt>Oblast</dt><dd>Ostrava a okolí</dd></div>
+          <div><dt>Oblast</dt><dd>Ostrava a&nbsp;okolí</dd></div>
           <div><dt>Provize</dt><dd>3&nbsp;% až po prodeji</dd></div>
           <div><dt>Na telefonu</dt><dd>po–pá 8–19</dd></div>
           <div><dt>Kancelář otevírá</dt><dd>1.&nbsp;2.&nbsp;2027 <span class="ver ver--d">Ukázka</span></dd></div>
@@ -258,11 +266,11 @@
   <!-- 5 ČTVRTI: kde prodáváme (laťka Compass „Find the neighborhood“) -->
   <section class="nb" id="lokality" aria-labelledby="h-nb">
     <div class="w">
-      <div class="nb__hd"><h2 id="h-nb">Prodáváme po celé Ostravě</h2><p>Vyberte čtvrť a orientační cenu spočítáme pro ni.</p></div>
+      <div class="nb__hd"><h2 id="h-nb">Prodáváme po celé Ostravě</h2><p>Vyberte čtvrť a&nbsp;orientační cenu spočítáme pro ni.</p></div>
       <ul class="nb__grid">
-        <li><a class="nb__t" href="#cena" data-obvod="Poruba"><img src="../media/ostrava-poruba-m.jpg" alt="Hlavní třída v Porubě" width="780" height="975" loading="lazy"><span class="nb__n">Poruba <span>Ocenit byt <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a><small class="credit">foto Aktron, CC BY 3.0</small></li>
-        <li><a class="nb__t" href="#cena" data-obvod="Vítkovice"><img src="../media/ostrava-vitkovice-m.jpg" alt="Dolní Vítkovice za soumraku" width="780" height="1075" loading="lazy"><span class="nb__n">Vítkovice <span>Ocenit byt <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a><small class="credit">foto Oleksandr Dede, CC BY-SA 4.0</small></li>
-        <li><a class="nb__t" href="#cena"><img src="../media/ostrava-vily-1300.jpg" alt="Vily ve Slezské Ostravě na podzim" width="1300" height="866" loading="lazy"><span class="nb__n">Slezská Ostrava <span>Ocenit dům <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a><small class="credit">foto Palickap, CC BY-SA 4.0</small></li>
+        <li><a class="nb__t" href="#cena" data-obvod="Poruba"><img src="../media/ostrava-poruba-m.jpg" alt="Hlavní třída v Porubě" width="780" height="975" sizes="(max-width:760px) 78vw, (max-width:900px) 46vw, 31vw" loading="lazy" decoding="async"><span class="nb__n">Poruba <span>Ocenit byt <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a><small class="credit">foto Aktron, CC BY 3.0</small></li>
+        <li><a class="nb__t" href="#cena" data-obvod="Vítkovice"><img src="../media/ostrava-vitkovice-m.jpg" alt="Dolní Vítkovice za soumraku" width="780" height="1075" sizes="(max-width:760px) 78vw, (max-width:900px) 46vw, 31vw" loading="lazy" decoding="async"><span class="nb__n">Vítkovice <span>Ocenit byt <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a><small class="credit">foto Oleksandr Dede, CC BY-SA 4.0</small></li>
+        <li><a class="nb__t" href="#cena"><img src="../media/ostrava-vily-1300.jpg" alt="Vily ve Slezské Ostravě na podzim" width="1300" height="900" sizes="(max-width:760px) 78vw, (max-width:900px) 92vw, 31vw" loading="lazy" decoding="async"><span class="nb__n">Slezská Ostrava <span>Ocenit dům <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a><small class="credit">foto Palickap, CC BY-SA 4.0</small></li>
       </ul>
       <p class="nb__more">Další obvody: <a href="#cena" data-obvod="Moravská Ostrava">Moravská Ostrava</a> <a href="#cena" data-obvod="Zábřeh">Zábřeh</a> <a href="#cena" data-obvod="Výškovice">Výškovice</a> <a href="#cena" data-obvod="Hrabůvka">Hrabůvka</a></p>
     </div>
@@ -273,10 +281,10 @@
     <div class="w fq__grid">
       <h2 id="h-fq">Na co se ptáte, než zavoláte</h2>
       <div class="fq__l">
-        <details open><summary>Kancelář je nová. Proč vám mám věřit?</summary><p>Recenze zatím nemáme a nebudeme je předstírat. Proto dostanete všechno písemně ještě před podpisem: sedm závazků Standardu D1–D7, provizi a výpověď bez sankce.</p></details>
-        <details><summary>Kolik mě prodej bude stát?</summary><p>Provize 3&nbsp;% z kupní ceny, až po prodeji. Předem platíte 0&nbsp;Kč. Ocenění je zdarma.</p></details>
-        <details><summary>Jak rychle se byt prodá?</summary><p>Záleží na ceně, stavu a lokalitě. Po ocenění vám řekneme, jak dlouho se prodávaly podobné byty ve vaší ulici.</p></details>
-        <details><summary>Prodávám byt s hypotékou. Zvládneme to?</summary><p>Ano. Doplacení hypotéky z kupní ceny řeší úschova a banka. Postup probereme na první schůzce.</p></details>
+        <details open><summary>Kancelář je nová. Proč vám mám věřit?</summary><p>Recenze zatím nemáme a&nbsp;nebudeme je předstírat. Proto dostanete všechno písemně ještě před podpisem: sedm závazků Standardu D1–D7, provizi a&nbsp;výpověď bez sankce.</p></details>
+        <details><summary>Kolik mě prodej bude stát?</summary><p>Provize 3&nbsp;% z&nbsp;kupní ceny, až po prodeji. Předem platíte 0&nbsp;Kč. Ocenění je zdarma.</p></details>
+        <details><summary>Jak rychle se byt prodá?</summary><p>Záleží na ceně, stavu a&nbsp;lokalitě. Po ocenění vám řekneme, jak dlouho se prodávaly podobné byty ve vaší ulici.</p></details>
+        <details><summary>Prodávám byt s&nbsp;hypotékou. Zvládneme to?</summary><p>Ano. Doplacení hypotéky z&nbsp;kupní ceny řeší úschova a&nbsp;banka. Postup probereme na první schůzce.</p></details>
       </div>
     </div>
   </section>
@@ -287,13 +295,13 @@
     <h2>Standard SVOBODOVA.: sedm písemných závazků</h2>
     <p>Prodávající: ______________________________ · Nemovitost: ______________________________</p>
     <ol>
-      <li>☐ <b>D1</b> IČO a sídlo kanceláře jsem si ověřil(a) v ARES.</li>
-      <li>☐ <b>D2</b> Makléř doložil vzdělání a oprávnění k realitní činnosti.</li>
+      <li>☐ <b>D1</b> IČO a&nbsp;sídlo kanceláře jsem si ověřil(a) v&nbsp;ARES.</li>
+      <li>☐ <b>D2</b> Makléř doložil vzdělání a&nbsp;oprávnění k&nbsp;realitní činnosti.</li>
       <li>☐ <b>D3</b> Kancelář doložila pojištění odpovědnosti (zákon č. 39/2020 Sb.).</li>
       <li>☐ <b>D4</b> Peníze kupujícího půjdou do úschovy, nikdy na účet kanceláře.</li>
-      <li>☐ <b>D5</b> Smlouvu a písemné ocenění s prodeji z katastru jsem dostal(a) před podpisem.</li>
+      <li>☐ <b>D5</b> Smlouvu a&nbsp;písemné ocenění s&nbsp;prodeji z&nbsp;katastru jsem dostal(a) před podpisem.</li>
       <li>☐ <b>D6</b> Smlouvu mohu vypovědět bez sankce.</li>
-      <li>☐ <b>D7</b> Každý pátek dostanu report o prohlídkách a nabídkách.</li>
+      <li>☐ <b>D7</b> Každý pátek dostanu report o&nbsp;prohlídkách a&nbsp;nabídkách.</li>
     </ol>
     <p>Za dodržení všech bodů ručí majitelka kanceláře.</p>
     <p class="zl__sig">Ing. Simona Svobodová, majitelka · podpis ______________________ · Makléř ______________________ · Datum __________</p>
@@ -307,12 +315,12 @@
     <div class="w ft__grid">
       <div class="ft__l">
         <h2 id="h-con">Prodáváte nebo kupujete v&nbsp;Ostravě</h2>
-        <p class="ft__lead">Napište pár slov. Makléř vám zavolá a domluví prohlídku nebo ocenění. Zdarma a bez podpisu.</p>
+        <p class="ft__lead">Napište pár slov. Makléř vám zavolá a&nbsp;domluví prohlídku nebo ocenění. Zdarma a&nbsp;bez podpisu.</p>
         <div class="agc">
-          <img src="../media/portret-who.jpg" alt="" width="96" height="120" loading="lazy">
+          <img src="../media/portret-who.jpg" alt="" width="96" height="120" loading="lazy" decoding="async">
           <div>
             <p class="agc__n">Ing. Simona Svobodová</p>
-            <p class="agc__r">makléřka a majitelka kanceláře</p>
+            <p class="agc__r">makléřka a&nbsp;majitelka kanceláře</p>
             <a class="agc__t" href="tel:+420778033655">778&nbsp;033&nbsp;655</a>
             <a class="agc__e" href="mailto:simona@svobodovagroup.cz">simona@svobodovagroup.cz</a>
           </div>
@@ -333,12 +341,17 @@
           </div>
           <div class="f"><label for="k-z">Zpráva <small>nepovinné</small></label><textarea id="k-z" name="zprava" rows="3" placeholder="Např. byt 3+1 v Porubě, chci vědět cenu"></textarea></div>
           <button class="btn btn--a" type="submit">Odeslat makléři <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <p class="fine">Údaje použijeme jen k odpovědi na tento dotaz.</p>
+          <ol class="nxt" aria-label="Co se stane po odeslání">
+            <li><b>Do 24&nbsp;hodin</b> vám zavolám a&nbsp;domluvíme termín.</li>
+            <li><b>Přijedu</b> se podívat, s&nbsp;prodeji z&nbsp;vaší ulice v&nbsp;ruce.</li>
+            <li><b>Do 48&nbsp;hodin</b> od prohlídky máte cenu písemně.</li>
+          </ol>
+          <p class="fine">Údaje použijeme jen k&nbsp;odpovědi na tento dotaz.</p>
         </form>
         <div class="ok" id="kok" hidden tabindex="-1">
           <p class="ok__t">Děkujeme, máme to</p>
-          <p>Ozveme se do 24&nbsp;hodin z čísla 778&nbsp;033&nbsp;655.</p>
-          <p class="fine">V ukázce se zpráva nikam neodeslala.</p>
+          <p>Ozveme se do 24&nbsp;hodin z&nbsp;čísla 778&nbsp;033&nbsp;655.</p>
+          <p class="fine">V&nbsp;ukázce se zpráva nikam neodeslala.</p>
           <button class="btn btn--o" type="button" id="kagain">Napsat další zprávu</button>
         </div>
       </div>
@@ -350,19 +363,19 @@
       <div class="ft__cols">
         <div class="ft__brand">
           <p class="wm">SVOBODOVA<span class="dot">.</span> GROUP</p>
-          <p>Realitní kancelář pro Ostravu a okolí. Prodej, ocenění a nákup bytů, domů a pozemků.</p>
+          <p>Realitní kancelář pro Ostravu a&nbsp;okolí. Prodej, ocenění a&nbsp;nákup bytů, domů a&nbsp;pozemků.</p>
         </div>
-        <nav aria-label="Patička"><h3>Kancelář</h3><a href="#nabidka">Nabídka nemovitostí</a><a href="#cena">Ocenění zdarma</a><a href="#jak-prodavam">Prodej s námi</a><a href="#doklady">Standard D1–D7</a><a href="#o-mne">Makléř</a></nav>
-        <div><h3>Kontakt</h3><p><a href="tel:+420778033655">778 033 655</a><br><a href="mailto:simona@svobodovagroup.cz">simona@svobodovagroup.cz</a><br>Ostrava a okolí<br>po–pá 8–19</p></div>
-        <div id="ico"><h3>Právní údaje</h3><p>SVOBODOVA. GROUP<br>Ing. Simona Svobodová<br>IČO a sídlo doplníme <span class="ver ver--d">Ukázka</span><br><a href="#kontakt">Ochrana osobních údajů</a> · <a href="#kontakt">Cookies</a></p></div>
+        <nav aria-label="Patička"><h3>Kancelář</h3><a href="#nabidka">Nabídka nemovitostí</a><a href="#cena">Ocenění zdarma</a><a href="#jak-prodavam">Prodej s&nbsp;námi</a><a href="#doklady">Standard D1–D7</a><a href="#o-mne">Makléř</a></nav>
+        <div><h3>Kontakt</h3><p><a href="tel:+420778033655">778&nbsp;033&nbsp;655</a><br><a href="mailto:simona@svobodovagroup.cz">simona@svobodovagroup.cz</a><br>Ostrava a&nbsp;okolí<br>po–pá 8–19</p></div>
+        <div id="ico"><h3>Právní údaje</h3><p>SVOBODOVA. GROUP<br>Ing. Simona Svobodová<br>IČO a&nbsp;sídlo doplníme <span class="ver ver--d">Ukázka</span><br><a href="#kontakt">Ochrana osobních údajů</a> · <a href="#kontakt">Cookies</a></p></div>
       </div>
-      <p class="ft__demo"><b>Náhled v19</b> · portrét, nabídky a závazky D1–D7 jsou zástupné. Orientační cena je z ukázkových dat a nenahrazuje znalecký posudek. Foto Ostrava: Oleksandr Dede, Palickap (CC BY-SA 4.0), Aktron (CC BY 3.0), Wikimedia Commons; interiéry Unsplash, ilustrační. © 2027 · Web: Le Artist.</p>
+      <p class="ft__demo"><b>Náhled v19</b> · portrét, nabídky a&nbsp;závazky D1–D7 jsou zástupné. Orientační cena je z&nbsp;ukázkových dat a&nbsp;nenahrazuje znalecký posudek. Foto Ostrava: Oleksandr Dede, Palickap (CC BY-SA 4.0), Aktron (CC BY 3.0), Wikimedia Commons; interiéry Unsplash, ilustrační. © 2027 · Web: Le Artist.</p>
     </div>
   </div>
 </footer>
 
 <nav class="dock" aria-label="Rychlý kontakt">
-  <a class="btn btn--a" href="tel:+420778033655"><span class="dock__m">Zavolat</span><span class="dock__d">778 033 655</span></a>
+  <a class="btn btn--a" href="tel:+420778033655"><span class="dock__m">Zavolat</span><span class="dock__d">778&nbsp;033&nbsp;655</span></a>
   <a class="btn btn--o" href="#cena" data-ocenit>Cena bytu</a>
 </nav>
 
@@ -370,9 +383,9 @@
   <div class="menu__in">
     <div class="menu__top"><span class="wm">SVOBODOVA<span class="dot">.</span> GROUP</span><button class="x x--d" type="button" data-close aria-label="Zavřít menu">×</button></div>
     <nav aria-label="Menu">
-      <a href="#nabidka">Nabídka</a><a href="#cena">Ocenění</a><a href="#jak-prodavam">Prodej s námi</a><a href="#o-mne">Makléř</a><a href="#lokality">Čtvrti</a><a href="#otazky">Otázky</a><a href="#kontakt">Kontakt</a>
+      <a href="#nabidka">Nabídka</a><a href="#cena">Ocenění</a><a href="#jak-prodavam">Prodej s&nbsp;námi</a><a href="#o-mne">Makléř</a><a href="#lokality">Čtvrti</a><a href="#otazky">Otázky</a><a href="#kontakt">Kontakt</a>
     </nav>
-    <a class="btn btn--a" href="tel:+420778033655">Zavolat 778 033 655</a>
+    <a class="btn btn--a" href="tel:+420778033655">Zavolat 778&nbsp;033&nbsp;655</a>
   </div>
 </dialog>
 
@@ -380,7 +393,7 @@
   <form class="dlg calc" method="dialog" data-calc>
     <button class="x" value="close" aria-label="Zavřít">×</button>
     <h2 id="oc-h">Kolik má váš byt cenu?</h2>
-    <p>Orientační rozmezí hned, přesnou cenu písemně do 48 hodin.</p>
+    <p>Orientační rozmezí hned, přesnou cenu písemně do 48&nbsp;hodin.</p>
     <label for="oc-o">Obvod</label>
     <select id="oc-o" class="c-o">
       <option value="62000">Moravská Ostrava</option><option value="56000" selected>Poruba</option>
@@ -390,7 +403,7 @@
       <div><label for="oc-d">Dispozice</label><select id="oc-d"><option>1+kk</option><option>2+1</option><option selected>3+1</option><option>4+1</option></select></div>
       <div><label for="oc-m">Plocha (m²)</label><input id="oc-m" class="c-m" type="number" inputmode="numeric" min="15" max="250" value="74"></div>
     </div>
-    <div class="out" aria-live="polite"><small>Orientačně, z ukázkových dat</small><b class="c-v" id="oc-v">–</b></div>
+    <div class="out" aria-live="polite"><small>Orientačně, z&nbsp;ukázkových dat</small><b class="c-v" id="oc-v">–</b></div>
     <a class="btn btn--a" href="#kontakt" data-chci="Ocenit">Chci přesnou cenu písemně</a>
   </form>
 </dialog>
