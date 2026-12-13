@@ -10,6 +10,7 @@ let head = lines.slice(0, end).join("\n")
   .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex">')
   .replace('<link rel="stylesheet" href="../media/web.css">', `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap&text=SimonaSvobod%C3%A1%20">
 <link rel="preload" href="../media/ostrava-vitkovice-1920.jpg" as="image" media="(min-width:761px)">
 <link rel="stylesheet" href="../media/web.css">
 <link rel="stylesheet" href="v18.css">

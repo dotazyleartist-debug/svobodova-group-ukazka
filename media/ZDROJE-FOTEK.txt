@@ -27,3 +27,11 @@ ostrava-vily-1300.jpg – "Ostrava, nová radnice, výhled z věže (3)", Palick
   Licence CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
   https://commons.wikimedia.org/wiki/File:Ostrava,_nov%C3%A1_radnice,_v%C3%BDhled_z_v%C4%9B%C5%BEe_(3).jpg
   Úpravy: výřez 1300×900 bez oblohy. Kredit u fotky a v patičce (v18).
+
+Kolo oprav v18 (2026-12-13):
+ostrava-poruba-how.jpg (1400×1361), ostrava-poruba-how-m.jpg (900×675) – nový výřez z originálu Aktron (CC BY 3.0, odkaz výše)
+  bez nápisu obchodu v přízemí. Kredit u fotky a v patičce.
+ostrava-vily-why.jpg (1100×1448) – nový výřez z originálu Palickap (CC BY-SA 4.0, odkaz výše) bez silnice a billboardu.
+portret-who.jpg (720×1154) – kopie portret-c.jpg bez horních 190 px (bílý klín); hero dál používá portret-c.jpg.
+Fotky Ostravy na webu mají společné ladění v CSS (.ph-o: sytost 78 %, kontrast 110 %, jas 97 %); soubory nejsou přebarvené.
+Podpis na náhledu závazkového listu je písmo Mrs Saint Delafield (SIL OFL), zástupný, ne skutečný podpis.

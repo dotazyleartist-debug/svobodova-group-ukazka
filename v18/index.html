@@ -11,6 +11,7 @@
 <link rel="preload" href="../media/portret-c.jpg" as="image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap&text=SimonaSvobod%C3%A1%20">
 <link rel="preload" href="../media/ostrava-vitkovice-1920.jpg" as="image" media="(min-width:761px)">
 <link rel="stylesheet" href="../media/web.css">
 <link rel="stylesheet" href="v18.css">
@@ -88,7 +89,7 @@
 
   <!-- 0 PÁS: Ostrava přes celou šířku, jedna věta (Aucoot / Sotheby's: celoplošná fotka s jedinou větou) -->
   <section class="band" aria-label="Ostrava">
-    <picture><source media="(max-width:760px)" srcset="../media/ostrava-vitkovice-m.jpg"><img src="../media/ostrava-vitkovice-1920.jpg" alt="Ostrava za soumraku, pohled na Dolní Vítkovice" width="1920" height="1131" data-px></picture>
+    <picture class="ph-o"><source media="(max-width:760px)" srcset="../media/ostrava-vitkovice-m.jpg"><img src="../media/ostrava-vitkovice-1920.jpg" alt="Ostrava za soumraku, pohled na Dolní Vítkovice" width="1920" height="1131" data-px></picture>
     <div class="w band__in">
       <p class="band__t" data-r>Každý slib, který tu čtete, vám dáme písemně<span class="dot">.</span></p>
       <a class="band__go" href="#doklady" data-r>Standard kanceláře: 7 závazků <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -96,31 +97,28 @@
     <small class="credit">Foto Oleksandr Dede, CC BY-SA 4.0</small>
   </section>
 
-  <!-- 1 PROČ: 50/50 fotka a tři řádky (Aucoot / Compass: půl fotka, půl plná plocha) -->
+  <!-- 1 PROČ: 50/50 fotka a tři velká tvrzení bez čísel (Aucoot / Compass: půl fotka, půl plná plocha) -->
   <section class="why" id="proc" aria-labelledby="h-why">
-    <figure class="why__ph">
-      <img src="../media/ostrava-vily-1300.jpg" alt="Vily a bytové domy ve Slezské Ostravě na podzim" width="1300" height="900" data-px>
+    <figure class="why__ph ph-o">
+      <img src="../media/ostrava-vily-why.jpg" alt="Vily a bytové domy ve Slezské Ostravě na podzim" width="1100" height="1448" data-px>
       <figcaption class="credit">Slezská Ostrava · foto Palickap, CC BY-SA 4.0</figcaption>
     </figure>
     <div class="why__txt">
       <h2 id="h-why" data-r>Proč prodat u nás<span class="dot">.</span></h2>
-      <ol class="why__list">
-        <li data-r>
-          <span class="why__n" aria-hidden="true">1<span class="dot">.</span></span>
-          <div><h3>Jeden makléř od odhadu po klíče</h3>
-          <p>Váš prodej nepřehazujeme mezi kolegy. Kdo přijde na odhad, ten vám předá klíče a zvedá vám telefon. <a class="ref" href="#d5" aria-label="Doklad D5: smlouva">D5</a></p></div>
-        </li>
-        <li data-r>
-          <span class="why__n" aria-hidden="true">2<span class="dot">.</span></span>
-          <div><h3>Cena písemně do 48&nbsp;hodin</h3>
-          <p>Cenu opřeme o skutečné prodeje z vaší ulice a okolí. Každé číslo si ověříte v&nbsp;katastru sami. <a class="ref" href="#d5" aria-label="Doklad D5: smlouva">D5</a></p></div>
-        </li>
-        <li data-r>
-          <span class="why__n" aria-hidden="true">3<span class="dot">.</span></span>
-          <div><h3>Platíte až po prodeji</h3>
-          <p>Provize 3&nbsp;%, předem 0&nbsp;Kč. Peníze kupujícího leží v úschově, nikdy na účtu kanceláře. <a class="ref" href="#d4" aria-label="Doklad D4: úschova">D4</a></p></div>
-        </li>
-      </ol>
+      <div class="why__list">
+        <div class="why__it" data-r>
+          <h3>Kdo přijde na odhad, ten vám předá klíče<span class="dot">.</span></h3>
+          <p>Váš prodej nepřehazujeme mezi kolegy. Jeden makléř vám zvedá telefon od prvního dne. <a class="ref" href="#d5" aria-label="Doklad D5: smlouva">D5</a></p>
+        </div>
+        <div class="why__it" data-r>
+          <h3>Cenu máte písemně do 48&nbsp;hodin<span class="dot">.</span></h3>
+          <p>Opřenou o skutečné prodeje z vaší ulice. Každé číslo si ověříte v&nbsp;katastru sami. <a class="ref" href="#d5" aria-label="Doklad D5: smlouva">D5</a></p>
+        </div>
+        <div class="why__it" data-r>
+          <h3>Platíte až po prodeji<span class="dot">.</span></h3>
+          <p>Provize 3&nbsp;%, předem 0&nbsp;Kč. Peníze kupujícího leží v úschově, nikdy na účtu kanceláře. <a class="ref" href="#d4" aria-label="Doklad D4: úschova">D4</a></p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -161,8 +159,8 @@
 
   <!-- 3 JAK PRODÁVÁME: vlevo fotka, která se drží, vpravo 6 kroků jako velký číslovaný seznam -->
   <section class="how" id="jak-prodavam" aria-labelledby="h-how">
-    <figure class="how__ph">
-      <picture><source media="(max-width:760px)" srcset="../media/ostrava-poruba-m.jpg"><img src="../media/ostrava-poruba-2000.jpg" alt="Hlavní třída v Ostravě-Porubě pozdě odpoledne" width="2000" height="1332"></picture>
+    <figure class="how__ph ph-o">
+      <picture><source media="(max-width:760px)" srcset="../media/ostrava-poruba-how-m.jpg"><img src="../media/ostrava-poruba-how.jpg" alt="Domy s balkony na Hlavní třídě v Ostravě-Porubě za soumraku" width="1400" height="1361"></picture>
       <figcaption class="credit">Ostrava-Poruba · foto Aktron, CC BY 3.0</figcaption>
     </figure>
     <div class="how__txt">
@@ -179,10 +177,10 @@
     </div>
   </section>
 
-  <!-- 4 KDO ZA KANCELÁŘÍ STOJÍ: fotka přes půl šířky, citát majitelky, Standard SVOBODOVA. D1–D7 + závazkový list -->
+  <!-- 4 KDO ZA KANCELÁŘÍ STOJÍ: fotka přes půl šířky, citát majitelky -->
   <section class="who" id="o-mne" aria-labelledby="h-who">
     <figure class="who__ph">
-      <img src="../media/portret-c.jpg" alt="Ilustrační portrét majitelky kanceláře (zástupná fotka, nejde o Simonu)" width="720" height="1344">
+      <img src="../media/portret-who.jpg" alt="Ilustrační portrét majitelky kanceláře (zástupná fotka, nejde o Simonu)" width="720" height="1154">
       <figcaption class="credit">Zástupný portrét · foto PodMatch, Unsplash</figcaption>
     </figure>
     <div class="who__txt">
@@ -192,21 +190,52 @@
         <footer><b>Ing. Simona Svobodová</b> · zakladatelka a majitelka · kancelář otevírá 1.&nbsp;2.&nbsp;2027 <span class="ver ver--d">DEMO</span></footer>
       </blockquote>
       <h2 id="h-who" data-r>Recenze zatím nemáme. Máme doklady<span class="dot">.</span></h2>
-      <p class="who__lead" data-r>Standard SVOBODOVA. je sedm písemných závazků. Platí pro každého makléře kanceláře a každý si ověříte sami.</p>
-      <ol class="dl" id="doklady" aria-label="Standard SVOBODOVA.: závazky D1 až D7">
-        <li id="d1"><span class="ref">D1</span><b>IČO a sídlo na očích</b><span>ověříte v ARES</span></li>
-        <li id="d2"><span class="ref">D2</span><b>Ing. a oprávnění k realitám</b><span>živnostenský rejstřík</span></li>
-        <li id="d3"><span class="ref">D3</span><b>Pojištění odpovědnosti</b><span>zákon č. 39/2020 Sb.</span></li>
-        <li id="d4"><span class="ref">D4</span><b>Peníze nikdy na účet kanceláře</b><span>smlouva o úschově</span></li>
-        <li id="d5"><span class="ref">D5</span><b>Smlouva i cena písemně před podpisem</b><span>ukázka, čl. 2 až 4</span></li>
-        <li id="d6"><span class="ref">D6</span><b>Výpověď bez sankce</b><span>ukázka, čl. 7</span></li>
-        <li id="d7"><span class="ref">D7</span><b>Páteční report</b><span>ukázka reportu</span></li>
-      </ol>
-      <div class="zl__cta">
-        <button class="btn btn--a" type="button" data-tisk>Vytisknout závazkový list <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg></button>
-        <p>Vezměte si ho na první schůzku. Makléř vám každý bod odškrtne ještě před podpisem smlouvy.</p>
+      <p class="who__lead" data-r>Sedm písemných závazků platí pro každého makléře kanceláře. Simona je podepíše vám, ještě než cokoli podepíšete vy.</p>
+      <a class="more" href="#doklady" data-r>Standard SVOBODOVA. <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <!-- 4b STANDARD SVOBODOVA.: nejsilnější prvek stránky. Vlevo závazkový list jako papír s podpisem, vpravo D1–D7 velkými čísly -->
+  <section class="std" id="doklady" aria-labelledby="h-std">
+    <div class="w std__grid">
+      <div class="std__doc">
+        <figure class="paper" role="img" aria-label="Náhled závazkového listu Standard SVOBODOVA. se sedmi body a podpisem majitelky Ing. Simony Svobodové">
+          <div aria-hidden="true">
+            <p class="paper__wm">SVOBODOVA<span class="dot">.</span> GROUP</p>
+            <p class="paper__h">Závazkový list<br>Standard SVOBODOVA<span class="dot">.</span></p>
+            <p class="paper__f">Prodávající <i></i> Nemovitost <i></i></p>
+            <ol class="paper__l">
+              <li><b>D1</b>IČO a sídlo kanceláře ověřené v ARES</li>
+              <li><b>D2</b>Vzdělání a oprávnění makléře doloženo</li>
+              <li><b>D3</b>Pojištění odpovědnosti dle zák. 39/2020 Sb.</li>
+              <li><b>D4</b>Peníze kupujícího jen v úschově</li>
+              <li><b>D5</b>Smlouva a ocenění písemně před podpisem</li>
+              <li><b>D6</b>Výpověď bez sankce (čl. 7)</li>
+              <li><b>D7</b>Každý pátek report o prohlídkách</li>
+            </ol>
+            <p class="paper__p">Za dodržení všech bodů ručí majitelka kanceláře.</p>
+            <div class="paper__sig"><span class="paper__s">Simona Svobodová</span><span class="paper__sl">Ing. Simona Svobodová, majitelka</span><span class="paper__sl">Datum</span></div>
+          </div>
+        </figure>
+        <div class="std__cta">
+          <button class="btn btn--a" type="button" data-tisk>Vytisknout závazkový list <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg></button>
+          <p>Vezměte si ho na první schůzku. Makléř vám každý bod odškrtne ještě před podpisem smlouvy.</p>
+        </div>
       </div>
-      <p class="fine">Doklady D1 až D7 jsou v ukázce zástupné. Doplníme je se Simonou před spuštěním.</p>
+      <div class="std__txt">
+        <p class="std__eb" data-r>Standard SVOBODOVA.</p>
+        <h2 id="h-std" data-r>Sedm závazků na papíře, s&nbsp;podpisem majitelky<span class="dot">.</span></h2>
+        <ol class="std__l" aria-label="Standard SVOBODOVA.: závazky D1 až D7">
+          <li id="d1"><span class="std__n">D1</span><b>IČO a sídlo na očích</b><span>ověříte v ARES</span></li>
+          <li id="d2"><span class="std__n">D2</span><b>Ing. a oprávnění k realitám</b><span>živnostenský rejstřík</span></li>
+          <li id="d3"><span class="std__n">D3</span><b>Pojištění odpovědnosti</b><span>zákon č. 39/2020 Sb.</span></li>
+          <li id="d4"><span class="std__n">D4</span><b>Peníze nikdy na účet kanceláře</b><span>smlouva o úschově</span></li>
+          <li id="d5"><span class="std__n">D5</span><b>Smlouva i cena písemně před podpisem</b><span>ukázka, čl. 2 až 4</span></li>
+          <li id="d6"><span class="std__n">D6</span><b>Výpověď bez sankce</b><span>ukázka, čl. 7</span></li>
+          <li id="d7"><span class="std__n">D7</span><b>Páteční report</b><span>ukázka reportu</span></li>
+        </ol>
+        <p class="fine">Doklady D1 až D7 i podpis jsou v ukázce zástupné. Doplníme je se Simonou před spuštěním.</p>
+      </div>
     </div>
   </section>
 
