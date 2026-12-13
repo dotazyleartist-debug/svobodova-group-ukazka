@@ -41,8 +41,8 @@
 .line li::before{content:"";position:absolute;left:0;top:29px;width:20px;height:20px;border-radius:50%;background:var(--a);box-shadow:0 0 0 6px var(--soft)}
 .when{position:absolute;top:0;left:0;font:700 12px/1 var(--t);letter-spacing:.16em;text-transform:uppercase;color:var(--a)}
 .line h3{margin:0;font:700 clamp(20px,1.7vw,24px)/1.15 var(--d);letter-spacing:-.02em}
-.line p{margin:12px 0 0;font-size:15px;line-height:1.55;color:var(--mute)}
-.line .hand{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font:600 14px/1.4 var(--t);color:var(--ink)}
+.line p{margin:12px 0 0;font-size:16px;line-height:1.55;color:#3F3F45}
+.line .hand{margin-top:16px;padding-top:14px;border-top:1px solid #D6D6D0;font:700 15px/1.4 var(--t);color:var(--ink)}
 
 /* 3 Rejstřík dokladů: řádky místo karet (Serhant „Our Regions“, Oppenheim) */
 .reg__head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(32px,6vw,96px);align-items:end}
@@ -94,9 +94,9 @@
 .hl{position:relative;display:block;border-radius:16px;overflow:hidden;color:#fff;text-decoration:none;min-height:560px;background:var(--ink)}
 .hl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .hl:hover img,.sm:hover img{transform:scale(1.03)}
-.hl::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,11,13,.85) 0%,rgba(11,11,13,0) 55%)}
+.hl::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,11,13,.9) 0%,rgba(11,11,13,.65) 25%,rgba(11,11,13,0) 70%)}
 .hl__t{position:absolute;z-index:1;left:clamp(22px,2.6vw,40px);right:clamp(22px,2.6vw,40px);bottom:clamp(22px,2.6vw,36px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:end}
-.loc2{grid-column:1/-1;font:700 12px/1 var(--t);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.loc2{grid-column:1/-1;font:700 12px/1 var(--t);letter-spacing:.16em;text-transform:uppercase;color:#fff}
 .hl h3{margin:0;font:700 clamp(26px,2.6vw,38px)/1.08 var(--d);letter-spacing:-.025em}
 .hl .par2{grid-column:1;margin:0;font-size:15px;color:rgba(255,255,255,.8)}
 .hl .pr2{grid-column:2;grid-row:2/4;align-self:end;font:800 clamp(24px,2.2vw,32px)/1 var(--d);letter-spacing:-.02em;white-space:nowrap}
@@ -188,7 +188,10 @@
   .rows .where span{display:inline;margin:0 6px 0 0}
   .val{padding-top:0}
   .val__bg{position:relative;height:200px;z-index:0}
-  .val__bg::after{background:linear-gradient(180deg,rgba(7,74,53,.35) 0%,rgba(7,74,53,1) 100%)}
+  .val__bg::after{background:linear-gradient(180deg,rgba(7,74,53,.6) 0%,rgba(7,74,53,1) 100%)}
+  .val__head{margin-top:-40px!important}
+  .chips{display:grid;grid-template-columns:1fr 1fr}
+  .chips span{width:100%;justify-content:center}
   .val{background:#074A35}
   .val__head{margin-top:-64px;position:relative;text-align:left}
   .val__head .k{justify-content:flex-start}
