@@ -3,104 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Brand guide v12 | SVOBODOVA. GROUP</title>
+<title>Brand guide v14 | SVOBODOVA. GROUP</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="media/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="media/web.css">
 <style>
-.bg{padding-block:clamp(56px,7vw,100px);border-top:1px solid var(--line)}
-.bg h2{font-size:clamp(34px,4vw,56px);margin-bottom:28px}
-.bg p.note{color:var(--mute);max-width:62ch;margin:0 0 24px}
-.cover{background:var(--ink);color:#fff;padding:clamp(28px,4vw,56px) 0 clamp(56px,7vw,100px)}
-.cover .wm{display:inline-block;margin-bottom:clamp(48px,8vw,120px)}
-.cover h1{font-size:clamp(56px,9vw,132px)}
-.cover p{color:rgba(255,255,255,.72);max-width:52ch;font-size:19px;margin:24px 0 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.sw{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.bar{margin:0;padding:10px var(--px);background:var(--soft);color:var(--mute);font:500 12px/1.5 var(--t);text-align:center}
+.bar b{color:var(--ink);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.bg{padding-block:clamp(64px,8vw,112px);border-top:1px solid var(--line)}
+.bg h2{margin-bottom:20px}
+.note{color:var(--mute);max-width:62ch;margin:0 0 32px}
+.cover{background:var(--ink);color:#fff;padding:clamp(28px,4vw,48px) 0 clamp(64px,8vw,112px)}
+.cover .wm{display:inline-block;margin-bottom:clamp(56px,8vw,120px)}
+.cover p:not(.eb){color:rgba(255,255,255,.72);max-width:52ch;font-size:20px;margin:28px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.sw{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}
 .sw i{display:block;height:120px}
-.sw p{margin:0;padding:14px 16px;font-size:14px}.sw b{display:block;font-family:var(--d);font-size:17px}
-.wmbig{display:flex;flex-wrap:wrap;gap:16px}
-.wmbig div{flex:1 1 320px;border-radius:16px;padding:48px 32px;display:grid;place-items:center;font:800 clamp(26px,3vw,40px)/1 var(--d);letter-spacing:.06em}
-.ty{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:baseline;padding:22px 0;border-top:1px solid var(--line)}
-.ty small{color:var(--mute);font-size:13px;line-height:1.4}
-.demo-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:28px;border-radius:16px;background:var(--ink)}
-.demo-row .tag{position:static}
+.sw p{margin:0;padding:14px 16px;font-size:14px;line-height:1.5;color:var(--mute)}
+.sw b{display:block;font:700 17px/1.3 var(--d);color:var(--ink)}
+.wmbig{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wmbig div{border-radius:16px;padding:56px 24px;display:grid;place-items:center;font:800 clamp(24px,3vw,40px)/1 var(--d);letter-spacing:.04em;text-align:center}
+.ty{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:baseline;padding:24px 0;border-top:1px solid var(--line)}
+.ty:last-child{border-bottom:1px solid var(--line)}
+.ty small{color:var(--mute);font-size:13px;line-height:1.5}
+.ty small b{display:block;color:var(--ink);font:600 14px/1.4 var(--t)}
+.ty>*:last-child{margin:0;min-width:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pane{border-radius:16px;padding:clamp(22px,2.6vw,36px);background:var(--soft)}
+.pane--d{background:var(--ink);color:#fff}
+.pane h3{margin:0 0 6px;font:700 20px/1.2 var(--d);letter-spacing:-.01em}
+.pane>p{margin:0 0 22px;font-size:15px;color:var(--mute)}
+.pane--d>p{color:rgba(255,255,255,.62)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btns .btn--o.on-l{color:var(--ink);border-color:rgba(11,11,13,.3)}
+.rad{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.rad div{display:grid;gap:12px;font-size:14px;color:var(--mute)}
+.rad i{display:block;height:96px;background:var(--ink)}
+.rad b{color:var(--ink);font:700 17px/1.2 var(--d)}
+.src{width:100%;border-collapse:collapse;font-size:15px}
+.src th,.src td{text-align:left;padding:14px 16px 14px 0;border-top:1px solid var(--line);vertical-align:top}
+.src th{font:700 12px/1.4 var(--t);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.src td:first-child{font-weight:600;white-space:nowrap}
+.src-wrap{overflow-x:auto}
 .rules{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.rules ul{margin:0;padding:24px 24px 24px 44px;border-radius:16px;background:var(--soft)}
-.rules li{margin:6px 0}
-.rules h3{margin:0 0 8px;font-size:20px}
-@media (max-width:760px){.ty,.rules{grid-template-columns:1fr}.ty{gap:8px}}
+.rules ul{margin:0;padding:0 0 0 20px}
+.rules li{margin:8px 0;color:var(--mute)}
+@media (max-width:760px){
+  .ty,.rules,.row2,.wmbig{grid-template-columns:1fr}
+  .ty{gap:10px}
+  .src{font-size:14px}
+  .pane .now{grid-template-columns:88px minmax(0,1fr);gap:14px}
+  .pane .now__img{height:76px}
+  .pane .now__go{display:none}
+}
 </style>
 </head>
 <body>
-<p class="demo"><b>Ukázka návrhu</b> · pravidla značky pro web v12, interní podklad</p>
+<p class="bar"><b>Ukázka návrhu</b> · pravidla značky pro web v14, interní podklad</p>
 <header class="cover"><div class="w">
   <a class="wm" href="index.html">SVOBODOVA<span class="dot">.</span> GROUP</a>
-  <h1>Jméno, tečka<span class="dot">,</span> jeden telefon.</h1>
-  <p>Značka stojí na člověku: jméno Simony je titulek, závazek „Jedna makléřka. Jeden telefon.“ je přezdívka a oranžová tečka je jediný akcent.</p>
+  <p class="eb">Brand guide v14</p>
+  <h1><span>Jméno, tečka,</span><span>jeden telefon<span class="dot">.</span></span></h1>
+  <p>Značka stojí na člověku: jméno Simony je titulek, „Jedna makléřka. Jeden telefon.“ je přezdívka a oranžová tečka je jediný akcent. Tvary a velikosti jsou změřené na webech Le Artist, ne vymyšlené od stolu.</p>
 </div></header>
 
 <main>
 <section class="bg"><div class="w">
   <p class="k"><span>01</span> Wordmark</p>
   <h2>SVOBODOVA. GROUP s tečkou<span class="dot">.</span></h2>
-  <p class="note">Funnel Display 800, prostrkání 0,06 em, verzálky. Tečka za SVOBODOVA je vždy oranžová. Na černé i bílé, nikdy na fotce bez ztmavení.</p>
+  <p class="note">Bricolage Grotesque 800, prostrkání 0,04 em, verzálky. Tečka za SVOBODOVA je vždy oranžová. Na černé i bílé, na fotce jen přes ztmavení.</p>
   <div class="wmbig"><div style="background:var(--ink);color:#fff">SVOBODOVA<span class="dot">.</span> GROUP</div><div style="background:var(--soft)">SVOBODOVA<span class="dot">.</span> GROUP</div></div>
 </div></section>
 
 <section class="bg"><div class="w">
   <p class="k"><span>02</span> Barvy</p>
   <h2>Černá, bílá a jedna tečka<span class="dot">.</span></h2>
-  <p class="note">Oranžová jen na tečku, hlavní tlačítko a drobné body. Nikdy jako plocha sekce, nikdy druhý akcent.</p>
+  <p class="note">Oranžová jen na tečku, hlavní tlačítko, čárku eyebrow a drobné body. Nikdy jako plocha sekce, nikdy druhý akcent.</p>
   <div class="grid">
-    <div class="sw"><i style="background:#0A0A0B"></i><p><b>Inkoust</b>#0A0A0B · hero, Co dostanete, Kontakt</p></div>
-    <div class="sw"><i style="background:#fff"></i><p><b>Papír</b>#FFFFFF · hlavní plocha</p></div>
-    <div class="sw"><i style="background:#F4F4F5"></i><p><b>Mlha</b>#F4F4F5 · Cena bytu, pole formulářů</p></div>
-    <div class="sw"><i style="background:#5E5E63"></i><p><b>Šeď textu</b>#5E5E63 · doplňkový text</p></div>
-    <div class="sw"><i style="background:#FF4A1C"></i><p><b>Tečka</b>#FF4A1C · akcent (hover #E23A0E)</p></div>
+    <div class="sw"><i style="background:#0B0B0D"></i><p><b>Inkoust</b>#0B0B0D · hero, Co dostanete, Kontakt, patička</p></div>
+    <div class="sw"><i style="background:#fff"></i><p><b>Bílá</b>#FFFFFF · hlavní plocha</p></div>
+    <div class="sw"><i style="background:#F6F6F4"></i><p><b>Teplá šeď</b>#F6F6F4 · Cena bytu, pole formulářů</p></div>
+    <div class="sw"><i style="background:#5C5C61"></i><p><b>Šeď textu</b>#5C5C61 · doplňkový text, popisky</p></div>
+    <div class="sw"><i style="background:#FF4A1C"></i><p><b>Tečka</b>#FF4A1C · akcent, hover #E23A0E</p></div>
   </div>
 </div></section>
 
 <section class="bg"><div class="w">
   <p class="k"><span>03</span> Písmo</p>
-  <h2>Funnel na titulky, Onest na text<span class="dot">.</span></h2>
-  <div class="ty"><small>Funnel Display 800<br>jméno v hero, 64–156 px, řádkování 0,86</small><p style="margin:0;font:800 clamp(48px,6vw,96px)/.86 var(--d);letter-spacing:-.02em">Simona<span class="dot">.</span></p></div>
-  <div class="ty"><small>Funnel Display 800<br>H2 sekcí, 40–84 px, končí tečkou</small><h2 style="margin:0">Telefon zvedám já<span class="dot">.</span></h2></div>
-  <div class="ty"><small>Funnel Display 700<br>přezdívka, štítky sekcí, verzálky 0,12–0,14 em</small><p class="nick" style="margin:0;color:var(--ink)">Jedna makléřka. Jeden telefon.</p></div>
-  <div class="ty"><small>Onest 400<br>text 17 px, řádkování 1,55</small><p style="margin:0;max-width:56ch">Přijedu, byt změřím a projdu. Cenu opřu o skutečné prodeje ve vašem domě a okolí a do 48 hodin ji máte na papíře.</p></div>
+  <h2>Bricolage na titulky, Inter na text<span class="dot">.</span></h2>
+  <p class="note">Jeden tvrdý grotesk na titulky a Inter na čtení. Titulky −0,025 em, řádkování 0,98–1. Žádné patky, žádný široký „bublinový“ display.</p>
+  <div class="ty"><small><b>Jméno v hero</b>Bricolage 800 · 52–112 px · lh 0,98 · −0,025 em</small><p style="font:800 clamp(52px,7.8vw,112px)/.98 var(--d);letter-spacing:-.025em">Simona<span class="dot">.</span></p></div>
+  <div class="ty"><small><b>H2 sekce</b>Bricolage 800 · 36–64 px · lh 1 · končí tečkou</small><h2 style="margin:0">Telefon zvedám já<span class="dot">.</span></h2></div>
+  <div class="ty"><small><b>H3 a otázky</b>Bricolage 700–800 · 21–28 px · lh 1,15–1,25</small><h3 style="margin:0;font-size:clamp(22px,2vw,28px);line-height:1.15;font-weight:800;letter-spacing:-.015em">Nejdřív cena, písemně</h3></div>
+  <div class="ty"><small><b>Perex</b>Inter 400 · 20 px (mobil 17) · lh 1,6</small><p class="big" style="margin:0">Orientační rozmezí vidíte hned. Přesnou cenu vám přinesu písemně do 48 hodin.</p></div>
+  <div class="ty"><small><b>Text</b>Inter 400 · 17 px (mobil 16) · lh 1,6</small><p style="max-width:56ch">Přijedu, byt změřím a projdu. Cenu opřu o skutečné prodeje ve vašem domě a okolí a do 48 hodin ji máte na papíře.</p></div>
+  <div class="ty"><small><b>Eyebrow</b>Inter 700 · 12 px · +0,2 em · verzálky · oranžová čárka 28 px</small><div><p class="k" style="margin:0 0 14px"><span>02</span> Jak prodávám</p><p class="eb" style="margin:0">Jedna makléřka. Jeden telefon.</p></div></div>
 </div></section>
 
 <section class="bg"><div class="w">
-  <p class="k"><span>04</span> Prvky</p>
-  <h2>Tlačítka, štítky, čísla<span class="dot">.</span></h2>
-  <div class="demo-row">
-    <a class="btn btn--a" href="index.html#kontakt">Chci prodat byt</a>
-    <a class="btn btn--o" href="index.html#cena">Kolik má můj byt cenu?</a>
-    <span class="tag">Ukázka</span>
-    <span class="ledger" style="margin:0"><strong style="color:#fff;font:800 56px/1 var(--d);letter-spacing:-.04em">48&nbsp;h<span class="dot">.</span></strong></span>
+  <p class="k"><span>04</span> Tlačítka</p>
+  <h2>Plné oranžové a obrysové<span class="dot">.</span></h2>
+  <p class="note">Výška 56 px, vodorovně 30 px, radius 6 px, Inter 600 16 px, šipka u hlavní akce. Hlavní tlačítko má oranžovou záři 0 10 24 −8. Oranžové jen jedno na obrazovce.</p>
+  <div class="row2">
+    <div class="pane pane--d"><h3>Na tmavé</h3><p>Hero, Kontakt, menu</p>
+      <div class="btns"><a class="btn btn--a" href="index.html#kontakt">Chci prodat byt <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--o" href="index.html#cena">Kolik má můj byt cenu?</a></div></div>
+    <div class="pane"><h3>Na světlé</h3><p>Sekce, karty, dialog</p>
+      <div class="btns"><a class="btn btn--i" href="index.html#cena">Začít cenou bytu</a><a class="btn btn--o on-l" href="index.html#nabidka">Nabídka</a><a class="btn btn--a btn--s" href="index.html#cena">Ocenit byt</a></div></div>
   </div>
-  <p class="note" style="margin-top:20px">Oranžové tlačítko jen jedno na obrazovce. Velká čísla (0 Kč, 3 %, 48 h, 1) vždy s tečkou. Štítek „Ukázka“ na každém smyšleném údaji, pruh „Ukázka návrhu“ nahoře na stránce.</p>
 </div></section>
 
 <section class="bg"><div class="w">
-  <p class="k"><span>05</span> Hlas a fotky</p>
+  <p class="k"><span>05</span> Karty a radiusy</p>
+  <h2>Zaoblení podle role, nic mezi tím<span class="dot">.</span></h2>
+  <p class="note">Tlačítka 6 px, pole formulářů a vnitřní obrázky 10 px, karty a dialogy 16 px. Čipy a kulatá tlačítka jsou plně kulaté. Plovoucí karta v hero má stín 0 40 80 −20 černá/0,4, ostatní karty stín nemají.</p>
+  <div class="rad">
+    <div><i style="border-radius:6px"></i><b>6 px</b>tlačítka, štítek Ukázka</div>
+    <div><i style="border-radius:10px"></i><b>10 px</b>pole, výsledek výpočtu</div>
+    <div><i style="border-radius:16px"></i><b>16 px</b>karty, formulář, dialog</div>
+    <div><i style="border-radius:999px;height:48px;align-self:end"></i><b>Plně kulaté</b>čipy, kruhová tlačítka</div>
+  </div>
+  <div class="row2" style="margin-top:40px">
+    <div class="pane pane--d" style="display:grid;place-items:center;padding-block:48px">
+      <a class="now" href="index.html#nabidka" style="width:min(420px,100%);display:grid" aria-label="Ukázka plovoucí karty Teď prodávám">
+        <span class="now__img"><img src="media/d-byt-1.jpg" alt="" width="200" height="160"><span class="tag">Ukázka</span></span>
+        <span class="now__txt"><small>Teď prodávám</small><b>Ostrava-Poruba · 3+1 · 68&nbsp;m²</b><strong>4&nbsp;150&nbsp;000&nbsp;Kč</strong></span>
+        <span class="now__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+    <div class="card" style="box-shadow:0 0 0 1px var(--line)"><h3 style="margin:0 0 8px;font:800 24px/1.1 var(--d);letter-spacing:-.02em">Karta 16 px</h3><p style="margin:0;color:var(--mute)">Bílá na teplé šedi, okraj jen tenkou linkou. Vnitřek 22–34 px podle šířky.</p><div class="out"><small>Orientačně, z ukázkových dat</small><b>3,54 – 4,07 mil. Kč</b></div></div>
+  </div>
+</div></section>
+
+<section class="bg"><div class="w">
+  <p class="k"><span>06</span> Zdroj</p>
+  <h2>Změřeno na webech Le Artist<span class="dot">.</span></h2>
+  <p class="note">Tokeny v14 vycházejí z měření živých webů (Playwright, 1440 a 390 px, prosinec 2026). Bere se jen to, co se na nich opakuje.</p>
+  <div class="src-wrap"><table class="src">
+    <thead><tr><th>Token</th><th>Hodnota</th><th>Zdroj</th></tr></thead>
+    <tbody>
+      <tr><td>Titulky + text</td><td>Bricolage Grotesque 800 + Inter 400–600</td><td>dcm-ucto.cz</td></tr>
+      <tr><td>Jméno H1</td><td>52–112 px, lh 0,98</td><td>notia-as.cz 112, dcm-ucto.cz 88</td></tr>
+      <tr><td>Eyebrow</td><td>12 px verzálky +0,2 em, čárka před</td><td>dcm-ucto.cz, notia-as.cz</td></tr>
+      <tr><td>Tlačítko</td><td>56 px, radius 6, záře akcentu</td><td>le-artist.cz radius, dcm-ucto.cz výška a záře</td></tr>
+      <tr><td>Karty</td><td>radius 16, plovoucí stín</td><td>le-artist.cz 14, dcm-ucto.cz stín</td></tr>
+      <tr><td>Kontejner, sekce</td><td>1280 px, 72–128 px svisle</td><td>všechny čtyři weby</td></tr>
+      <tr><td>Hlavička</td><td>fixní 84 px, po scrollu tmavá s rozostřením</td><td>le-artist.cz, notia-as.cz</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="bg"><div class="w">
+  <p class="k"><span>07</span> Hlas a fotky</p>
   <h2>Co ano a co ne<span class="dot">.</span></h2>
   <div class="rules">
-    <div><h3>Ano</h3><ul>
+    <div class="pane"><h3>Ano</h3><ul>
       <li>Vykání, první osoba Simony („prodám“, „zvedám“).</li>
       <li>Ověřitelné sliby: 48 h písemně, provize až po prodeji, výpověď bez sankce.</li>
       <li>Simona velká na fotce, černobílý portrét. Skutečné fotky Ostravy a bytů.</li>
-      <li>Obvody Ostravy jako seznam ve verzálkách.</li>
+      <li>Štítek „Ukázka“ na každém zástupném údaji.</li>
     </ul></div>
-    <div><h3>Ne</h3><ul>
+    <div class="pane"><h3>Ne</h3><ul>
       <li>Recenze, hvězdičky, „stovky spokojených klientů“: firma začíná 1. 2. 2027.</li>
-      <li>Patkové písmo, štětce, dekorační pruhy, druhá akcentní barva.</li>
+      <li>Patkové písmo, papírový nebo redakční vzhled, štětce, dekorační pruhy, druhá akcentní barva.</li>
       <li>AI nebo CGI fotky, fotobankové úsměvy u stolu.</li>
       <li>Třetí osoba („Simona vám…“) v textech webu.</li>
     </ul></div>
   </div>
 </div></section>
 </main>
-<footer class="foot"><div class="w foot__grid"><a class="wm" href="index.html">SVOBODOVA<span class="dot">.</span> GROUP</a><nav aria-label="Patička"><a href="index.html">Web</a></nav><p>Brand guide v12 · Le Artist · prosinec 2026</p></div></footer>
+<footer class="foot"><div class="w foot__grid"><a class="wm" href="index.html">SVOBODOVA<span class="dot">.</span> GROUP</a><nav aria-label="Patička"><a href="index.html">Web</a></nav><p>Brand guide v14 · Le Artist · prosinec 2026</p></div></footer>
 </body>
 </html>

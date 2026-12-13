@@ -1,6 +1,10 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  // Hlavička: po odscrollování tmavé pozadí s rozostřením
+  const top = $(".top"), onS = () => top.classList.toggle("is-s", scrollY > 24);
+  addEventListener("scroll", onS, { passive: true }); onS();
+
   // Orientační výpočet ceny (ukázková data): sekce Cena bytu i dialog
   const k = n => (Math.round(n / 10000) / 100).toLocaleString("cs-CZ", { minimumFractionDigits: 2 });
   $$("[data-calc]").forEach(f => {
