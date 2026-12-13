@@ -667,7 +667,7 @@ html{scroll-padding-bottom:24px}
 
 /* ---------- drobnosti z v21 (krok 2) ---------- */
 /* dlaždice Standardu bez prázdného vzduchu: výška podle nejvyšší dlaždice v řádku */
-@media (min-width:1101px){.std__g>li{min-height:0}.std__top{padding-bottom:28px}}
+@media (min-width:1101px){.std__g>li{min-height:0}.std__top{padding-bottom:28px;margin-bottom:0}.std__g details{margin-top:auto}}
 /* mobil: D7 přes celou šířku, ať nezůstane sám v půlce řádku */
 @media (max-width:760px){
   .std__g>#d7{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) 44px;align-items:center;gap:4px 14px}

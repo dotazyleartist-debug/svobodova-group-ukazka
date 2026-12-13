@@ -45,7 +45,7 @@ home = home.replace(/<a class="pc__a" href="#kontakt" data-chci="Koupit"/g, () =
 if (ci !== 3) throw new Error("karty: " + ci);
 home = home.replace(/<span class="pc__img"><img src="\.\.\/media\/d-byt-1\.jpg"/, '<span class="pc__img"><img src="../media/d-byt-1.jpg" fetchpriority="low"');
 home = must(home, '<a href="#ico">Zásady ochrany osobních údajů</a> doplníme. <span class="ver">DEMO</span>', 'Podrobnosti v&nbsp;<a href="ochrana-osobnich-udaju.html">zásadách ochrany osobních údajů</a>. <span class="ver">vzor</span>');
-home = must(home, '<a href="#kontakt">Zásady ochrany osobních údajů</a> · <a href="#kontakt">Cookies</a>', '<a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a> · <a href="cookies.html">Cookies</a> · <a href="kontakt.html#udaje">Právní údaje</a>');
+home = must(home, '<a href="#kontakt">Zásady ochrany osobních údajů</a> · <a href="#kontakt">Cookies</a>', '<a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a><br><a href="cookies.html">Cookies</a><br><a href="kontakt.html#udaje">Právní údaje</a>');
 home = must(home, '<a href="#o-nas">Kdo za kanceláří stojí</a><a href="#otazky">Časté otázky</a></nav>', '<a href="o-kancelari.html">O kanceláři</a><a href="#otazky">Časté otázky</a><a href="kontakt.html">Kontakt</a></nav>');
 home = home.replace(/<h3>Kancelář<\/h3><a href="#nabidka">Nabídka nemovitostí<\/a><a href="#cena">Ocenění<\/a>/, '<h3>Kancelář</h3><a href="#nabidka">Nabídka nemovitostí</a><a href="oceneni.html">Ocenění zdarma</a>');
 home = webp(home);
@@ -78,7 +78,7 @@ const AGENT = { "@type": ["RealEstateAgent", "LocalBusiness"], "@id": URL + "#ka
 const crumbs = c => ({ "@type": "BreadcrumbList", itemListElement: [["Úvod", URL], ...c].map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, ...(u ? { item: u } : {}) })) });
 const bc = c => `<nav class="bc" aria-label="Drobečková navigace"><ol><li><a href="index.html">Úvod</a></li>${c.map(([n, u], i) => i === c.length - 1 ? `<li aria-current="page">${n}</li>` : `<li><a href="${u.replace(URL, "")}">${n}</a></li>`).join("")}</ol></nav>`;
 
-const page = ({ file, title, desc, h1crumb, ld = [], body, act = "", cls = "", js = [], canonical = true, ogImg }) => {
+const page = ({ file, title, desc, h1crumb, ld = [], body, act = "", cls = "", js = [], canonical = true, ogImg, dock2 }) => {
   const url = URL + file;
   const graph = { "@context": "https://schema.org", "@graph": [AGENT, { "@type": "WebPage", "@id": url, url, name: title, description: desc, inLanguage: "cs", isPartOf: { "@type": "WebSite", name: "SVOBODOVA. GROUP", url: URL }, publisher: { "@id": URL + "#kancelar" } }, ...(h1crumb ? [crumbs(h1crumb)] : []), ...ld] };
   const nav = NAV.map(([h, t, k]) => `<a href="${h}"${k && k === act ? ' aria-current="page"' : ""}>${t}</a>`).join("\n        ");
@@ -140,7 +140,7 @@ ${rel(ftDk, file.replace(".html", ""))}
 
 <nav class="dock" aria-label="Rychlý kontakt">
   <a class="btn btn--a" href="tel:+420778033655"><span class="dock__m">Zavolat</span><span class="dock__d">778&nbsp;033&nbsp;655</span></a>
-  <a class="btn btn--o" href="${act === "oceneni" ? "#cena" : "oceneni.html"}">Zjistit cenu</a>
+  ${dock2 || `<a class="btn btn--o" href="${act === "oceneni" ? "#cena" : "oceneni.html"}">Zjistit cenu</a>`}
 </nav>
 
 <dialog id="menu" class="menu" aria-label="Menu">
@@ -161,11 +161,11 @@ ${js.map(s => `<script src="${s}" defer></script>`).join("\n")}
   fs.writeFileSync(D + file, webp(fix(html)));
   return file;
 };
-const pageHead = (crumb, h1, lead) => `  <div class="ph">
+const pageHead = (crumb, h1, lead) => `  <div class="pghd">
     <div class="w">
       ${bc(crumb)}
       <h1>${h1}</h1>
-      ${lead ? `<p class="ph__lead">${lead}</p>` : ""}
+      ${lead ? `<p class="pghd__lead">${lead}</p>` : ""}
     </div>
   </div>`;
 // kontaktní blok (karta + kroky + formulář) jako sekce v obsahu stránky
@@ -242,9 +242,13 @@ ${l.desc.map(p => `            <p>${p}</p>`).join("\n")}
 
           <section class="dt__b" aria-labelledby="h-pa">
             <h2 id="h-pa">Parametry</h2>
-            <dl class="par">
+            <dl class="prm">
 ${l.params.map(([a, b]) => `              <div><dt>${a}</dt><dd>${b}</dd></div>`).join("\n")}
             </dl>
+            <div class="penbs" role="img" aria-label="Průkaz energetické náročnosti: třída ${l.penb[0].toUpperCase()}, ${l.penb[1]} kWh/m² za rok (ukázka)">
+              <p class="penbs__h">Průkaz energetické náročnosti budovy <span class="ver">DEMO</span></p>
+              <div class="penbs__s">${"abcdefg".split("").map(x => `<span class="penbs__${x}${x === l.penb[0] ? " is-on" : ""}">${x.toUpperCase()}${x === l.penb[0] ? `<b>${l.penb[1]}&nbsp;kWh/m²·rok</b>` : ""}</span>`).join("")}</div>
+            </div>
           </section>
 
           <section class="dt__b" aria-labelledby="h-lo">
@@ -301,9 +305,10 @@ ${l.near.map(([a, b]) => `              <li>${a}<span>${b}</span></li>`).join("\
 
   <section class="sim" aria-labelledby="h-sim">
     <div class="w">
-      <div class="sec__hd"><h2 id="h-sim">Další byty v&nbsp;nabídce</h2><p>Hledáte něco jiného? <a href="kontakt.html?chci=Koupit">Napište nám, co hledáte</a>, a&nbsp;ozveme se, až se objeví. <span class="ver">DEMO</span></p></div>
+      <div class="blk__hd"><h2 id="h-sim">Další byty v&nbsp;nabídce</h2><p>Nabídka je ukázková, skutečné byty a&nbsp;domy doplníme z&nbsp;realitního systému kanceláře.</p></div>
       <ul class="sim__g" role="list">
 ${others.map(o => card(o)).join("\n")}
+        <li class="sim__ask"><h3>Nenašli jste, co hledáte?</h3><p>Napište čtvrť, dispozici a&nbsp;rozpočet. Ozveme se, jakmile budeme mít nabídku, která sedí. <span class="ver">DEMO</span></p><a class="btn btn--i btn--s" href="kontakt.html?chci=Koupit">Zadat poptávku</a></li>
       </ul>
     </div>
   </section>
@@ -318,7 +323,7 @@ ${others.map(o => card(o)).join("\n")}
     <p class="lb__cap"></p>
   </dialog>`;
   files.push(page({ file, title: `Prodej bytu ${l.disp}, ${l.m2} m², ${l.city} (ukázka) | SVOBODOVA. GROUP`, desc: `Ukázkový inzerát: byt ${l.disp}, ${l.m2} m², ${l.street}, ${l.city}, ${l.price.toLocaleString("cs-CZ")} Kč. Prohlídku domluví SVOBODOVA. GROUP.`,
-    h1crumb: crumb, ld: [ld], body, act: "nabidka", ogImg: URL + big(l.photos[0][0]) }));
+    h1crumb: crumb, ld: [ld], body, act: "nabidka", dock2: '<a class="btn btn--o" href="#prohlidka">Prohlídka</a>', ogImg: URL + big(l.photos[0][0]) }));
 }
 
 // ---------- 2 OCENĚNÍ ----------
@@ -331,7 +336,7 @@ ${others.map(o => card(o)).join("\n")}
   const body = `${sprite}
 ${val}
 
-  <section class="sec" aria-labelledby="h-rep">
+  <section class="blk" aria-labelledby="h-rep">
     <div class="w rep">
       <figure class="sheet" aria-label="Ukázka písemného ocenění">
         <span class="ver">ukázka</span>
@@ -363,9 +368,9 @@ ${val}
     </div>
   </section>
 
-  <section class="sec sec--s" aria-labelledby="h-how">
+  <section class="blk blk--s" aria-labelledby="h-how">
     <div class="w how">
-      <div><h2 id="h-how">Jak ocenění probíhá</h2><p class="ph__lead">Od první zprávy po písemnou cenu zhruba tři dny. Prohlídka trvá asi hodinu.</p></div>
+      <div><h2 id="h-how">Jak ocenění probíhá</h2><p class="pghd__lead">Od první zprávy po písemnou cenu zhruba tři dny. Prohlídka trvá asi hodinu.</p></div>
       ${nxt}
     </div>
   </section>
@@ -387,9 +392,9 @@ ${ag}
 
 ${std}
 
-  <section class="sec" aria-labelledby="h-fx">
+  <section class="blk" aria-labelledby="h-fx">
     <div class="w">
-      <div class="sec__hd"><h2 id="h-fx">Kancelář v&nbsp;číslech a&nbsp;rejstřících</h2><p>Údaje, které si můžete zkontrolovat ve veřejných rejstřících. Chybějící doplníme po založení firmy.</p></div>
+      <div class="blk__hd"><h2 id="h-fx">Kancelář v&nbsp;číslech a&nbsp;rejstřících</h2><p>Údaje, které si můžete zkontrolovat ve veřejných rejstřících. Chybějící doplníme po založení firmy.</p></div>
       <dl class="fx">
         <div><dt>Obchodní název</dt><dd>SVOBODOVA. GROUP</dd></div>
         <div><dt>Majitelka</dt><dd>Ing.&nbsp;Simona Svobodová</dd></div>
@@ -417,7 +422,7 @@ ${zl}`;
 {
   const body = `${pageHead([["Kontakt"]], 'Kontakt<span class="dot">.</span>', 'Zavolejte, napište nebo vyplňte formulář. Ozveme se do 24&nbsp;hodin. <span class="ver">DEMO</span>')}
 
-  <section class="sec" aria-labelledby="h-kt" style="padding-bottom:0">
+  <section class="blk" aria-labelledby="h-kt" style="padding-bottom:0">
     <div class="w">
       <h2 id="h-kt" class="v-sr">Kontaktní údaje</h2>
       <dl class="fx">
@@ -431,9 +436,9 @@ ${zl}`;
 
 ${contact("kontakt")}
 
-  <section class="sec sec--s" id="udaje" aria-labelledby="h-ud">
+  <section class="blk blk--s" id="udaje" aria-labelledby="h-ud">
     <div class="w">
-      <div class="sec__hd"><h2 id="h-ud">Právní a&nbsp;fakturační údaje</h2><p>Údaje, které musí realitní kancelář zveřejnit. Doplníme je po založení firmy. <span class="ver">DEMO</span></p></div>
+      <div class="blk__hd"><h2 id="h-ud">Právní a&nbsp;fakturační údaje</h2><p>Údaje, které musí realitní kancelář zveřejnit. Doplníme je po založení firmy. <span class="ver">DEMO</span></p></div>
       <dl class="fx">
         <div><dt>Podnikatel</dt><dd>Ing.&nbsp;Simona Svobodová, SVOBODOVA. GROUP</dd></div>
         <div><dt>IČO a&nbsp;sídlo</dt><dd>doplníme</dd></div>
@@ -452,7 +457,7 @@ const legal = (file, h1, crumb, desc, note, parts, upd) => {
   const body = `${pageHead([[crumb]], h1, "")}
   <div class="w lg">
     <nav class="toc" aria-label="Obsah stránky"><p>Na této stránce</p><ol>${parts.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ol></nav>
-    <div class="doc">
+    <div class="lgdoc">
       <p class="note"><span class="ver">vzor</span><span>${note}</span></p>
 ${parts.map(([id, t, h]) => `      <h2 id="${id}">${t}</h2>\n      ${h}`).join("\n")}
       <p class="upd">${upd}</p>
