@@ -12,7 +12,7 @@ body{background:#08090D;color:#fff}
 .frame{position:relative;margin:12px;border-radius:28px;overflow:hidden;min-height:calc(100svh - 24px);min-height:max(700px,calc(100svh - 24px));display:flex;flex-direction:column;isolation:isolate;background:#14161c}
 .bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
 .bg picture,.bg img{width:100%;height:100%}
-.bg img{object-fit:cover;object-position:62% 50%;transform-origin:78% 62%;animation:kb 26s ease-in-out infinite alternate;will-change:transform}
+.bg img{filter:brightness(1.14) saturate(1.08);object-fit:cover;object-position:62% 50%;transform-origin:78% 62%;animation:kb 26s ease-in-out infinite alternate;will-change:transform}
 @keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.17) translate(-1.5%,-1%)}}
 .frame::before{content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(90deg,rgba(7,8,12,.9) 0%,rgba(7,8,12,.72) 38%,rgba(7,8,12,.18) 70%,rgba(7,8,12,0) 100%),
