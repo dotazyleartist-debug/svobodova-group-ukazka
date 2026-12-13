@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Směr C · Simona a slib 48 h – SVOBODOVA. GROUP</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2F4BFF">
+<link rel="preload" href="media/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="zaklad.css">
+<style>
+body{background:var(--k);color:#fff}
+.top{display:flex;align-items:center;gap:30px;padding:24px 48px}
+.top nav{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:15px}
+.top nav a{text-decoration:none;opacity:.85}
+.top .btn{min-height:46px;padding:0 20px;background:#fff;color:var(--ink);font-size:15px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:40px;padding:10px 48px 0;max-width:1500px;margin:0 auto;min-height:calc(100svh - 94px)}
+.txt{align-self:center;padding-bottom:56px}
+.hi{font-family:var(--d);font-weight:700;font-size:22px;margin:0 0 18px;display:flex;align-items:center;gap:12px}
+.hi .dot{width:12px;height:12px;border-radius:50%;background:#fff;flex:none}
+h1{font-family:var(--d);font-weight:800;font-size:clamp(56px,6.9vw,112px);line-height:.9;letter-spacing:-.045em;margin:0 0 28px}
+h1 .u{color:var(--ink)}
+.lead{font-size:20px;line-height:1.5;max-width:28em;margin:0 0 32px;color:rgba(255,255,255,.92)}
+.lead b{color:#fff}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.ctas .p{background:#fff;color:var(--k);min-height:62px;padding:0 30px;font-size:18px}
+.ctas .p:hover{background:var(--k-l)}
+.ctas .o{border-color:rgba(255,255,255,.7);color:#fff;min-height:62px}
+.ctas .o:hover{background:rgba(255,255,255,.1)}
+.facts{display:flex;gap:28px;margin:30px 0 0;padding:0;list-style:none;font-size:15px;color:rgba(255,255,255,.85)}
+.facts b{font-family:var(--d);color:#fff;font-size:17px;margin-right:6px}
+
+/* hlavní objekt: Simona + karta slibu */
+.pic{position:relative;align-self:end;height:min(790px,calc(100svh - 104px));min-height:600px}
+.pic .ph{position:absolute;inset:0 0 0 8%;border-radius:32px 32px 0 0;overflow:hidden;background:#1d2bb0}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:contrast(1.05)}
+.pic .il{position:absolute;right:14px;top:14px;font-size:11px;background:rgba(11,12,16,.55);color:#fff;padding:5px 9px;border-radius:7px}
+.live{position:absolute;right:22px;top:60px;background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px 9px 12px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:9px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+.live i{width:9px;height:9px;border-radius:50%;background:#1FBF6E;box-shadow:0 0 0 4px rgba(31,191,110,.2)}
+.card{position:absolute;left:0;bottom:44px;width:min(360px,74%);background:#fff;color:var(--ink);border-radius:24px;padding:24px 26px 22px;box-shadow:0 40px 80px -30px rgba(11,12,16,.65);transform:rotate(-2.5deg)}
+.card .n{font-family:var(--d);font-weight:800;font-size:96px;line-height:.82;letter-spacing:-.05em;display:flex;align-items:flex-start;gap:6px}
+.card .n small{font-size:36px;letter-spacing:-.02em;margin-top:6px}
+.card p{margin:14px 0 18px;font-size:16px;line-height:1.45;color:#2B2E37}
+.card .sig{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid #E6E7EB;font-size:14px;color:var(--mute)}
+.card .sig strong{display:block;color:var(--ink);font-family:var(--d);font-size:16px}
+.card .mono{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:800 17px/1 var(--d);flex:none}
+.card .mono b{color:var(--k)}
+
+.sticky{display:none}
+.hi .av{display:none}
+
+@media (max-width:1100px){.top nav{display:none}.card .n{font-size:80px}}
+@media (max-width:760px){
+  .top{padding:16px 18px;gap:12px}
+  .top .wm{font-size:16px}
+  .top .btn{margin-left:auto;min-height:42px;padding:0 14px;font-size:14px}
+  .hero{grid-template-columns:minmax(0,1fr);padding:6px 18px 0;gap:0;min-height:0}
+  .txt{padding-bottom:22px}
+  .hi{font-size:17px;margin-bottom:14px;line-height:1.2}.hi .dot{display:none}.hi .av{display:block;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 14%;border:2px solid #fff;flex:none}
+  h1{font-size:clamp(44px,12.8vw,58px);margin-bottom:16px}
+  .lead{font-size:16px;margin-bottom:20px}
+  .ctas .btn{width:100%;min-height:56px}
+  .ctas .o{display:none}
+  .facts{gap:8px 16px;flex-wrap:wrap;margin-top:18px;font-size:13px}.facts b{font-size:15px}
+  .pic{height:460px;min-height:0;margin:0 -18px;}
+  .pic .ph{inset:0 18px 0 74px;border-radius:26px 26px 0 0}
+  .live{top:auto;bottom:250px;right:32px;font-size:13px}
+  .card{left:18px;bottom:24px;width:236px;padding:18px 18px 16px;border-radius:20px}
+  .card .n{font-size:66px}.card .n small{font-size:26px}
+  .card p{font-size:14px;margin:10px 0 12px}
+  .card .sig{padding-top:12px;font-size:12px}.card .sig strong{font-size:14px}.card .mono{width:32px;height:32px;font-size:14px}
+  .sticky{display:flex;gap:8px;position:fixed;transform:translateY(130%);transition:transform .25s ease;left:10px;right:10px;bottom:10px;z-index:10;background:var(--ink);padding:8px;border-radius:18px;box-shadow:0 20px 40px -12px rgba(0,0,0,.6)}
+  .sticky .btn{min-height:52px;font-size:16px}
+  .sticky .a{flex:1;background:var(--k);color:#fff;padding:0 14px}
+  .sticky .c{width:52px;padding:0;background:#fff;color:var(--ink)}
+  .sticky.on{transform:none}
+  body{padding-bottom:80px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="wm" href="#">SVOBODOVA<b>.</b> GROUP</a>
+  <nav aria-label="Hlavní"><a href="#">Jak prodávám</a><a href="#">Nabídka</a><a href="#">O mně</a><a href="#">Kontakt</a></nav>
+  <a class="btn" href="tel:+420778033655">778 033 655</a>
+</header>
+
+<main class="hero">
+  <div class="txt">
+    <p class="hi"><span class="dot" aria-hidden="true"></span><img class="av" src="media/portret-c.jpg" alt="" width="56" height="56">Jsem Simona, prodávám byty v Ostravě.</p>
+    <h1>Kolik stojí váš byt <span class="u nw">v Ostravě?</span></h1>
+    <p class="lead">Řeknu vám to rovnou, ne až po podpisu. <b>Písemně do 48 hodin</b>, podle skutečných prodejů v katastru, ne podle inzerátů. Ocenění je zdarma a k ničemu vás nezavazuje.</p>
+    <div class="ctas">
+      <a class="btn p" href="#">Chci ocenění zdarma <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a>
+      <a class="btn o" href="tel:+420778033655"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h3l1.5 4-2 1.3a10 10 0 005.2 5.2l1.3-2 4 1.5v3a2 2 0 01-2 2A15 15 0 013 4a2 2 0 012-2z" fill="currentColor"/></svg>Zavolat Simoně</a>
+    </div>
+    <ul class="facts"><li><b>1 h</b>a volám zpět</li><li><b>0 Kč</b>za ocenění</li><li><b>1</b>makléřka, žádné předávání</li></ul>
+  </div>
+
+  <div class="pic">
+    <div class="ph"><img src="media/portret-c.jpg" alt="Ilustrační portrét makléřky" width="720" height="1344"><span class="il">Ilustrační foto · nahradí focení Simony</span></div>
+    <span class="live"><i aria-hidden="true"></i>Teď volám zpět do 1 h</span>
+    <div class="card">
+      <div class="n">48<small>h</small></div>
+      <p>Tolik potřebuji na přesnou cenu vašeho bytu. Písemně, s prodeji z vašeho okolí.</p>
+      <div class="sig"><span class="mono" aria-hidden="true">S<b>.</b></span><span><strong>Simona Svobodová</strong>přímý telefon 778 033 655</span></div>
+    </div>
+  </div>
+</main>
+
+<nav class="sticky" aria-label="Rychlá akce">
+  <a class="btn a" href="#">Ocenit byt zdarma</a>
+  <a class="btn c" href="tel:+420778033655" aria-label="Zavolat Simoně"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h3l1.5 4-2 1.3a10 10 0 005.2 5.2l1.3-2 4 1.5v3a2 2 0 01-2 2A15 15 0 013 4a2 2 0 012-2z" fill="currentColor"/></svg></a>
+</nav>
+<script>const st=document.querySelector('.sticky');new IntersectionObserver(([e])=>st.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(document.querySelector('.ctas'));</script>
+</body>
+</html>

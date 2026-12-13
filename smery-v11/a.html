@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Směr A · Večerní Poruba – SVOBODOVA. GROUP</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="media/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="zaklad.css">
+<style>
+body{background:#08090D;color:#fff}
+.frame{position:relative;margin:12px;border-radius:28px;overflow:hidden;min-height:calc(100svh - 24px);min-height:max(700px,calc(100svh - 24px));display:flex;flex-direction:column;isolation:isolate;background:#14161c}
+.bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.bg picture,.bg img{width:100%;height:100%}
+.bg img{object-fit:cover;object-position:62% 50%;transform-origin:78% 62%;animation:kb 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.17) translate(-1.5%,-1%)}}
+.frame::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(7,8,12,.9) 0%,rgba(7,8,12,.72) 38%,rgba(7,8,12,.18) 70%,rgba(7,8,12,0) 100%),
+             linear-gradient(0deg,rgba(7,8,12,.85) 0%,rgba(7,8,12,0) 42%),
+             linear-gradient(180deg,rgba(7,8,12,.6) 0%,rgba(7,8,12,0) 22%)}
+
+.top{display:flex;align-items:center;gap:28px;padding:26px 36px}
+.top .wm{color:#fff}
+.top nav{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:15px}
+.top nav a{text-decoration:none;opacity:.86}
+.top nav a:hover{opacity:1}
+.top .ph{font-family:var(--d);font-weight:700;text-decoration:none;font-size:16px;margin-left:8px}
+.top .ph i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#39D98A;margin-right:8px;box-shadow:0 0 0 4px rgba(57,217,138,.22)}
+
+.hero{margin-top:auto;padding:0 36px 34px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:40px}
+.who{display:flex;align-items:center;gap:12px;font-size:15px;margin-bottom:22px;opacity:.92}
+.who .mono{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;font:800 17px/1 var(--d);white-space:nowrap;flex:none}
+.who .mono b{color:var(--k)}
+h1{font-family:var(--d);font-weight:800;font-size:clamp(58px,7.6vw,128px);line-height:.9;letter-spacing:-.045em;margin:0 0 30px;max-width:9.2em}
+h1 .k{color:#AEB9FF}
+
+/* lišta ocenění = celý produkt v jedné řadě */
+.bar{display:flex;align-items:stretch;background:#fff;color:var(--ink);border-radius:20px;padding:8px;max-width:940px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.f{display:flex;flex-direction:column;justify-content:center;padding:8px 20px;min-width:0;border-right:1px solid #E6E7EB}
+.f:last-of-type{border-right:0}
+.f label{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--mute)}
+.f select,.f input{border:0;background:none;padding:2px 0 0;font-family:var(--d);font-weight:700;font-size:20px;outline:0;appearance:none;-webkit-appearance:none;cursor:pointer;width:100%}
+.f select{padding-right:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230B0C10' stroke-width='2'/%3E%3C/svg%3E") right 2px center no-repeat}
+.f.typ{flex:0 0 140px}.f.obv{flex:1 1 220px}.f.m2{flex:0 0 140px}
+.f.m2 .in{display:flex;align-items:baseline;gap:6px}.f.m2 input{width:64px;cursor:text}
+.f.m2 span{font-weight:600;color:var(--mute)}
+.bar .btn{background:var(--k);color:#fff;margin-left:auto;min-height:64px;border-radius:14px;padding:0 30px;font-size:18px}
+.bar .btn:hover{background:var(--k-d)}
+
+.under{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:18px;font-size:15px}
+.est{font-family:var(--d);font-weight:700;font-size:18px}
+.est output{font-size:22px}
+.est .tag{background:rgba(255,255,255,.14);color:#fff;margin-left:6px}
+.under .btn{min-height:48px;padding:0 20px;border-color:rgba(255,255,255,.55);color:#fff;font-size:16px}
+.under .btn:hover{background:rgba(255,255,255,.1)}
+
+/* titulek místa – jako popisek u nabídky */
+.cap{text-align:right;font-size:13px;line-height:1.45;max-width:270px;padding-bottom:6px}
+.cap strong{display:block;font-family:var(--d);font-size:17px;margin-bottom:4px}
+.cap .p{display:block;opacity:.8}
+.cap small{display:block;opacity:.55;margin-top:10px;font-size:11px}
+.cap small a{text-decoration:none}
+
+.trust{display:flex;gap:34px;padding:18px 36px 24px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;opacity:.9}
+.trust b{font-family:var(--d);font-size:16px;margin-right:6px}
+
+@media (max-width:1100px){.top nav{display:none}.cap{display:none}.hero{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .frame{margin:8px;border-radius:22px;min-height:calc(100svh - 16px)}
+  .bg img{object-position:50% 40%;animation-duration:20s}
+  .frame::before{background:linear-gradient(0deg,rgba(7,8,12,.96) 0%,rgba(7,8,12,.86) 46%,rgba(7,8,12,.15) 78%),linear-gradient(180deg,rgba(7,8,12,.6) 0%,rgba(7,8,12,0) 20%)}
+  .top{padding:18px 18px;gap:12px}
+  .top .wm{font-size:16px}
+  .top .ph{margin-left:auto;font-size:15px}
+  .hero{padding:0 18px 18px;gap:0}
+  .who{font-size:14px;margin-bottom:14px}
+  .who .mono{width:34px;height:34px;font-size:15px}
+  h1{font-size:clamp(44px,13.4vw,60px);margin-bottom:20px}
+  .bar{flex-wrap:wrap;padding:6px;border-radius:18px}
+  .f{padding:10px 12px;border-right:0;border-bottom:1px solid #E6E7EB}
+  .f.typ{flex:1 1 40%;border-right:1px solid #E6E7EB}.f.m2{flex:1 1 40%}
+  .f.obv{flex:1 1 100%;order:-1}
+  .f select,.f input{font-size:19px}
+  .bar .btn{width:100%;margin:6px 0 0;min-height:58px}
+  .under{gap:12px;margin-top:14px}
+  .under .btn{width:100%;min-height:54px}
+  .est{font-size:16px}.est output{font-size:20px}
+  .trust{gap:8px 18px;flex-wrap:wrap;padding:14px 18px 18px;font-size:13px}
+  .trust span:nth-child(3){display:none}
+}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="bg" aria-hidden="true">
+    <picture>
+      <source media="(max-width:760px)" srcset="media/ostrava-poruba-m.jpg">
+      <img src="media/ostrava-poruba-2000.jpg" alt="" fetchpriority="high">
+    </picture>
+  </div>
+
+  <header class="top">
+    <a class="wm" href="#">SVOBODOVA<b>.</b> GROUP</a>
+    <nav aria-label="Hlavní"><a href="#">Jak prodávám</a><a href="#">Nabídka</a><a href="#">O mně</a><a href="#">Kontakt</a></nav>
+    <a class="ph" href="tel:+420778033655"><i></i>778 033 655</a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="who"><span class="mono" aria-hidden="true">S<b>.</b></span><span><strong>Ing. Simona Svobodová</strong> · realitní makléřka, Ostrava</span></p>
+      <h1>Kolik stojí váš byt <span class="k nw">v Ostravě?</span></h1>
+
+      <form class="bar" onsubmit="event.preventDefault()" aria-label="Rychlé ocenění bytu">
+        <div class="f typ"><label for="t">Nemovitost</label>
+          <select id="t"><option value="1">Byt</option><option value="1.12">Dům</option></select></div>
+        <div class="f obv"><label for="o">Obvod</label>
+          <select id="o">
+            <option value="45">Poruba</option><option value="58">Moravská Ostrava</option><option value="47">Mariánské Hory</option>
+            <option value="44">Zábřeh</option><option value="42">Hrabůvka</option><option value="39">Dubina</option>
+            <option value="43">Výškovice</option><option value="36">Slezská Ostrava</option><option value="38">Vítkovice</option>
+          </select></div>
+        <div class="f m2"><label for="m">Plocha</label>
+          <div class="in"><input id="m" type="number" inputmode="numeric" min="15" max="400" value="68"><span>m²</span></div></div>
+        <button class="btn" type="submit">Ocenit zdarma <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+      </form>
+
+      <div class="under">
+        <p class="est" style="margin:0">Orientačně <output id="out">2,9–3,2 mil. Kč</output><span class="tag">Ukázka</span></p>
+        <a class="btn" href="tel:+420778033655"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h3l1.5 4-2 1.3a10 10 0 005.2 5.2l1.3-2 4 1.5v3a2 2 0 01-2 2A15 15 0 013 4a2 2 0 012-2z" fill="currentColor"/></svg>Raději zavolám</a>
+      </div>
+    </div>
+
+    <p class="cap">
+      <strong>Poruba, Hlavní třída</strong>
+      <span class="p">Sorela z 50. let. Byty 2+1 a 3+1 tu patří k nejžádanějším v Ostravě.</span>
+      <small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Ostrava,_Poruba,_Hlavn%C3%AD_t%C5%99%C3%ADda_pozd%C4%9B_odpoledne.jpg">Aktron, Wikimedia Commons</a>, CC BY 3.0</small>
+    </p>
+  </section>
+
+  <div class="trust">
+    <span><b>48 h</b>přesná cena z prodejů v katastru</span>
+    <span><b>0 Kč</b>za ocenění, bez registrace</span>
+    <span><b>1 h</b>a volám zpět</span>
+  </div>
+</div>
+<script>
+const t=document.getElementById('t'),o=document.getElementById('o'),m=document.getElementById('m'),out=document.getElementById('out');
+const f=n=>n.toLocaleString('cs-CZ',{minimumFractionDigits:1,maximumFractionDigits:1});
+function calc(){const a=Math.max(15,Math.min(400,+m.value||0));const p=(+o.value)*(+t.value)*a/1000;out.textContent=f(p*.95)+'–'+f(p*1.05)+' mil. Kč';}
+[t,o,m].forEach(e=>e.addEventListener('input',calc));calc();
+</script>
+</body>
+</html>

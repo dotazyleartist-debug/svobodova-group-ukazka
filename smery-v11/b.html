@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Směr B · Cenová mapa Ostravy – SVOBODOVA. GROUP</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="media/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="zaklad.css">
+<style>
+.top{display:flex;align-items:center;gap:30px;padding:22px 48px;border-bottom:1px solid #ECEDF0}
+.top nav{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:15px}
+.top nav a{text-decoration:none;color:var(--mute)}
+.top nav a:hover{color:var(--ink)}
+.top .btn{min-height:46px;padding:0 20px;background:var(--ink);color:#fff;font-size:15px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:56px;padding:46px 48px 40px;max-width:1500px;margin:0 auto;min-height:calc(100svh - 91px);align-items:center}
+.who{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute);margin:0 0 20px}
+.who strong{color:var(--ink)}
+h1{font-family:var(--d);font-weight:800;font-size:clamp(54px,6.2vw,100px);line-height:.92;letter-spacing:-.045em;margin:0 0 22px}
+h1 .k{color:var(--k)}
+.lead{font-size:19px;line-height:1.5;color:#33363F;max-width:30em;margin:0 0 30px}
+
+/* odečet = výsledek mapy */
+.read{background:var(--ink);color:#fff;border-radius:24px;padding:24px 26px 22px;max-width:560px}
+.read .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;opacity:.78}
+.read .row b{font-family:var(--d);font-size:18px;opacity:1;color:#fff}
+.read .big{font-family:var(--d);font-weight:800;font-size:54px;letter-spacing:-.035em;line-height:1;margin:12px 0 4px}
+.read .big small{font-size:22px;font-weight:700;letter-spacing:0;margin-left:6px}
+.read .per{font-size:15px;opacity:.7}
+.read .tag{background:rgba(255,255,255,.14);color:#fff;margin-left:8px}
+.sl{display:flex;align-items:center;gap:14px;margin-top:18px}
+.sl label{font-size:14px;opacity:.75;white-space:nowrap}
+.sl input{flex:1;accent-color:var(--k);height:28px}
+.sl output{font-family:var(--d);font-weight:700;min-width:62px;text-align:right}
+.ctas{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.ctas .p{background:var(--k);color:#fff}.ctas .p:hover{background:var(--k-d)}
+.ctas .o{border-color:var(--ink);color:var(--ink);background:#fff}
+.micro{font-size:14px;color:var(--mute);margin:14px 0 0}
+
+/* podpisový prvek: dlaždicové schéma obvodů */
+.map{position:relative}
+.map-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;font-size:14px;color:var(--mute)}
+.map-h b{font-family:var(--d);color:var(--ink);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.t{aspect-ratio:1/1;border:0;border-radius:16px;padding:12px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;
+  background:color-mix(in srgb,var(--k) var(--h),#fff);color:var(--c,#0B0C10);position:relative;transition:transform .15s ease,box-shadow .15s ease}
+.t:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(47,75,255,.6)}
+.t .n{font-family:var(--d);font-weight:700;font-size:15px;line-height:1.1}
+.t .v{font-size:13px;font-weight:600;opacity:.85}
+.t .v b{font-family:var(--d);font-size:20px;font-weight:800;letter-spacing:-.02em}
+.t[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:0 18px 36px -16px rgba(11,12,16,.7);transform:translateY(-3px)}
+.t[aria-pressed="true"]::after{content:"";position:absolute;right:12px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--k)}
+.t .n .s{display:none}
+.t.e{background:none;cursor:default;pointer-events:none}
+.legend{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:22px;height:12px;border-radius:4px}
+.legend .tag{background:var(--k-l);color:var(--k-d);margin-left:auto}
+
+@media (max-width:1100px){.top nav{display:none}.hero{grid-template-columns:1fr;gap:36px}}
+@media (max-width:760px){
+  .top{padding:14px 18px;gap:12px}
+  .top .wm{font-size:16px}
+  .top .btn{margin-left:auto;min-height:42px;padding:0 14px;font-size:14px}
+  .hero{padding:22px 18px 28px;gap:0;min-height:0;grid-template-columns:minmax(0,1fr)}.map{margin:22px 0}
+  .who{font-size:13px;margin-bottom:12px}
+  h1{font-size:clamp(42px,12.4vw,56px);margin-bottom:12px}
+  .lead{font-size:16px;margin-bottom:0}
+  .txt{display:contents}.txt>*{order:1}.map{order:2}.txt>.txt-b{order:3;display:contents}.read{order:3;position:sticky;bottom:10px;z-index:5;box-shadow:0 20px 40px -10px rgba(11,12,16,.55)}.ctas{order:4}.micro{order:5}.who,h1,.lead{margin-top:0}
+  .map-h{font-size:12px;margin-bottom:10px}.map-h span{display:none}.map-h b{font-size:15px}
+  .grid{gap:5px}
+  .t{border-radius:11px;padding:6px 6px 7px}
+  .t .n{font-size:10.5px;font-weight:700;letter-spacing:-.01em}
+  .t .n .l{display:none}.t .n .s{display:inline}
+  .t .v{font-size:0}.t .v b{font-size:14px}
+  .t[aria-pressed="true"]::after{display:none}
+  .legend{font-size:11px;gap:6px;margin-top:10px}.legend i{width:14px}
+  .read{border-radius:20px;padding:14px 16px 12px}.read .per{display:none}.sl{margin-top:8px}.read .big{margin:6px 0 0}
+  .read .big{font-size:40px}
+  .read .big small{font-size:18px}
+  .ctas .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="wm" href="#">SVOBODOVA<b>.</b> GROUP</a>
+  <nav aria-label="Hlavní"><a href="#">Jak prodávám</a><a href="#">Nabídka</a><a href="#">O mně</a><a href="#">Kontakt</a></nav>
+  <a class="btn" href="tel:+420778033655">778 033 655</a>
+</header>
+
+<main class="hero">
+  <div class="txt">
+    <p class="who"><strong>Ing. Simona Svobodová</strong> · realitní makléřka, Ostrava</p>
+    <h1>Kolik stojí váš byt <span class="k nw">v Ostravě?</span></h1>
+    <p class="lead">Klepněte na svůj obvod. Orientační cenu vidíte hned, přesnou z prodejů v katastru vám pošlu do 48 hodin.</p>
+    <div class="txt-b">
+      <div class="read" aria-live="polite">
+        <div class="row"><span>Byt · <b id="rn">Poruba</b></span><span><span id="rp">45 000</span> Kč/m²</span></div>
+        <div class="big"><span id="rv">2,9–3,2</span><small>mil. Kč</small></div>
+        <div class="per">orientační rozpětí<span class="tag">Ukázka</span></div>
+        <div class="sl"><label for="m">Plocha bytu</label><input id="m" type="range" min="20" max="140" step="1" value="68"><output id="mo">68 m²</output></div>
+      </div>
+      <div class="ctas">
+        <a class="btn p" href="#">Chci přesnou cenu zdarma <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a>
+        <a class="btn o" href="tel:+420778033655">Zavolat Simoně</a>
+      </div>
+      <p class="micro">Bez registrace. Číslo nikomu nepředávám.</p>
+    </div>
+  </div>
+
+  <section class="map" aria-label="Schéma obvodů Ostravy s cenou bytů za metr">
+    <div class="map-h"><b>Ostrava po obvodech</b><span>Kč za m², byty, schéma (ne mapa v měřítku)</span></div>
+    <div class="grid" id="g"></div>
+    <div class="legend"><span>levnější</span><i style="background:color-mix(in srgb,var(--k) 8%,#fff)"></i><i style="background:color-mix(in srgb,var(--k) 30%,#fff)"></i><i style="background:color-mix(in srgb,var(--k) 55%,#fff)"></i><i style="background:color-mix(in srgb,var(--k) 85%,#fff)"></i><span>dražší</span><span class="tag">Ukázka</span></div>
+  </section>
+</main>
+
+<script>
+// [název, zkratka, sloupec, řádek, tis. Kč/m²] – schematická poloha, sever nahoře
+const D=[["Pustkovec","Pustk.",2,1,44],["Přívoz","Přívoz",4,1,40],["Radvanice","Radv.",6,1,31],
+["Poruba","Poruba",1,2,45],["Mariánské Hory","M. Hory",3,2,47],["Moravská Ostrava","Centrum",4,2,58],["Slezská Ostrava","Slezská",5,2,36],
+["Svinov","Svinov",2,3,43],["Vítkovice","Vítk.",4,3,38],["Kunčičky","Kunč.",5,3,32],
+["Výškovice","Výšk.",2,4,43],["Zábřeh","Zábřeh",3,4,44],["Kunčice","Kunčice",5,4,33],
+["Bělský Les","B. Les",2,5,41],["Dubina","Dubina",3,5,39],["Hrabůvka","Hrab.",4,5,42],["Hrabová","Hrabová",5,5,45]];
+const g=document.getElementById('g'),m=document.getElementById('m');let cur=3;
+const fmt=n=>n.toLocaleString('cs-CZ',{minimumFractionDigits:1,maximumFractionDigits:1});
+D.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.className='t';
+  const h=Math.round(6+(d[4]-31)/27*84);b.style.setProperty('--h',h+'%');if(h>60)b.style.setProperty('--c','#fff');
+  b.style.gridColumn=d[2];b.style.gridRow=d[3];
+  b.innerHTML=`<span class="n"><span class="l">${d[0]}</span><span class="s">${d[1]}</span></span><span class="v"><b>${d[4]}</b> tis.</span>`;
+  b.setAttribute('aria-label',`${d[0]}, ${d[4]} 000 Kč za metr`);b.setAttribute('aria-pressed',i===cur);
+  b.addEventListener('click',()=>{cur=i;[...g.children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i));upd();});g.appendChild(b);});
+function upd(){const d=D[cur],a=+m.value,p=d[4]*a/1000;
+  document.getElementById('rn').textContent=d[0];document.getElementById('rp').textContent=(d[4]*1000).toLocaleString('cs-CZ');
+  document.getElementById('rv').textContent=fmt(p*.95)+'–'+fmt(p*1.05);document.getElementById('mo').textContent=a+' m²';}
+m.addEventListener('input',upd);upd();
+</script>
+</body>
+</html>
