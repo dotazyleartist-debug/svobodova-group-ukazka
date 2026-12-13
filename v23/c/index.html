@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Směr C · Plakát · SVOBODOVA. GROUP, realitní kancelář Ostrava</title>
+<meta name="description" content="Směr C návrhu v23: realitní kancelář Simony Svobodové v Ostravě. Závazky jako švýcarský plakát.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../v22/img/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--o:#FF4A1C;--k:#0E0F0F;--wh:#FFFFFF;--m:#545756;--md:#A6ABA8;--f:"Inter Tight",system-ui,sans-serif;--max:1280px;--g:clamp(20px,4vw,48px);--gap:24px}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{font:400 17px/1.55 var(--f);color:var(--k);background:var(--wh)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+::selection{background:var(--o);color:var(--k)}
+:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+.std :focus-visible,.ft :focus-visible{outline-color:var(--o)}
+.skip{position:absolute;left:-999px;top:12px;z-index:50;background:var(--k);color:#fff;padding:12px 16px;font-weight:700}
+.skip:focus{left:12px}
+.wrap{max-width:calc(var(--max) + 2*var(--g));margin:0 auto;padding:0 var(--g)}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.num{font-variant-numeric:tabular-nums}
+.dx{font-weight:800;letter-spacing:-.045em;line-height:.9}
+.bw{filter:grayscale(1) contrast(1.1)}
+.demo{display:inline-block;font:700 11px/1 var(--f);letter-spacing:.08em;border:1.5px solid currentColor;padding:3px 5px;vertical-align:middle}
+h1,h2,h3{font-weight:800;letter-spacing:-.045em;line-height:.95;text-wrap:balance}
+h2{font-size:clamp(40px,5vw,72px)}
+h3{font-size:22px;letter-spacing:-.025em;line-height:1.1;font-weight:700}
+.lead{font-size:clamp(17px,1.4vw,20px);line-height:1.5;max-width:44ch}
+.note{font-size:14px;color:var(--m);max-width:70ch;margin-top:24px}
+.sec{padding:clamp(72px,9vw,136px) 0}
+.rule{border-top:2px solid var(--k)}
+.sh{align-items:end;padding-top:20px;margin-bottom:clamp(40px,5vw,72px)}
+.sh h2{grid-column:1/8}.sh .lead{grid-column:8/13}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 26px;font:700 16px/1 var(--f);letter-spacing:-.01em;text-decoration:none;border:2px solid var(--k);transition:background .15s,color .15s,border-color .15s;white-space:nowrap}
+.btn--p{background:var(--k);color:#fff}.btn--p:hover{background:var(--o);color:var(--k)}
+.btn--o{background:transparent;color:var(--k)}.btn--o:hover{background:var(--k);color:#fff}
+.arr{width:16px;height:16px;flex:none}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+/* header */
+.hd{position:sticky;top:0;z-index:30;background:#fff;border-bottom:2px solid var(--k)}
+.hd .wrap{display:flex;align-items:center;gap:32px;height:72px}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.logo i{display:inline-block;width:.32em;height:.32em;background:var(--o);margin-left:.04em}
+.nav{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:500}
+.nav a{text-decoration:none}.nav a:hover{text-decoration:underline}
+.tel{font-weight:800;font-size:17px;text-decoration:none;white-space:nowrap;letter-spacing:-.01em}
+.mb{display:none;margin-left:auto;height:44px;padding:0 16px;background:#fff;border:2px solid var(--k);font:700 15px var(--f);color:var(--k);cursor:pointer}
+/* hero */
+.strip{display:flex;flex-wrap:wrap;gap:6px 32px;padding:14px 0;font-size:14px;font-weight:500;border-bottom:2px solid var(--k)}
+.strip span:last-child{margin-left:auto}
+.hg{padding:clamp(28px,4vw,48px) 0 clamp(40px,5vw,72px);row-gap:clamp(28px,3vw,40px)}
+.hg h1{grid-column:1/9;grid-row:1;font-size:clamp(64px,11vw,168px);line-height:.88;align-self:start;margin-left:-.04em}
+.hp{grid-column:9/13;grid-row:1/3}
+.hp img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 70%}
+.hp figcaption{font-size:13px;color:var(--m);margin-top:8px}
+.hb{grid-column:1/5;grid-row:2}
+.hb p{margin-bottom:28px;max-width:40ch}
+.hs{grid-column:5/9;grid-row:2;font-size:14px;align-self:start}
+.hs .t{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:2px solid var(--k);font-weight:700}
+.hs .t span:nth-child(2){font-weight:400;color:var(--m)}
+.hs .t .demo{margin-left:auto}
+.hs .r{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--k)}
+.hs .r span{padding:10px 0 8px;color:var(--m)}
+.hs .r span+span{border-left:1px solid var(--k);padding-left:12px}
+.hs .r b{display:block;font-size:32px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--k);margin-bottom:4px}
+.hs q{display:block;quotes:none;padding-top:10px;color:var(--m)}
+/* band */
+.band{background:var(--o);color:var(--k);padding:clamp(40px,5vw,72px) 0 clamp(28px,3vw,40px)}
+.band ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--k)}
+.band li{padding:18px 16px 4px 0}
+.band li+li{border-left:2px solid var(--k);padding-left:18px}
+.band strong{display:flex;align-items:baseline;gap:.07em;font-size:clamp(88px,13.5vw,196px);font-weight:800;letter-spacing:-.06em;line-height:.85;white-space:nowrap}
+.band strong small{font-size:.36em;letter-spacing:-.04em}
+.band p{font-size:17px;font-weight:500;margin-top:18px;max-width:18ch;line-height:1.3}
+.band .bn{max-width:none;font-size:14px;margin-top:28px;padding-top:12px;border-top:2px solid var(--k)}
+/* listings */
+.lst{row-gap:56px;align-items:start}
+.it1{grid-column:1/7}.it2{grid-column:7/10}.it3{grid-column:10/13}
+.it .ph{display:block;overflow:hidden;background:#eee}
+.it img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.it1 img{aspect-ratio:1/1}
+.it .ph:hover img{transform:scale(1.03)}
+.it .hd2{border-top:2px solid var(--k);margin-top:16px;padding-top:12px}
+.it .pr{display:block;font-weight:800;letter-spacing:-.04em;font-size:30px;line-height:1;margin-top:10px}
+.it1 .pr{font-size:clamp(36px,4vw,56px)}
+.it1 h3{font-size:26px}
+.it .m{color:var(--m);font-size:15px;margin-top:8px}
+.sp{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--k);border-bottom:1px solid var(--k);margin-top:16px;font-size:14px;color:var(--m)}
+.sp span{padding:8px 0}.sp span+span{border-left:1px solid var(--k);padding-left:10px}
+.sp b{display:block;color:var(--k);font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.it .q{font-size:14px;margin-top:10px;color:var(--m)}
+.it .q b{color:var(--k);font-weight:700}
+.lst-f{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:48px;padding-top:20px;border-top:2px solid var(--k)}
+.lst-f .note{margin:0}
+/* valuation */
+.val .ph{grid-column:1/6}
+.val .ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.val .ph figcaption{font-size:13px;color:var(--m);margin-top:8px}
+.val .tx{grid-column:7/13;align-self:end}
+.val .tx h2{margin-bottom:20px}
+.doc{margin:40px 0 32px;border-top:2px solid var(--k)}
+.doc .h{display:flex;justify-content:space-between;align-items:center;padding:12px 0;font-weight:700}
+.rng{font-size:clamp(56px,7.4vw,112px);padding:4px 0 18px;white-space:nowrap}
+.rng small{font-size:.3em;letter-spacing:-.02em;margin-left:.15em}
+.doc dl{display:grid;grid-template-columns:1fr auto;font-size:15px}
+.doc dt,.doc dd{padding:11px 0;border-top:1px solid var(--k)}
+.doc dt{color:var(--m)}.doc dd{font-weight:700;text-align:right}
+/* steps */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap)}
+.steps li{border-top:2px solid var(--k);padding-top:16px}
+.steps .t{display:block;font-size:clamp(30px,3vw,44px);font-weight:800;letter-spacing:-.045em;line-height:.95;min-height:2em}
+.steps h3{margin:28px 0 10px}
+.steps p{color:var(--m);font-size:16px}
+.steps .cd{display:inline-block;margin-top:16px;font-size:14px;font-weight:800;letter-spacing:.02em}
+/* fee */
+.fee{background:var(--o)}
+.fee .l{grid-column:1/6}
+.fee .l .lead{margin-top:20px}
+.fee .l .note{color:var(--k)}
+.fee .r{grid-column:7/13}
+.fee .big{font-size:clamp(64px,9vw,136px);white-space:nowrap}
+.fee .big small{font-size:.32em;letter-spacing:-.02em;margin-left:.12em}
+.fee .cap{font-weight:700;font-size:15px;padding-bottom:12px;border-bottom:2px solid var(--k);margin-bottom:16px}
+.bar{display:flex;height:48px;margin:28px 0 8px}
+.bar span{background:var(--k);flex:97}.bar i{background:#fff;flex:3}
+.barl{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.fee dl{display:grid;grid-template-columns:1fr auto;margin-top:28px;border-bottom:2px solid var(--k)}
+.fee dt,.fee dd{padding:12px 0;border-top:1px solid var(--k)}
+.fee dt:first-of-type,.fee dd:first-of-type{border-top:2px solid var(--k)}
+.fee dd{text-align:right;font-weight:800}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px;font-size:15px}
+.cols3 h3{font-size:17px;padding-bottom:8px;border-bottom:2px solid var(--k);margin-bottom:8px}
+.cols3 ul{list-style:none}.cols3 li{padding:3px 0}
+/* journal */
+.jr .l{grid-column:1/6}
+.jr .l .lead{margin:20px 0 32px}
+.jr .r{grid-column:7/13}
+.mail{border:2px solid var(--k);padding:clamp(22px,3vw,40px);font-size:15px}
+.mail .meta{display:grid;grid-template-columns:72px 1fr;gap:6px;padding-bottom:16px;border-bottom:2px solid var(--k);margin-bottom:20px;color:var(--m)}
+.mail .meta b{color:var(--k);font-weight:700}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0 24px;border-top:2px solid var(--k);border-bottom:1px solid var(--k)}
+.kp div{padding:12px 0 10px}.kp div+div{border-left:1px solid var(--k);padding-left:12px}
+.kp strong{display:block;font-size:clamp(36px,4vw,56px);font-weight:800;letter-spacing:-.05em;line-height:1}
+.kp span{color:var(--m);font-size:13px}
+.mail h3{font-size:16px;letter-spacing:-.01em;margin:20px 0 6px}
+.mail ul{padding-left:18px}.mail li{padding:2px 0}
+/* standard */
+.std{background:var(--k);color:#fff}
+.std .sh{border-top:2px solid #fff}
+.std .lead{color:#D5D8D6}
+.stt{list-style:none;border-top:2px solid #fff}
+.stt li{display:grid;grid-template-columns:clamp(150px,15vw,220px) minmax(0,1fr) 190px 120px;column-gap:var(--gap);align-items:center;padding:18px 0;border-bottom:2px solid #3A3D3C}
+.stt li:last-child{border-bottom:2px solid #fff}
+.stt .cd{font-size:clamp(72px,9.8vw,140px);color:var(--o);font-weight:800;letter-spacing:-.06em;line-height:.82}
+.stt h3{font-size:clamp(22px,2.3vw,32px);line-height:1.05}
+.stt p{color:var(--md);font-size:15px;margin-top:8px;max-width:60ch}
+.stt p a{color:#fff}
+.stt .wh{font-size:14px;color:var(--md)}
+.stt .wh b{display:block;color:#fff;font-weight:700;font-size:15px}
+.stt .vf{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;border:2px solid #fff;font-weight:700;font-size:15px;text-decoration:none;transition:background .15s,color .15s}
+.stt .vf:hover{background:var(--o);border-color:var(--o);color:var(--k)}
+.std .fin{margin-top:32px;color:#D5D8D6;font-size:15px;max-width:70ch}
+/* who */
+.who .ph{grid-column:1/5}
+.who .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.who .ph figcaption{font-size:13px;color:var(--m);margin-top:8px}
+.who .tx{grid-column:6/13;align-self:center}
+.who blockquote{font-size:clamp(28px,3.4vw,48px);font-weight:700;letter-spacing:-.035em;line-height:1.08;margin:32px 0 36px;max-width:22ch}
+.sig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--k);font-size:15px;color:var(--m)}
+.sig span{padding:12px 12px 0 0}.sig span+span{border-left:1px solid var(--k);padding-left:12px}
+.sig b{display:block;color:var(--k);font-weight:700}
+.who .b{color:var(--m);max-width:56ch;margin-top:28px;font-size:16px}
+/* areas */
+.areas{row-gap:40px}
+.ar{grid-column:span 3}
+.ar img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.ar figcaption{border-top:2px solid var(--k);margin-top:14px;padding-top:10px}
+.ar figcaption span{display:block;color:var(--m);font-size:15px;margin-top:6px}
+.alist{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--gap);margin-top:56px}
+.alist li{border-top:2px solid var(--k);padding-top:10px}
+.alist b{display:block;font-size:22px;font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.alist span{display:block;color:var(--m);font-size:14px;margin-top:6px}
+/* faq */
+.faq .l{grid-column:1/5}
+.faq .r{grid-column:6/13;border-top:2px solid var(--k)}
+.faq details{border-bottom:1px solid var(--k)}
+.faq details:last-child{border-bottom:2px solid var(--k)}
+.faq summary{display:flex;justify-content:space-between;gap:24px;padding:20px 0;font-weight:700;font-size:20px;letter-spacing:-.02em;line-height:1.25;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:32px;font-weight:500;line-height:.8;transition:transform .2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{padding:0 0 22px;color:var(--m);max-width:62ch}
+/* contact */
+.ct{background:var(--o)}
+.ct .phn{display:block;font-size:clamp(48px,15vw,184px);text-decoration:none;white-space:nowrap;margin:24px 0 clamp(32px,4vw,56px);padding-bottom:16px;border-bottom:2px solid var(--k)}
+.ct .phn:hover{text-decoration:underline;text-decoration-thickness:4px}
+.ct .l{grid-column:1/6}
+.ct .l p{font-size:17px;max-width:36ch}
+.ct .l .demo{margin-left:4px}
+.ct .r{grid-column:7/13}
+form{background:#fff;border:2px solid var(--k);padding:clamp(22px,3vw,40px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;border:0}
+.chips legend{font-size:14px;font-weight:700;margin-bottom:10px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0}
+.chips span{display:block;padding:10px 16px;border:2px solid var(--k);font-size:15px;font-weight:700;cursor:pointer}
+.chips input:checked+span{background:var(--k);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--o);outline-offset:2px}
+.fl{display:block;margin-bottom:16px;font-size:14px;font-weight:700}
+.fl input,.fl textarea{display:block;width:100%;margin-top:4px;border:0;border-bottom:2px solid var(--k);padding:10px 0;font:400 17px var(--f);color:var(--k);background:none}
+.fl input:focus-visible,.fl textarea:focus-visible{outline:0;border-bottom-color:var(--o);box-shadow:0 2px 0 var(--o)}
+form .btn{margin-top:8px;cursor:pointer}
+.ok{display:none;padding:12px 0 0;font-weight:700}
+/* footer */
+.ft{background:var(--k);color:var(--md);padding:72px 0 36px;font-size:14px}
+.ft .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:var(--gap);border-top:2px solid #fff;padding-top:20px}
+.ft .logo{color:#fff;font-size:24px;display:block;margin-bottom:12px}
+.ft h3{color:#fff;font-size:14px;letter-spacing:0;margin-bottom:10px}
+.ft ul{list-style:none}.ft li{padding:3px 0}.ft a{text-decoration:none}.ft a:hover{color:#fff;text-decoration:underline}
+.ft .lg{margin-top:56px;padding-top:16px;border-top:1px solid #3A3D3C;font-size:12px;line-height:1.6}
+@media (max-width:1060px){
+ .nav,.hd .tel{display:none}.mb{display:block}
+ .nav.o{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:#fff;padding:16px var(--g) 24px;gap:14px;font-size:20px;font-weight:700;border-bottom:2px solid var(--k)}
+ .hg h1{grid-column:1/-1}
+ .hp{grid-column:8/13;grid-row:2/4}
+ .hb{grid-column:1/8;grid-row:2}
+ .hs{grid-column:1/8;grid-row:3}
+ .it1{grid-column:1/-1}.it2{grid-column:1/7}.it3{grid-column:7/13}
+ .it1 img{aspect-ratio:4/3}
+ .val .ph,.val .tx,.fee .l,.fee .r,.jr .l,.jr .r,.who .ph,.who .tx,.faq .l,.faq .r,.ct .l,.ct .r{grid-column:1/-1}
+ .val .ph img{aspect-ratio:3/2}
+ .fee .r,.jr .r,.faq .r,.ct .r{margin-top:40px}
+ .who .ph{grid-column:1/8}.who .tx{margin-top:40px}
+ .steps{grid-template-columns:1fr 1fr;row-gap:48px}
+ .ar{grid-column:span 6}
+ .alist{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}
+ .stt li{grid-template-columns:clamp(110px,15vw,180px) minmax(0,1fr) 120px}
+ .stt .wh{display:none}
+ .ft .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+ body{font-size:16px}
+ :root{--gap:16px}
+ .strip span:last-child{margin-left:0}
+ .strip span:nth-child(2){display:none}
+ .hg{padding-top:24px}
+ .hg h1{font-size:64px}
+ .hp,.hb,.hs{grid-column:1/-1;grid-row:auto}
+ .hp img{aspect-ratio:4/5}
+ .band ul{grid-template-columns:1fr 1fr}
+ .band li{padding:14px 10px 18px 0}
+ .band li+li{padding-left:12px}
+ .band li:nth-child(3){border-left:0;padding-left:0}
+ .band li:nth-child(n+3){border-top:2px solid var(--k)}
+ .band strong{font-size:88px}
+ .band p{font-size:15px;margin-top:12px}
+ .sh h2,.sh .lead{grid-column:1/-1}.sh .lead{margin-top:16px}
+ .it2,.it3{grid-column:1/-1}
+ .it img,.it1 img{aspect-ratio:4/3}
+ .it1 .pr{font-size:40px}
+ .steps{grid-template-columns:1fr}
+ .steps .t{min-height:0}.steps h3{margin-top:14px}
+ .cols3{grid-template-columns:1fr}
+ .kp{grid-template-columns:1fr 1fr}.kp div:nth-child(3){border-left:0;padding-left:0}.kp div:nth-child(n+3){border-top:1px solid var(--k)}
+ .stt li{grid-template-columns:76px minmax(0,1fr);row-gap:14px;align-items:start}
+ .stt .cd{font-size:72px}
+ .stt .vf{grid-column:2;justify-self:start;padding:0 20px}
+ .who .ph{grid-column:1/-1}
+ .sig{grid-template-columns:1fr}.sig span+span{border-left:0;padding-left:0;border-top:1px solid var(--k);margin-top:12px}
+ .ar{grid-column:1/-1}.ar img{aspect-ratio:4/3}
+ .alist{grid-template-columns:1fr 1fr}
+ .faq summary{font-size:18px}
+ .btn{padding:0 20px}
+ .ft .cols{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arr" viewBox="0 0 16 16"><path d="M1 8h12M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol></svg>
+
+<header class="hd"><div class="wrap">
+ <a class="logo" href="#">SVOBODOVA<i aria-hidden="true"></i> GROUP</a>
+ <nav class="nav" id="nav" aria-label="Hlavní"><a href="#nabidka">Nabídka</a><a href="#oceneni">Ocenění</a><a href="#prodej">Prodej</a><a href="#standard">Standard</a><a href="#kdo">O kanceláři</a><a href="#kontakt">Kontakt</a></nav>
+ <a class="tel num" href="tel:+420778033655">778 033 655</a>
+ <button class="mb" id="mb" aria-expanded="false" aria-controls="nav">Menu</button>
+</div></header>
+
+<main id="obsah">
+<section class="hero" aria-labelledby="h1"><div class="wrap">
+ <p class="strip"><span>Realitní kancelář v Ostravě</span><span>Prodej · ocenění · nákup · pronájem</span><span>Od 1. 2. 2027</span></p>
+ <div class="g12 hg">
+  <h1 id="h1" class="dx">Simona<br>Svobodová</h1>
+  <figure class="hp"><img class="bw" src="../../v22/img/portret-c-720.webp" srcset="../../v22/img/portret-c-480.webp 480w,../../v22/img/portret-c-720.webp 720w" sizes="(max-width:680px) 100vw,(max-width:1060px) 40vw,400px" alt="Zástupný portrét (nahradí skutečné focení Simony)" fetchpriority="high"><figcaption>Zástupný portrét, Unsplash.</figcaption></figure>
+  <div class="hb">
+   <p class="lead">Prodej, ocenění, nákup a pronájem nemovitostí v Ostravě a okolí. Za kancelář osobně odpovídá její majitelka a každý slib dáváme písemně.</p>
+   <div class="cta"><a class="btn btn--p" href="#kontakt">Chci prodat nemovitost <svg class="arr"><use href="#arr"/></svg></a><a class="btn btn--o" href="#oceneni">Zjistit cenu</a></div>
+  </div>
+  <aside class="hs" aria-label="Stav prodeje">
+   <p class="t"><span>Stav prodeje</span><span>Byt 3+1, Ostrava-Poruba</span><span class="demo">DEMO</span></p>
+   <p class="r num"><span><b>18</b>dní</span><span><b>7</b>prohlídek</span><span><b>23</b>dotazů</span></p>
+   <q>Z pátečního reportu: Kuchyň působí na fotce tmavší, než je. Fotku vyměníme.</q>
+  </aside>
+ </div>
+</div></section>
+
+<section class="band" aria-label="Závazky kanceláře"><div class="wrap">
+ <ul class="num">
+  <li><strong>0<small>Kč</small></strong><p>předem za naše služby</p></li>
+  <li><strong>3<small>%</small></strong><p>provize až po prodeji</p></li>
+  <li><strong>48<small>h</small></strong><p>cena písemně od prohlídky</p></li>
+  <li><strong>1</strong><p>majitelka osobně odpovídá</p></li>
+ </ul>
+ <p class="bn"><span class="demo">DEMO</span> Podmínky potvrdí kancelář.</p>
+</div></section>
+
+<section class="sec" id="nabidka" aria-labelledby="h-lst"><div class="wrap">
+ <div class="g12 sh rule"><h2 id="h-lst">Nabídka nemovitostí v Ostravě</h2><p class="lead">U každé nabídky veřejně ukazujeme, jak prodej jde. Se souhlasem prodávajícího ve smlouvě.</p></div>
+ <div class="g12 lst">
+  <article class="it it1"><a class="ph" href="#kontakt" aria-label="Byt 3+1, Ostrava-Poruba"><img class="bw" src="../../v22/img/d-byt-1-960.webp" alt="Obývací pokoj bytu 3+1 v Porubě (ilustrační)" loading="lazy" width="960" height="720"></a>
+   <div class="hd2"><h3>Byt 3+1, Ostrava-Poruba</h3><span class="pr num">4 150 000 Kč</span><p class="m">68 m² · 5. patro · výtah · balkon</p></div>
+   <p class="sp num" aria-label="Stav prodeje"><span><b>18</b>dní</span><span><b>7</b>prohlídek</span><span><b>23</b>dotazů</span></p>
+   <p class="q"><b>Z pátečního reportu:</b> Kuchyň působí na fotce tmavší, než je. Fotku vyměníme. <span class="demo">DEMO</span></p></article>
+  <article class="it it2"><a class="ph" href="#kontakt" aria-label="Byt 4+kk, Ostrava-Zábřeh"><img class="bw" src="../../v22/img/d-byt-3-800.webp" alt="Obývací pokoj bytu 4+kk v Zábřehu (ilustrační)" loading="lazy" width="800" height="600"></a>
+   <div class="hd2"><h3>Byt 4+kk, Ostrava-Zábřeh</h3><span class="pr num">7 450 000 Kč</span><p class="m">98 m² · terasa 18 m² · garážové stání</p></div>
+   <p class="sp num" aria-label="Stav prodeje"><span><b>11</b>dní</span><span><b>3</b>prohlídky</span><span><b>11</b>dotazů</span></p>
+   <p class="q">Zájemci se ptají na garážové stání. Doplníme jeho fotku. <span class="demo">DEMO</span></p></article>
+  <article class="it it3"><a class="ph" href="#kontakt" aria-label="Byt 2+kk, Moravská Ostrava"><img class="bw" src="../../v22/img/d-byt-2-800.webp" alt="Kuchyň bytu 2+kk v Moravské Ostravě (ilustrační)" loading="lazy" width="800" height="600"></a>
+   <div class="hd2"><h3>Byt 2+kk, Moravská Ostrava</h3><span class="pr num">3 490 000 Kč</span><p class="m">46 m² · 3. patro · cihlový dům</p></div>
+   <p class="sp num" aria-label="Stav prodeje"><span><b>24</b>dní</span><span><b>9</b>prohlídek</span><span><b>31</b>dotazů</span></p>
+   <p class="q">Dva zájemci čekají na hypotéku. Cenu ponecháváme. <span class="demo">DEMO</span></p></article>
+ </div>
+ <div class="lst-f"><p class="note">Nabídky jsou ukázkové, fotky ilustrační (Unsplash). Skutečné nabídky doplníme z realitního systému kanceláře. U každé platí sedm písemných závazků D1–D7.</p><a class="btn btn--p" href="#kontakt">Zadat poptávku <svg class="arr"><use href="#arr"/></svg></a></div>
+</div></section>
+
+<section class="sec val" id="oceneni" aria-labelledby="h-val" style="padding-top:0"><div class="wrap">
+ <div class="g12 rule" style="padding-top:20px">
+  <figure class="ph"><img class="bw" src="../../v22/img/ostrava-vily-1300-1300.webp" alt="Vilová čtvrť v Ostravě" loading="lazy" width="1300" height="1300"><figcaption>Foto: Wikimedia Commons, CC BY-SA 4.0.</figcaption></figure>
+  <div class="tx">
+   <h2 id="h-val">Kolik stojí vaše nemovitost v Ostravě?</h2>
+   <p class="lead">Řekneme vám, za kolik se podobné nemovitosti v okolí prodaly. Cenu dostanete písemně, i s prodeji, o které se opírá.</p>
+   <div class="doc num" aria-label="Ukázka písemného ocenění">
+    <p class="h"><span>Odhad č. 001</span><span class="demo">DEMO</span></p>
+    <p class="rng dx">3,54–4,07<small>mil. Kč</small></p>
+    <dl><dt>Nemovitost</dt><dd>Poruba · 3+1 · 68 m²</dd><dt>Srovnatelné prodeje z katastru</dt><dd>12</dd><dt>Platí</dt><dd>30 dní</dd></dl>
+   </div>
+   <a class="btn btn--p" href="#kontakt">Požádat o písemné ocenění <svg class="arr"><use href="#arr"/></svg></a>
+   <p class="note" style="margin-top:16px">Do 48 h od prohlídky, 0 Kč a bez povinnosti u nás prodávat.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" id="prodej" aria-labelledby="h-sl" style="padding-top:0"><div class="wrap">
+ <div class="g12 sh rule"><h2 id="h-sl">Prodej krok za krokem</h2><p class="lead">Víte, co se kdy stane, kdo to dělá a čím to doložíme.</p></div>
+ <ol class="steps">
+  <li><span class="t">do 48 h od prohlídky</span><h3>Cena z prodejů</h3><p>Cenu stanovíme podle prodejů z katastru, ne podle odhadu od oka.</p><a class="cd" href="#standard">Závazek D5</a></li>
+  <li><span class="t">před podpisem</span><h3>Smlouva bez pasti</h3><p>Vzor smlouvy dostanete předem a vypovědět ji můžete kdykoli bez sankce.</p><a class="cd" href="#standard">Závazek D6</a></li>
+  <li><span class="t">každý pátek</span><h3>Report o zájemcích</h3><p>Kolik bylo zájemců, prohlídek a co říkali. <a href="#denik">Ukázka reportu</a></p><a class="cd" href="#standard">Závazek D7</a></li>
+  <li><span class="t">při prodeji</span><h3>Peníze v úschově</h3><p>Kupní cenu drží jen advokát, notář nebo banka, nikdy kancelář.</p><a class="cd" href="#standard">Závazek D4</a></li>
+ </ol>
+</div></section>
+
+<section class="sec fee" aria-labelledby="h-fee"><div class="wrap g12">
+ <div class="l"><h2 id="h-fee">Provize: co v ní je a kdy se platí</h2><p class="lead">3 % z kupní ceny, až po prodeji, z peněz uvolněných z úschovy. Předem neplatíte nic.</p><p class="note">Ukázkový výpočet pro byt 3+1 v Porubě, včetně DPH. <span class="demo">DEMO</span></p></div>
+ <div class="r">
+  <p class="cap">Po prodeji, z úschovy (3 %)</p>
+  <p class="big dx num">124 500<small>Kč</small></p>
+  <div class="bar" role="img" aria-label="Z kupní ceny jde 97 % vám a 3 % provize"><span></span><i></i></div>
+  <p class="barl num"><span>97 % vám</span><span>3 % provize</span></p>
+  <dl class="num"><dt>Kupní cena</dt><dd>4 150 000 Kč</dd><dt>Podpis smlouvy</dt><dd>0 Kč</dd><dt>Inzerce a prohlídky</dt><dd>0 Kč</dd><dt>Po prodeji, z úschovy (3 %)</dt><dd>124 500 Kč</dd></dl>
+  <div class="cols3"><div><h3>V provizi je</h3><ul><li>fotografie a popis</li><li>inzerce na portálech</li><li>prohlídky se zájemci</li><li>jednání až do podpisu</li><li>report každý pátek</li></ul></div><div><h3>Platíte zvlášť</h3><ul><li>průkaz energetické náročnosti, je-li povinný</li><li>úschovu</li><li>vklad do katastru</li></ul></div><div><h3>Neplatíte</h3><ul><li>ocenění nemovitosti</li></ul></div></div>
+ </div>
+</div></section>
+
+<section class="sec jr" id="denik" aria-labelledby="h-dn"><div class="wrap g12">
+ <div class="l"><h2 id="h-dn">Prodejní deník každý pátek</h2><p class="lead">Každý pátek dostanete e-mailem stručný report: kolik lidí se dívalo, kdo byl na prohlídce a co řekl.</p><a class="btn btn--p" href="#kontakt">Chci report k mému bytu <svg class="arr"><use href="#arr"/></svg></a><p class="note">Ukázka formátu, čísla i zpětná vazba jsou vymyšlené. Kancelář zatím žádný byt neprodala. <span class="demo">DEMO</span></p></div>
+ <div class="r"><article class="mail" aria-label="Ukázka pátečního reportu">
+  <div class="meta"><span>Od</span><b>Simona Svobodová, SVOBODOVA. GROUP</b><span>Předmět</span><b>Týden 3 / pátek 26. 2. 2027: byt 3+1 Poruba</b></div>
+  <p>Dobrý den, zde je report za týden 3.</p>
+  <div class="kp num"><div><strong>612</strong><span>zobrazení</span></div><div><strong>9</strong><span>dotazů</span></div><div><strong>4</strong><span>prohlídky</span></div><div><strong>0</strong><span>nabídek</span></div></div>
+  <h3>Z prohlídek</h3><ul><li>Zájemce A., sám kupující: líbí se kuchyň i koupelna, ptal se na poplatky za správu.</li><li>Zájemce B., pár s dítětem: líbí se balkon, váhá kvůli 5. patru.</li><li>Zájemce C., investor: chce vidět srovnatelné prodeje v Porubě.</li></ul>
+  <h3>Co z toho plyne</h3><p>Cenu doporučuji ponechat. Kuchyň na hlavní fotce je tmavší než ve skutečnosti, fotku vyměníme.</p>
+  <h3>Plán na příští týden</h3><ul><li>Nová fotka kuchyně do pondělí.</li><li>Dvě prohlídky, úterý a čtvrtek.</li></ul>
+  <p style="margin-top:18px">S pozdravem<br>Simona Svobodová</p>
+ </article></div>
+</div></section>
+
+<section class="sec std" id="standard" aria-labelledby="h-std"><div class="wrap">
+ <div class="g12 sh"><h2 id="h-std">Standard SVOBODOVA.</h2><p class="lead">Sedm závazků, které dostanete písemně. U každého víte, kde si ho ověříte.</p></div>
+ <ol class="stt">
+  <li><b class="cd">D1</b><div><h3>Firma, kterou najdete v ARES</h3><p>Zadejte naše IČO do rejstříku ARES a uvidíte sídlo i předmět podnikání. IČO doplníme po založení firmy.</p></div><span class="wh">kde ověříte<b>ARES</b></span><a class="vf" href="https://ares.gov.cz/" target="_blank" rel="noopener">Ověřit<span class="sr" style="position:absolute;left:-999px"> D1 v ARES</span></a></li>
+  <li><b class="cd">D2</b><div><h3>Makléř s oprávněním</h3><p>Živnostenské oprávnění je ve veřejném rejstříku, doklad o odborné způsobilosti podle <a href="https://www.e-sbirka.cz/sb/2020/39" target="_blank" rel="noopener">zákona č. 39/2020 Sb.</a> ukážeme před podpisem.</p></div><span class="wh">kde ověříte<b>živnostenský rejstřík</b></span><a class="vf" href="https://www.rzp.cz/" target="_blank" rel="noopener">Ověřit<span style="position:absolute;left:-999px"> D2 v živnostenském rejstříku</span></a></li>
+  <li><b class="cd">D3</b><div><h3>Pojištění odpovědnosti</h3><p>Pojištění vyžaduje zákon o realitním zprostředkování. Kopii certifikátu pošleme na požádání.</p></div><span class="wh">kde ověříte<b>pojistný certifikát</b></span><a class="vf" href="#kontakt">Ověřit<span style="position:absolute;left:-999px"> D3, vyžádat certifikát</span></a></li>
+  <li><b class="cd">D4</b><div><h3>Peníze jen v úschově</h3><p>Smlouvu o úschově podepisujete přímo s advokátem, notářem nebo bankou.</p></div><span class="wh">kde ověříte<b>smlouva o úschově</b></span><a class="vf" href="#kontakt">Ověřit<span style="position:absolute;left:-999px"> D4, vyžádat vzor smlouvy o úschově</span></a></li>
+  <li><b class="cd">D5</b><div><h3>Cena podle skutečných prodejů</h3><p>V ocenění uvedeme srovnatelné prodeje z katastru, které si dohledáte sami.</p></div><span class="wh">kde ověříte<b>katastr nemovitostí</b></span><a class="vf" href="https://nahlizenidokatastru.cuzk.cz/" target="_blank" rel="noopener">Ověřit<span style="position:absolute;left:-999px"> D5 v katastru nemovitostí</span></a></li>
+  <li><b class="cd">D6</b><div><h3>Výpověď bez sankce</h3><p>Podmínky výpovědi jsou ve vzoru smlouvy, který pošleme ještě před podpisem.</p></div><span class="wh">kde ověříte<b>vzor smlouvy předem</b></span><a class="vf" href="#kontakt">Ověřit<span style="position:absolute;left:-999px"> D6, vyžádat vzor smlouvy</span></a></li>
+  <li><b class="cd">D7</b><div><h3>Report každý pátek</h3><p>Ukázku uvidíte předem, od prvního týdne ho dostáváte e-mailem.</p></div><span class="wh">kde ověříte<b>ukázka reportu</b></span><a class="vf" href="#denik">Ověřit<span style="position:absolute;left:-999px"> D7, ukázka reportu</span></a></li>
+ </ol>
+ <p class="fin">Když závazek nesplníme, Simona Svobodová se vám do tří pracovních dnů ozve osobně a navrhne nápravu. <span class="demo" style="color:var(--md)">DEMO</span></p>
+</div></section>
+
+<section class="sec who" id="kdo" aria-labelledby="h-ag"><div class="wrap g12">
+ <figure class="ph"><img class="bw" src="../../v22/img/portret-who-720.webp" srcset="../../v22/img/portret-who-480.webp 480w,../../v22/img/portret-who-720.webp 720w" sizes="(max-width:680px) 100vw,420px" alt="Zástupný portrét (nahradí skutečné focení Simony)" loading="lazy" width="720" height="1154"><figcaption>Zástupný portrét, Unsplash.</figcaption></figure>
+ <div class="tx">
+  <h2 id="h-ag">Kdo za kanceláří stojí</h2>
+  <blockquote>Za kancelář odpovídám svým jménem. Co slíbíme, dostanete písemně, a když to nesplníme, řeším to osobně já.</blockquote>
+  <p class="sig"><span><b>Ing. Simona Svobodová</b>zakladatelka a majitelka</span><span><b>Ostrava a okolí</b>působnost</span><span><b class="num">1. 2. 2027</b>start kanceláře</span></p>
+  <p class="b">Kancelář zakládám proto, abyste nemuseli věřit na slovo. Pokud kancelář poroste, nové makléře povedu ke stejnému standardu. <span class="demo">DEMO</span></p>
+ </div>
+</div></section>
+
+<section class="sec" aria-labelledby="h-nb" style="padding-top:0"><div class="wrap">
+ <div class="g12 sh rule"><h2 id="h-nb">Kde v Ostravě prodáváme</h2><p class="lead">Devět částí města. Cenu stanovujeme podle prodejů v konkrétní čtvrti.</p></div>
+ <div class="g12 areas">
+  <figure class="ar"><img class="bw" src="../../v22/img/ostrava-vitkovice-1920-800.webp" alt="Dolní oblast Vítkovice" loading="lazy" width="800" height="533"><figcaption><h3>Vítkovice</h3><span>Bývalé železárny, Dolní oblast je národní kulturní památka.</span></figcaption></figure>
+  <figure class="ar"><img class="bw" src="../../v22/img/ostrava-poruba-how-800.webp" alt="Poruba" loading="lazy" width="800" height="533"><figcaption><h3>Poruba</h3><span>Plánované sídliště z 50. let u kampusu VŠB.</span></figcaption></figure>
+  <figure class="ar"><img class="bw" src="../../v22/img/ostrava-jih-dum-1920-800.webp" alt="Ostrava-Jih" loading="lazy" width="800" height="533"><figcaption><h3>Ostrava-Jih</h3><span>Zábřeh, Hrabůvka, Výškovice. Převážně panelová sídliště.</span></figcaption></figure>
+  <figure class="ar"><img class="bw" src="../../v22/img/ostrava-vily-1300-800.webp" alt="Slezská Ostrava" loading="lazy" width="800" height="800"><figcaption><h3>Slezská Ostrava</h3><span>Rodinné domy a vily pod Slezskoostravským hradem.</span></figcaption></figure>
+ </div>
+ <ul class="alist"><li><b>Krásné Pole</b><span>okrajová čtvrť na severozápadě, rodinné domy</span></li><li><b>Svinov</b><span>železniční uzel, rodinné domy</span></li><li><b>Mariánské Hory</b><span>činžovní zástavba západně od centra</span></li><li><b>Moravská Ostrava a Přívoz</b><span>historické centrum, cihlové činžáky</span></li><li><b>Hrabová</b><span>jihovýchodní okraj, rodinné domy</span></li></ul>
+ <p class="note">Popisy jsou obecně známá fakta, před spuštěním je ověří kancelář. <span class="demo">DEMO</span> Foto: Wikimedia Commons, CC BY-SA 4.0.</p>
+</div></section>
+
+<section class="sec faq" aria-labelledby="h-fq" style="padding-top:0"><div class="wrap g12">
+ <div class="l rule" style="padding-top:20px"><h2 id="h-fq">Na co se ptáte, než zavoláte</h2><p class="note">Podmínky v odpovědích jsou ukázkové. <span class="demo">DEMO</span></p></div>
+ <div class="r">
+  <details><summary>Můžu věřit nové realitní kanceláři?</summary><p>Recenze zatím nemáme, proto na nich důvěru nestavíme. Stavíme ji na tom, co si ověříte sami: ARES, pojištění, vzor smlouvy a sedm písemných závazků.</p></details>
+  <details><summary>Kolik stojí prodej nemovitosti?</summary><p>Provize činí 3 % z kupní ceny a platí se až po prodeji. U bytu za 4 150 000 Kč je to 124 500 Kč včetně DPH.</p></details>
+  <details><summary>Jak rychle se nemovitost v Ostravě prodá?</summary><p>Dobu prodeje slíbit nemůžeme. Slíbit můžeme postup: cenu podloženou prodeji z katastru a report každý pátek.</p></details>
+  <details><summary>Můžu prodat byt s hypotékou?</summary><p>Ano. Zástavní právo se obvykle vymaže po splacení úvěru z kupní ceny, často přes úschovu. Postup domluvíme s vaší bankou.</p></details>
+  <details><summary>Co když podepíšu výhradní smlouvu a budu chtít odejít?</summary><p>Smlouvu můžete vypovědět kdykoli bez sankce. Vzor dostanete ještě před podpisem.</p></details>
+  <details><summary>Působíte i mimo Ostravu?</summary><p>Hlavně v Ostravě. Havířov nebo Frýdek-Místek řešíme po domluvě.</p></details>
+ </div>
+</div></section>
+
+<section class="sec ct" id="kontakt" aria-labelledby="h-con"><div class="wrap">
+ <h2 id="h-con">Napište nebo zavolejte</h2>
+ <a class="phn dx num" href="tel:+420778033655">778 033 655</a>
+ <div class="g12">
+  <div class="l"><p><b>Ing. Simona Svobodová</b><br>po–pá 8–19 h · ozveme se do 24 hodin <span class="demo">DEMO</span></p></div>
+  <div class="r"><form id="f" novalidate>
+   <fieldset class="chips"><legend>Chci</legend><label><input type="radio" name="c" checked><span>Prodat</span></label><label><input type="radio" name="c"><span>Ocenit</span></label><label><input type="radio" name="c"><span>Koupit</span></label><label><input type="radio" name="c"><span>Pronajmout</span></label></fieldset>
+   <label class="fl">Jméno<input name="j" autocomplete="name" required></label>
+   <label class="fl">Telefon<input name="t" type="tel" autocomplete="tel" required></label>
+   <label class="fl">Zpráva (nepovinné)<textarea name="z" rows="2"></textarea></label>
+   <button class="btn btn--p" type="submit">Odeslat zprávu <svg class="arr"><use href="#arr"/></svg></button>
+   <p class="ok" id="ok" role="status">Ukázka: zpráva se nikam neodeslala.</p>
+  </form></div>
+ </div>
+</div></section>
+</main>
+
+<footer class="ft"><div class="wrap">
+ <div class="cols">
+  <div><a class="logo" href="#">SVOBODOVA<i aria-hidden="true"></i> GROUP</a><p>Nová realitní kancelář v Ostravě, kterou od 1. 2. 2027 vede Ing. Simona Svobodová.</p></div>
+  <div><h3>Kancelář</h3><ul><li><a href="#nabidka">Nabídka</a></li><li><a href="#oceneni">Ocenění zdarma</a></li><li><a href="#standard">Standard D1–D7</a></li></ul></div>
+  <div><h3>Kontakt</h3><ul><li><a href="tel:+420778033655">+420 778 033 655</a></li><li>simona@svobodovagroup.cz (připravujeme)</li></ul></div>
+  <div><h3>Právní údaje</h3><ul><li>IČO a sídlo doplníme</li><li>Ochrana osobních údajů</li><li>Cookies</li></ul></div>
+ </div>
+ <p class="lg">Náhled v23, směr C. Portrét a nabídky jsou zástupné, podmínky se štítkem DEMO potvrdí kancelář. Foto Ostrava: CsuklosTrolibusz, Palickap (CC BY-SA 4.0), Aktron (CC BY 3.0), Wikimedia Commons; interiéry Unsplash, ilustrační. Web: LE Artist.</p>
+</div></footer>
+<script>
+const mb=document.getElementById('mb'),nav=document.getElementById('nav');
+mb.onclick=()=>{const o=nav.classList.toggle('o');mb.setAttribute('aria-expanded',o)};
+nav.querySelectorAll('a').forEach(a=>a.onclick=()=>{nav.classList.remove('o');mb.setAttribute('aria-expanded',false)});
+document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('ok').style.display='block'};
+</script>
+</body>
+</html>
