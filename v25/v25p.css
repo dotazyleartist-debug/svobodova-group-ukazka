@@ -30,7 +30,7 @@ main .lead,.ag__p,.sell__d,.dn__hd p,.nb__hd p,.std__lead p,.sl__hd p,.ft__lead,
 main .ver,.ft .ver{border:0!important;background:none!important;padding:0!important;font:400 var(--fs-s)/1.5 var(--t)!important;letter-spacing:0!important;text-transform:none!important;color:var(--mute)!important;white-space:normal!important}
 main .ver::before,.ft .ver::before{content:"· "}
 .ft__dk .ver,.std__ru .ver,main .ver--l,main .ver--d{color:var(--wt2)!important}
-.hnote{margin-top:0;padding-top:14px;padding-bottom:28px;font:400 13px/1.5 var(--t);color:rgba(244,244,242,.46)}
+.hnote{margin-top:0;padding-top:14px;padding-bottom:28px;font:400 13px/1.5 var(--t);color:rgba(244,244,242,.62)}
 
 /* --- 3. Rámečky, stíny a krabice pryč ------------------------------------------------- */
 .ref{border:0!important;background:none!important;padding:0!important;min-height:0!important;height:auto!important;font:500 var(--fs-s)/1.3 var(--t)!important;color:var(--a)!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -82,7 +82,7 @@ main .ver::before,.ft .ver::before{content:"· "}
 .hero .lead b{font-weight:400!important;color:inherit!important}
 .hero .ctas{margin-top:36px}
 .hero .btn--o{color:#fff!important}
-.nows{background:rgba(14,15,15,.55)!important;color:#fff!important;border:0!important;border-top:1px solid rgba(255,255,255,.35)!important;box-shadow:none!important;border-radius:0!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nows{background:var(--ink)!important;color:#fff!important;border:0!important;border-top:1px solid rgba(255,255,255,.35)!important;box-shadow:none!important;border-radius:0!important}
 .nows *{color:inherit!important;border-color:rgba(255,255,255,.18)!important}
 .nows__hd{color:rgba(255,255,255,.6)!important}
 .nows__n b{font-weight:500!important}
