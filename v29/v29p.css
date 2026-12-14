@@ -6,7 +6,7 @@
 
 /* úvodní tmavý pás – full-bleed přes box-shadow */
 .pg__g, .by__hd { position: relative; background: var(--dk); box-shadow: 0 0 0 100vmax var(--dk); clip-path: inset(0 -100vmax); color: #fff; }
-.pg__g { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); align-items: start; padding-top: calc(84px + clamp(56px, 7vw, 104px)); padding-bottom: clamp(56px, 6vw, 96px); }
+.pg__g { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); align-items: start; padding-top: calc(clamp(56px, 7vw, 104px)); padding-bottom: clamp(56px, 6vw, 96px); }
 .pg__h { grid-column: 1 / -1; font-size: var(--h1); line-height: 1.02; letter-spacing: -.04em; font-weight: 800; max-width: 15ch; }
 .pg__h::before { content: "SVOBODOVA. GROUP · OSTRAVA"; display: block; font-size: 14px; font-weight: 600; letter-spacing: .2em; color: var(--acc-l); margin-bottom: 22px; line-height: 1.4; }
 .pg__h--l { font-size: var(--h2); max-width: none; }
@@ -39,7 +39,7 @@
 
 /* byt */
 .by { padding-bottom: clamp(48px, 6vw, 96px); }
-.by__hd { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); align-items: end; padding-top: calc(84px + clamp(40px, 5vw, 72px)); padding-bottom: clamp(40px, 5vw, 64px); }
+.by__hd { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); align-items: end; padding-top: calc(clamp(40px, 5vw, 72px)); padding-bottom: clamp(40px, 5vw, 64px); }
 .by__back { grid-column: 1 / -1; justify-self: start; margin-bottom: clamp(8px, 2vw, 16px); color: var(--acc-l) !important; }
 .by__h { grid-column: 1 / 9; font-size: var(--h1); line-height: 1.02; letter-spacing: -.04em; font-weight: 800; }
 .by__pr { grid-column: 9 / 13; display: grid; gap: 6px; justify-items: end; text-align: right; }
@@ -74,7 +74,7 @@
 .by__std dd a { color: var(--acc); }
 
 /* právní texty */
-.pg > .sec:first-child { padding-top: calc(84px + clamp(56px, 7vw, 96px)); background: var(--dk); color: #fff; }
+.pg > .sec:first-child { padding-top: calc(clamp(56px, 7vw, 96px)); background: var(--dk); color: #fff; }
 .pg > .sec:first-child .pg__h { color: #fff; }
 .pg > .sec:first-child .lgdoc { background: #fff; color: var(--ink); border-radius: var(--r-c); padding: clamp(24px, 3vw, 44px); }
 .pg > .sec:first-child .split__l > p, .pg > .sec:first-child .toc a { color: var(--on-dk-2); }
@@ -116,8 +116,8 @@
   .e4 b, .e4 span { grid-column: 1 / -1; }
 }
 @media (max-width: 760px) {
-  .pg__g { padding-top: calc(72px + 48px); }
-  .by__hd { padding-top: calc(72px + 40px); }
+  .pg__g { padding-top: calc(48px); }
+  .by__hd { padding-top: calc(40px); }
   .pg__ph img, .by__ph img { height: auto; aspect-ratio: 4 / 3; }
   .by__ph2 { display: block; }
   .by__ph2 .note { padding: 20px 0 0; }

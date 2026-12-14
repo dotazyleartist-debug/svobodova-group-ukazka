@@ -12,7 +12,7 @@ const CALC = cut(idx, '<form class="calc" data-calc', "</form>").replace('href="
 const FORM = cut(idx, '<form class="form" id="form"', "</form>");
 const ICONS = idx.split("\n").slice(18, 22).join("\n");
 const BASE = "/svobodova-group-ukazka/v29/";
-const FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap">';
+const FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,400..600&display=swap">';
 const strip = s => s.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/\s*<span class="ver[^"]*">[^<]*<\/span>/g, "");
 const T = s => strip(s).replace(/<[^>]+>/g, "").trim();
 const grab = (s, re, i = 1) => { const m = s.match(re); if (!m) throw new Error("nenalezeno " + re); return m[i]; };
@@ -32,7 +32,7 @@ function head(name, abspaths) {
   const can = one(/<link rel="canonical"[^>]*>/);
   let out = ["<!DOCTYPE html>", '<html lang="cs">', "<head>", '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
     one(/<title>[\s\S]*?<\/title>/), one(/<meta name="description"[^>]*>/), one(/<meta name="robots"[^>]*>/), can, og,
-    '<meta name="theme-color" content="#111614">', ICONS,
+    '<meta name="theme-color" content="#0C2A21">', ICONS,
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>', FONT,
     '<link rel="stylesheet" href="v29.css">', '<link rel="stylesheet" href="v29p.css">', ld, '<script>document.documentElement.classList.add("js")</script>', "</head>"].filter(Boolean).join("\n").replaceAll("/v25/", "/v29/");
   if (abspaths) out = abs(out);

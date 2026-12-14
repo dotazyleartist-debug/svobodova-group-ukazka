@@ -2,7 +2,7 @@
 (() => {
   const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const hd = $(".hd"); let y0 = 0;
-  const onS = () => { const y = scrollY; if (hd) { hd.classList.toggle("is-s", y > 8); hd.classList.toggle("is-h", y > 400 && y > y0 && !document.activeElement?.closest?.(".hd")); } y0 = y; };
+  const onS = () => { const y = scrollY; if (hd) { hd.classList.toggle("is-s", y > 8);  } y0 = y; };
   addEventListener("scroll", onS, { passive: true }); onS();
 
   const menu = $("#menu"), mb = $(".hd__menu");
@@ -51,11 +51,17 @@
     const ok = $(".form__ok", form); $$(":scope > :not(.form__ok)", form).forEach(n => n.hidden = true); ok.hidden = false; ok.focus();
   });
 
+  // hero: crossfade fotek (VT), tečky = tlačítka; klik zastaví automatiku; bez automatiky při omezeném pohybu
+  const sl = $$(".hero__sl"), dots = $$(".hero__dots button"); let si = 0, tm = null;
+  const show = i => { si = i; sl.forEach((x, j) => x.classList.toggle("is-on", j === i)); dots.forEach((d, j) => d.setAttribute("aria-pressed", j === i)); };
+  dots.forEach((d, i) => d.addEventListener("click", () => { clearInterval(tm); show(i); }));
+  if (sl.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) tm = setInterval(() => { if (!document.hidden) show((si + 1) % sl.length); }, 7000);
+
   $$("[data-print]").forEach(b => b.addEventListener("click", () => print()));
 
   // odhalení při scrollu (Markovy weby: Rabiec, DCM)
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const els = $$(".sec__hd, .split__l, .it, .steps li, .std__l li, .ctv__l li, .kdo__img, .kdo__t, .mail, .calc, .form, .nums__g > div, .cta__g > *, .band__t, .by__b");
+    const els = $$(".sec__hd, .split__l, .it, .steps li, .std__l li, .ctv__img, .ctv__p, .kdo__img, .kdo__t, .mail, .form, .tru li, .cta__g > *, .band__g, .by__b");
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
     els.forEach(el => { const i = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0; el.style.setProperty("--rd", Math.min(i, 4) * 0.07 + "s"); el.classList.add("rv"); io.observe(el); });
   }
