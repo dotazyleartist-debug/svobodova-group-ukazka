@@ -8,7 +8,7 @@ const HLAVICKA = cut(idx, "<!--HLAVICKA-->", "<!--/HLAVICKA-->").replace(/<!--\/
 const PATICKA = cut(idx, "<!--PATICKA-->", "<!--/PATICKA-->").replace(/<!--\/?PATICKA-->\n?/g, "");
 const ZL = cut(idx, '<section class="zl"', "</section>");
 const STD = cut(idx, '<section class="sec std"', "</section>").replace('href="#prodejni-denik"', 'href="index.html#prodejni-denik"');
-const CALC = cut(idx, '<form class="calc" data-calc', "</form>").replace('href="oceneni.html">Požádat', 'href="#form">Požádat');
+const CALC = cut(idx, '<form class="calc" data-calc', "</form>").replace('href="oceneni.html">Požádat o&nbsp;písemné ocenění', 'href="#form">Písemné ocenění');
 const FORM = cut(idx, '<form class="form" id="form"', "</form>");
 const ICONS = idx.split("\n").slice(18, 22).join("\n");
 const BASE = "/svobodova-group-ukazka/v32/";
@@ -58,7 +58,7 @@ function byt(name) {
   const [dny, proh, dot] = nums;
   const date = grab(m, /<h2 id="h-sp">Stav prodeje <small>([\s\S]*?)<\/small>/);
   const rep = T(grab(m, /<p class="sp__rep"><span>[\s\S]*?<\/span>([\s\S]*?)<\/p>/));
-  const gal = [...m.matchAll(/<button class="gal__i"[^>]*><img src="img\/(d-byt-\d)-960\.webp"[^>]*alt="([^"]*)"/g)].slice(0, 2).map(x => ({ id: x[1], alt: x[2] }));
+  const gal = [...m.matchAll(/<button class="gal__i"[^>]*><img src="img\/(d-byt-\d)-960\.webp"[^>]*alt="([^"]*)"/g)].slice(0, 3).map(x => ({ id: x[1], alt: x[2] }));
   const src = T(grab(m, /<p class="dt__src">([\s\S]*?)<\/p>/));
   const para = [...grab(m, /<h2 id="h-po">Popis<\/h2>([\s\S]*?)<\/section>/).matchAll(/<p>([\s\S]*?)<\/p>/g)].map(x => x[1]).filter(x => !/class="ver"/.test(x));
   const facts = [...m.matchAll(/<li><small>([^<]*)<\/small><b>([\s\S]*?)<\/b><\/li>/g)].map(x => [x[1], T(x[2])]).filter(x => ["Dispozice", "Užitná plocha", "Stav"].includes(x[0]));
@@ -80,7 +80,7 @@ function byt(name) {
     ${img(gal[0], "100vw", ' fetchpriority="high"')}
   </figure>
   <div class="w by__ph2">
-    <figure>${img(gal[1], "(max-width: 760px) 100vw, 42vw", ' loading="lazy"')}</figure>
+    ${gal.slice(1).map(g => `<figure>${img(g, "(max-width: 760px) 100vw, 50vw", ' loading="lazy"')}</figure>`).join("")}
     <p class="note">Ukázkový inzerát, nejde o&nbsp;skutečnou nabídku. ${src}</p>
   </div>
   <div class="w split by__sp">
@@ -135,7 +135,7 @@ function oceneni() {
 </figure>
 <section class="sec" id="cena" aria-labelledby="h-cena">
   <div class="w split">
-    <div class="split__l"><h2 id="h-cena">Kolik stojí vaše nemovitost?</h2><p>Orientační rozpětí z&nbsp;ukázkových dat. Přesnou cenu určíme po prohlídce, zdarma.</p></div>
+    <div class="split__l"><h2 id="h-cena">Orientační cena za minutu</h2><p>Orientační rozpětí z&nbsp;ukázkových dat. Přesnou cenu určíme po prohlídce, zdarma.</p></div>
     ${CALC}
   </div>
 </section>
@@ -230,13 +230,9 @@ function kontakt() {
   const main = `<section class="w pg__g" aria-labelledby="h1">
   <h1 id="h1" class="pg__h">Kontakt</h1>
   <p class="lead pg__l">${lead}</p>
+  <dl class="rows pg__r">${kt.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
   <a class="kon__tel pg__tel" href="tel:+420778033655">778 033 655</a>
-</section>
-<section class="sec" aria-labelledby="h-kt">
-  <div class="w split">
-    <div class="split__l"><h2 id="h-kt">Kontaktní údaje</h2><p class="note">Lhůty, otevírací doba a&nbsp;podmínky jsou ukázkové, potvrdí je kancelář.</p></div>
-    <dl class="rows rows--w">${kt.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
-  </div>
+  <p class="note pg__l pg__nt">Lhůty, otevírací doba a&nbsp;podmínky jsou ukázkové, potvrdí je kancelář.</p>
 </section>
 <section class="sec kon" id="kontakt" aria-labelledby="h-kon">
   <div class="w kon__g">

@@ -253,7 +253,7 @@ h1 .acc, h2 .acc { display: inline; }
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 var(--gap); border-top: 1px solid var(--line-2); }
 .steps li { position: relative; padding-top: 32px; }
 .steps li::before { content: ""; position: absolute; left: 0; top: -1px; width: 48px; height: 3px; background: var(--acc); }
-.steps__k { font-size: var(--t24); font-weight: 650; letter-spacing: -.025em; color: var(--acc); margin-bottom: 12px; line-height: 1.2; }
+.steps__k { font-size: var(--t24); font-weight: 650; letter-spacing: -.025em; color: var(--ink); margin-bottom: 12px; line-height: 1.2; }
 .steps h3 { font-size: var(--t20); margin-bottom: 10px; }
 .steps li > p:last-child { color: var(--ink-2); font-size: var(--t16); max-width: 34ch; }
 .steps a { color: var(--acc); font-weight: 600; white-space: nowrap; }
@@ -284,7 +284,7 @@ h1 .acc, h2 .acc { display: inline; }
 .lap__scr { background: #1A1C1B; border-radius: 18px 18px 6px 6px; padding: 14px 14px 18px; box-shadow: 0 0 0 1px #2B2E2D inset, var(--sh-p); }
 .lap__base { height: 16px; margin: 0 -7%; border-radius: 0 0 18px 18px; background: linear-gradient(180deg, #D7DAD8 0%, #B7BBB9 60%, #9EA3A0 100%); position: relative; box-shadow: 0 18px 30px -18px rgba(0,0,0,.5); }
 .lap__base::before { content: ""; position: absolute; left: 50%; top: 0; width: 16%; height: 6px; translate: -50% 0; border-radius: 0 0 8px 8px; background: #A8ADAA; }
-.mail { background: #fff; border-radius: 6px; padding: 18px 22px 22px; font-size: var(--t16); line-height: 1.5; height: clamp(360px, 32vw, 440px); overflow: hidden; position: relative; }
+.mail { background: #fff; border-radius: 6px; padding: 18px clamp(22px, 11vw, 150px) 22px 22px; font-size: var(--t16); line-height: 1.5; height: clamp(360px, 32vw, 440px); overflow: hidden; position: relative; }
 .mail::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 48px; background: linear-gradient(0deg, #fff, rgba(255,255,255,0)); }
 .mail__bar { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--ink-2); padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
 .mail__hd { display: grid; gap: 2px; }
@@ -380,6 +380,7 @@ div.std__ft { margin-top: var(--gap); border-radius: var(--r-c); padding: 32px; 
 .cta__tel { color: #fff; font-weight: 600; font-size: var(--t16); text-decoration: underline; text-decoration-color: var(--acc-l); text-underline-offset: 6px; text-decoration-thickness: 2px; padding: 12px 0; }
 
 /* FAQ – akordeon, tenké plus bez kroužku */
+@media (min-width: 961px) { .faq .split__l { position: sticky; top: 112px; align-self: start; } }
 .faq__l details { border-bottom: 1px solid var(--line); }
 .faq__l details:first-child { border-top: 1px solid var(--line-2); }
 .faq__l summary { list-style: none; cursor: pointer; padding: 24px 56px 24px 0; font-weight: 600; font-size: var(--t20); letter-spacing: -.015em; position: relative; }
