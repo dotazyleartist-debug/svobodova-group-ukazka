@@ -1,0 +1,94 @@
+/* SVOBODOVA. GROUP v24 = dotažená v22. Jen vrstva nad v21.css + v22.css; směr se nemění. */
+
+/* ---------- kolo 3: plovoucí telefon na desktopu překrýval text → na desktopu stačí hlavička (telefon je v ní stále) */
+@media (min-width:1025px){.dock{display:none!important}}
+/* mobil (z v23 B): lišta Zavolat / Zjistit cenu je vidět hned, ne až po odscrollování */
+@media (max-width:760px){
+  .dock{transform:none!important;visibility:visible!important}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+
+/* ---------- hero: perex = řádek z pátečního reportu */
+.rep{display:block;margin:30px 0 0;max-width:36ch;padding:2px 0 2px 20px;border-left:2px solid var(--a-l);color:#fff;text-decoration:none}
+.rep__k{display:flex;align-items:center;gap:8px;font:600 12px/1 var(--t);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.66)}
+.rep__d{display:inline-block;padding:3px 5px;border:1px solid rgba(255,255,255,.32);border-radius:3px;font:600 10px/1 var(--t);letter-spacing:.06em;color:rgba(255,255,255,.72);text-transform:none;vertical-align:2px}
+.rep q{display:block;margin:12px 0 0;font:500 clamp(19px,1.1vw + 4px,22px)/1.45 var(--t);quotes:"„" "“";text-wrap:pretty}
+.rep__go{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font:600 14px/1.3 var(--t);color:var(--a-l)}
+.rep__go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .25s var(--ease)}
+.rep:hover .rep__go svg,.rep:focus-visible .rep__go svg{transform:translateX(4px)}
+.hero .lead{margin-top:20px;font-size:17px;line-height:1.55;max-width:40ch;color:rgba(255,255,255,.72)}
+.hero .lead b{color:#fff;font-weight:600}
+.hph{display:none}
+.hero .proof{display:none}
+/* DEMO přímo u čísla v pásu */
+.pledges b{position:relative}
+.dm{display:inline-block;margin-left:8px;padding:3px 5px;border:1px solid rgba(244,244,242,.3);border-radius:3px;font:600 10px/1 var(--t);letter-spacing:.06em;color:var(--wt2);vertical-align:super}
+
+@media (max-width:1100px){
+  .hph{display:flex;flex-direction:column;gap:4px;margin:22px 0 0;color:#fff;text-decoration:none}
+  .hph__n{font:700 clamp(30px,7vw,40px)/1 var(--d);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .hph__s{font:500 14px/1.4 var(--t);color:rgba(255,255,255,.72)}
+}
+@media (max-width:760px){
+  .rep{margin-top:18px;padding-left:14px}
+  .rep q{font-size:17px}
+  .hero .lead{font-size:15px;margin-top:14px}
+  .hero .ctas .btn--o{display:none}
+}
+
+/* ---------- kontakt: kroky po zprávě (3 položky v mřížce pro 2 sloupce → text padal do 124px sloupce) */
+.nxt li{grid-template-columns:22px 104px minmax(0,1fr);align-items:start}
+.nxt li .pi{width:20px;height:20px;margin-top:2px;color:var(--a)}
+@media (max-width:560px){.nxt li{grid-template-columns:22px minmax(0,1fr)}.nxt li>span:last-child{grid-column:2}}
+
+/* ---------- mapa: levý sloupec mapa + fotka, bez sticky (prázdno pod mapou) */
+.nbm__lc{display:grid;gap:40px}
+.nbm__map{position:static}
+.nbm__ph{margin:0}
+.nbm__ph img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r)}
+.nbm__ph figcaption{margin-top:12px;font-size:15px;line-height:1.55;color:var(--mute);max-width:60ch}
+.nbm__ph b{color:var(--ink);font-weight:600}
+@media (max-width:900px){.nbm__ph{display:none}}
+
+/* ---------- otázky: levý sloupec se drží a nabízí telefon */
+.fq__side{align-self:start;position:sticky;top:110px}
+.fq__ask{margin-top:40px;padding-top:24px;border-top:1px solid var(--ln);max-width:34ch}
+.fq__ask p{margin:0;font-size:16px;color:var(--mute)}
+.fq__tel{display:inline-block;margin-top:10px;font:700 30px/1.1 var(--d);color:var(--ink);text-decoration:none;font-variant-numeric:tabular-nums}
+.fq__tel:hover{color:var(--a)}
+.fq__ask .lnk{display:flex;width:max-content;margin-top:8px;font:600 15px/1.4 var(--t);color:var(--a-d)}
+@media (max-width:900px){.fq__side{position:static}.fq__ask{display:none}}
+
+/* ---------- patička na úrovni zbytku webu */
+.ft__dk{padding-top:clamp(56px,7vw,104px)}
+.ft__big{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:32px 48px;padding-bottom:clamp(32px,4vw,56px);border-bottom:1px solid rgba(244,244,242,.16)}
+.ft__dk .ft__wm{margin:0;font:800 clamp(56px,10.4vw,168px)/.84 var(--d);letter-spacing:-.045em;color:#fff;white-space:nowrap}
+.ft__wm .dot{color:var(--a-l)}
+.ft__cta{display:grid;justify-items:start;gap:10px;padding-bottom:8px}
+.ft__dk .ft__cta p{margin:0;font-size:16px;color:var(--wt2)}
+.ft__dk .ft__tel{font:700 clamp(28px,2.6vw,40px)/1 var(--d);color:#fff;background:none;font-variant-numeric:tabular-nums}
+.ft__dk .ft__tel:hover{color:var(--a-l)}
+.ft__dk .ft__cta .btn{margin-top:8px;color:#fff;background:var(--a);padding:0 24px}
+.ft__dk .ft__cta .btn:hover{background:var(--a-d)}
+.ft__std{list-style:none;margin:0;padding:20px 0;display:flex;flex-wrap:wrap;gap:8px 28px;border-bottom:1px solid rgba(244,244,242,.16);font:500 14px/1.4 var(--t)}
+.ft__std a{color:var(--wt2)}
+.ft__cols{padding-top:48px}
+@media (max-width:900px){.ft__big{grid-template-columns:1fr}.ft__dk .ft__wm{font-size:clamp(48px,15vw,120px)}}
+@media (max-width:560px){.ft__std{gap:0 20px}.ft__std a{min-height:40px;display:inline-flex;align-items:center}}
+
+/* ---------- stavy najetí a fokusu (jednotně) */
+:where(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:4px}
+.hero :where(a,button):focus-visible,.ft__dk :where(a,button):focus-visible,.dock :focus-visible{outline-color:var(--a-l)}
+.btn{transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+.btn:active{transform:translateY(1px)}
+.lst__grid>li img{transition:transform .6s var(--ease)}
+.lst__grid>li:hover img{transform:scale(1.025)}
+.lst__grid>li>*:first-child{overflow:hidden}
+.fq__l summary{transition:color .2s var(--ease)}
+.fq__l summary:hover{color:var(--a-d)}
+
+/* ---------- jemný pohyb: sekce vyjedou o 16 px, jen s JS a bez prefers-reduced-motion */
+@media (prefers-reduced-motion:no-preference){
+  .js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .js .rv.is-in{opacity:1;transform:none}
+}
