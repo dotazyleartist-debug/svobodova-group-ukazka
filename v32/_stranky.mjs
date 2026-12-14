@@ -12,7 +12,7 @@ const CALC = cut(idx, '<form class="calc" data-calc', "</form>").replace('href="
 const FORM = cut(idx, '<form class="form" id="form"', "</form>");
 const ICONS = idx.split("\n").slice(18, 22).join("\n");
 const BASE = "/svobodova-group-ukazka/v32/";
-const FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,400..600&display=swap">';
+const FONT = '<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,400..600&display=swap" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,400..600&display=swap"></noscript>';
 const strip = s => s.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/\s*<span class="ver[^"]*">[^<]*<\/span>/g, "");
 const T = s => strip(s).replace(/<[^>]+>/g, "").trim();
 const grab = (s, re, i = 1) => { const m = s.match(re); if (!m) throw new Error("nenalezeno " + re); return m[i]; };
