@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C · Ocel a beton – SVOBODOVA. GROUP (skica v27)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--c:#DEDFDA;--c2:#CBCDC6;--ink:#121412;--steel:#4E5752;--g:#0B6E4F;--gl:#7FE0B4}
+*{box-sizing:border-box;margin:0}
+body{background:var(--c);color:var(--ink);font:400 18px/1.6 "Host Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1440px;margin:0 auto;padding:0 32px}
+.D{font-family:"Big Shoulders Display",Impact,sans-serif;text-transform:uppercase}
+header{border-bottom:3px solid var(--ink)}
+header .wrap{display:flex;align-items:center;gap:32px;height:76px}
+.wm{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:28px;letter-spacing:.04em;text-decoration:none}.wm b{color:var(--g)}
+nav{display:flex;gap:0;margin-left:auto;align-self:stretch}
+nav a{display:flex;align-items:center;padding:0 20px;border-left:1.5px solid var(--ink);text-decoration:none;font-weight:600;font-size:16px}
+.tel{display:flex;align-items:center;padding:0 22px;align-self:stretch;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;margin-right:-32px}
+.coord{display:flex;justify-content:space-between;font-size:15px;font-weight:600;color:var(--steel);padding:14px 0;border-bottom:1.5px solid var(--ink);gap:16px}
+h1{font-weight:900;font-size:clamp(64px,13.2vw,200px);line-height:.9;letter-spacing:-.01em;padding:56px 0 20px}
+h1 .g{color:var(--g)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+ h1 .l2{display:inline-block;animation:sl linear both;animation-timeline:view();animation-range:exit -40% exit 60%}
+ @keyframes sl{to{transform:translateX(-14%)}}
+ .ph img{animation:zm linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+ @keyframes zm{from{transform:scale(1.12) translateY(-3%)}to{transform:scale(1) translateY(3%)}}
+}}
+.hg{display:grid;grid-template-columns:5fr 7fr;border-top:3px solid var(--ink)}
+.hl{padding:32px 40px 40px 0;border-right:1.5px solid var(--ink);display:flex;flex-direction:column;gap:28px}
+.hl p.lead{max-width:480px}
+.btn{display:flex;justify-content:space-between;align-items:center;min-height:64px;padding:0 24px;background:var(--g);color:#fff;font-weight:700;font-size:18px;text-decoration:none}
+.btn:hover{background:var(--ink)}
+.btn.k{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn span{font-size:24px}
+.ph{position:relative;overflow:hidden;min-height:420px;background:#2A2F2C}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.92)}
+.ph::after{content:"";position:absolute;inset:0;background:var(--g);mix-blend-mode:multiply;opacity:.55}
+.ph .cap{position:absolute;z-index:2;left:0;bottom:0;background:var(--ink);color:#fff;font-size:14px;padding:8px 14px}
+.ph .tag{position:absolute;z-index:2;right:0;top:0;background:var(--c);padding:14px 18px;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.ph .tag b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:56px;line-height:.9;font-weight:900}
+.ph .tag small{font-size:14px;font-weight:600}
+.demo{font-size:15px;color:var(--steel);padding:14px 0;border-top:1.5px solid var(--ink);border-bottom:3px solid var(--ink)}
+/* deník */
+.sec{padding-top:110px;padding-bottom:120px}
+.sh{display:grid;grid-template-columns:5fr 7fr;gap:40px;align-items:end;margin-bottom:36px}
+.sh h2{font-weight:900;font-size:clamp(52px,7vw,112px);line-height:.85}
+.sh p{max-width:560px}
+.log{border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.lh{display:grid;grid-template-columns:140px 1fr 200px;gap:24px;padding:14px 0;border-bottom:1.5px solid var(--ink);font-size:15px;font-weight:700;color:var(--steel)}
+.r{display:grid;grid-template-columns:140px 1fr 200px;gap:24px;padding:22px 0;border-bottom:1.5px solid rgba(18,20,18,.35);align-items:baseline}
+.r:last-child{border-bottom:0}
+.r time{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:32px;line-height:1}
+.r h3{font-size:21px;font-weight:700;line-height:1.3}
+.r p{font-size:17px;color:#2E3531;margin-top:4px}
+.r .s{font-size:15px;font-weight:700;justify-self:start;padding:6px 12px;border:2px solid var(--ink)}
+.r .s.ok{background:var(--g);border-color:var(--g);color:#fff}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);border:3px solid var(--ink);border-top:0;background:var(--ink);color:#fff}
+.sum div{padding:22px 24px;border-right:1.5px solid #3B423E}
+.sum b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:64px;line-height:.9;font-weight:900;color:var(--gl)}
+.sum span{font-size:15px;color:#C9D1CC}
+@media (max-width:900px){
+ body{font-size:17px}.wrap{padding:0 16px} nav{display:none} header .wrap{height:64px}.tel{margin-left:auto;margin-right:-16px}
+ .wm{font-size:21px;white-space:nowrap}.tel{white-space:nowrap;padding:0 14px;font-size:15px}
+ .coord span:nth-child(n+2){display:none}
+ h1{font-size:64px;padding:36px 0 16px}
+ .hg{grid-template-columns:1fr}.hl{padding:24px 0 28px;border-right:0}
+ .ph{min-height:300px;margin:0 -16px}
+ .ph .tag b{font-size:44px}
+ .sec{padding-top:72px;padding-bottom:72px}.sh{grid-template-columns:1fr;gap:16px}
+ .lh{display:none}.r{grid-template-columns:1fr;gap:6px;padding:20px 0}.r .s{margin-top:8px}
+ .sum{grid-template-columns:1fr 1fr}.sum div:nth-child(2){border-right:0}.sum div:nth-child(-n+2){border-bottom:1.5px solid #3B423E}
+ .sum b{font-size:52px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="wm" href="#">SVOBODOVA<b>.</b> GROUP</a>
+ <nav><a href="#">Nabídka</a><a href="#">Ocenění</a><a href="#">Prodej</a><a href="#denik">Deník</a><a href="#">Kontakt</a></nav>
+ <a class="tel" href="tel:+420778033655">778 033 655</a>
+</div></header>
+<main>
+<section class="wrap" aria-label="Úvod">
+ <div class="coord"><span>Realitní kancelář · Ostrava · od 1. 2. 2027</span><span>Poruba · Zábřeh · Moravská Ostrava · Vítkovice</span><span>49°49′ s. š. · 18°17′ v. d.</span></div>
+ <h1 class="D"><span class="l1">Prodej bytů</span> <br><span class="l2">v <span class="g">Ostravě.</span></span></h1>
+ <div class="hg">
+  <div class="hl">
+   <p class="lead">Byty, domy a pozemky v Ostravě a okolí. Cenu počítáme z prodejů v katastru, ne od oka. Každý pátek dostanete provozní deník vašeho prodeje.</p>
+   <div><a class="btn" href="#">Zjistit cenu nemovitosti <span aria-hidden="true">→</span></a></div>
+   <div><a class="btn k" href="tel:+420778033655">Volat Simoně · 778 033 655 <span aria-hidden="true">→</span></a></div>
+  </div>
+  <figure class="ph">
+   <img src="../../v26/img/ostrava-vitkovice-1920-1200.webp" srcset="../../v26/img/ostrava-vitkovice-1920-800.webp 800w,../../v26/img/ostrava-vitkovice-1920-1200.webp 1200w" sizes="(max-width:900px) 100vw, 60vw" alt="Dolní Vítkovice a ostravské sídliště, vysoké pece v pozadí">
+   <div class="tag"><b>48 h</b><small>písemné ocenění od prohlídky</small></div>
+   <figcaption class="cap">Dolní Vítkovice · foto Oleksandr Dede, CC BY-SA 4.0</figcaption>
+  </figure>
+ </div>
+ <p class="demo">Náhled směru. Deník, čísla a podmínky jsou ukázkové (DEMO), kancelář je potvrdí před spuštěním.</p>
+</section>
+
+<section class="sec wrap" id="denik">
+ <div class="sh"><h2 class="D">Provozní <br>deník</h2><p>Každý pátek e-mailem: kdo se díval, kdo přišel na prohlídku a co řekl. Žádné „zájem je velký“. Takhle vypadá týden 3 bytu 3+1 v Porubě.</p></div>
+ <div class="log" role="table" aria-label="Ukázka týdne v prodejním deníku">
+  <div class="lh" role="row"><span role="columnheader">Den</span><span role="columnheader">Co se stalo</span><span role="columnheader">Stav</span></div>
+  <div class="r" role="row"><time role="cell">Po 22. 2.</time><div role="cell"><h3>Zájemce A., sám kupující</h3><p>Líbí se kuchyň i koupelna, ptal se na poplatky za správu.</p></div><span class="s" role="cell">Prohlídka</span></div>
+  <div class="r" role="row"><time role="cell">St 24. 2.</time><div role="cell"><h3>Zájemce B., pár s dítětem</h3><p>Líbí se balkon, váhá kvůli 5. patru. Doplníme do inzerátu, že dům má dva výtahy.</p></div><span class="s" role="cell">Prohlídka</span></div>
+  <div class="r" role="row"><time role="cell">Čt 25. 2.</time><div role="cell"><h3>Zájemce C., investor</h3><p>Chce srovnatelné prodeje v Porubě. Pošleme výpis z katastru.</p></div><span class="s" role="cell">Podklady</span></div>
+  <div class="r" role="row"><time role="cell">Pá 26. 2.</time><div role="cell"><h3>Doporučení: cenu ponechat</h3><p>Kuchyň působí na hlavní fotce tmavě, do pondělí ji vyměníme.</p></div><span class="s ok" role="cell">Report odeslán</span></div>
+ </div>
+ <div class="sum"><div><b>612</b><span>zobrazení inzerátu</span></div><div><b>9</b><span>dotazů</span></div><div><b>4</b><span>prohlídky</span></div><div><b>0</b><span>nabídek zatím</span></div></div>
+</section>
+</main>
+</body>
+</html>

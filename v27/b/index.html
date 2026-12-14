@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B · Zelené plochy – SVOBODOVA. GROUP (skica v27)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0B6E4F;--gd:#06402E;--lime:#C9F26C;--mint:#D9F1E5;--ink:#0A1F17;--w:#fff;--r:20px}
+*{box-sizing:border-box;margin:0}
+body{background:#F4F7F5;color:var(--ink);font:400 18px/1.6 "Host Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1400px;margin:0 auto;padding:0 24px}
+header .wrap{display:flex;align-items:center;gap:32px;height:84px}
+.wm{font-weight:800;letter-spacing:.02em;font-size:19px;text-decoration:none}.wm b{color:var(--g)}
+nav{display:flex;gap:28px;margin-left:auto;font-size:16px;font-weight:500}nav a{text-decoration:none}
+.tel{font-weight:700;text-decoration:none;font-size:16px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto auto;gap:12px}
+.f{border-radius:var(--r);overflow:hidden;position:relative}
+.f-h{grid-column:1/9;grid-row:1/3;background:var(--g);color:#fff;padding:56px 56px 48px;display:flex;flex-direction:column;justify-content:space-between;min-height:0;gap:40px}
+.f-h .k{font-size:16px;font-weight:600;color:var(--lime)}
+h1{font-size:clamp(46px,6.6vw,104px);line-height:.94;letter-spacing:-.045em;font-weight:800;margin-top:20px}
+h1 em{font-style:normal;color:var(--lime)}
+.f-h .lead{max-width:560px;color:#E6F4EE;margin-top:28px}
+.f-h .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;background:var(--lime);color:var(--ink);border:0;cursor:pointer;font-family:inherit}
+.btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.f-c{grid-column:9/13;background:var(--lime);padding:36px 32px}
+.f-c h2{font-size:32px;line-height:1.05;letter-spacing:-.03em;font-weight:800}
+.f-c p{font-size:16px;margin-top:8px}
+.f-c label{display:block;font-size:15px;font-weight:600;margin-top:16px}
+.f-c select{width:100%;height:52px;margin-top:6px;border-radius:12px;border:2px solid var(--ink);background:#fff;font:500 17px "Host Grotesk",sans-serif;padding:0 14px;color:var(--ink)}
+.f-c .res{margin-top:18px;display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:14px}
+.f-c .res b{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.f-c .res small{font-size:14px;font-weight:600}
+.f-p{grid-column:9/13;min-height:280px;background:var(--gd)}
+.f-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.f-p span{position:absolute;left:16px;bottom:14px;font-size:14px;color:#fff;background:rgba(10,31,23,.78);padding:4px 10px;border-radius:999px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.s{background:var(--ink);color:#fff;border-radius:var(--r);padding:28px 32px;display:flex;gap:20px;align-items:baseline}
+.s b{font-size:44px;font-weight:800;letter-spacing:-.03em;color:var(--lime);white-space:nowrap}
+.s span{font-size:17px;color:#D4E4DC;line-height:1.4}
+.demo{font-size:15px;color:#3F5249;margin:18px 4px 0}
+/* Standard */
+.sec{padding:120px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:40px}
+.sh h2{font-size:clamp(40px,5.4vw,84px);line-height:.95;letter-spacing:-.045em;font-weight:800}
+.sh h2 em{font-style:normal;color:var(--g)}
+.sh p{max-width:460px;color:#33463D}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.t{border-radius:var(--r);padding:28px 28px 26px;min-height:300px;display:flex;flex-direction:column}
+.t .n{font-size:96px;line-height:.8;font-weight:800;letter-spacing:-.06em}
+.t h3{font-size:24px;line-height:1.15;letter-spacing:-.02em;font-weight:700;margin-top:auto;padding-top:28px}
+.t p{font-size:16px;margin-top:8px;line-height:1.5}
+.t .v{margin-top:16px;font-size:15px;font-weight:700;border-top:1.5px solid currentColor;padding-top:10px}
+.t1{background:var(--g);color:#fff;grid-column:span 2}.t1 .n{color:var(--lime)}
+.t2{background:var(--lime)}
+.t3{background:#fff}
+.t4{background:var(--ink);color:#fff}.t4 .n{color:var(--lime)}
+.t5{background:var(--mint)}
+.t6{background:#fff}
+.t7{background:var(--g);color:#fff}.t7 .n{color:var(--lime)}
+.t1 p,.t4 p,.t7 p{color:#E1EEE8}
+@media (max-width:900px){
+ body{font-size:17px}.wrap{padding:0 12px} nav{display:none} header .wrap{height:68px;padding:0 8px}.tel{margin-left:auto;padding:10px 16px}
+ .bento{grid-template-columns:1fr}
+ .f-h,.f-c,.f-p{grid-column:1;grid-row:auto}
+ .f-h{padding:32px 24px 28px;min-height:auto}
+ h1{font-size:46px}
+ .f-h .row .btn{flex:1 1 100%;justify-content:center}
+ .f-p{min-height:220px;order:-1}
+ .strip{grid-template-columns:1fr}.s{padding:22px 24px}.s b{font-size:36px}
+ .sec{padding:72px 0}.sh{display:block;padding:0 8px}.sh p{margin-top:14px}
+ .tiles{grid-template-columns:1fr}.t1,.t4{grid-column:auto;grid-row:auto}.t{min-height:auto}.t .n{font-size:72px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="wm" href="#">SVOBODOVA<b>.</b> GROUP</a>
+ <nav><a href="#">Nabídka</a><a href="#">Ocenění</a><a href="#">Prodej</a><a href="#standard">Standard</a><a href="#">Kontakt</a></nav>
+ <a class="tel" href="tel:+420778033655">778 033 655</a>
+</div></header>
+<main>
+<div class="wrap">
+ <section class="bento" aria-label="Úvod">
+  <div class="f f-h">
+   <div>
+    <p class="k">Realitní kancelář v Ostravě · od 1. 2. 2027</p>
+    <h1>Prodej bytu v Ostravě. <em>Bez mlžení.</em></h1>
+    <p class="lead">Byty, domy a pozemky v Ostravě a okolí. Cenu počítáme z prodejů v katastru, smlouvu vypovíte kdykoli a každý pátek víte, jak prodej jde.</p>
+   </div>
+   <div class="row"><a class="btn" href="#">Zjistit cenu nemovitosti</a><a class="btn o" href="tel:+420778033655">Zavolat Simoně</a></div>
+  </div>
+  <form class="f f-c" onsubmit="return false" aria-label="Orientační cena">
+   <h2>Kolik stojí váš byt?</h2>
+   <p>Orientační rozpětí hned, písemné ocenění do 48 h od prohlídky.</p>
+   <label>Dispozice<select id="dp"><option value="2">2+kk / 2+1</option><option value="3" selected>3+kk / 3+1</option><option value="4">4+kk a větší</option></select></label>
+   <label>Čtvrť<select id="ct"><option value="56">Poruba</option><option value="52">Zábřeh</option><option value="61">Moravská Ostrava</option><option value="44">Hrabůvka</option></select></label>
+   <div class="res"><small>Orientačně · DEMO</small><b id="out">3,5–4,1 mil.</b></div>
+  </form>
+  <div class="f f-p"><img src="../../v26/img/ostrava-poruba-2000-800.webp" alt="Ostrava-Poruba, Hlavní třída odpoledne"><span>Poruba · foto Aktron, CC BY 3.0</span></div>
+ </section>
+ <div class="strip">
+  <div class="s"><b>0 Kč</b><span>za ocenění, bez povinnosti u nás prodávat</span></div>
+  <div class="s"><b>3 %</b><span>provize až po prodeji, z peněz z úschovy</span></div>
+  <div class="s"><b>Pátek</b><span>report o zájemcích a prohlídkách e-mailem</span></div>
+ </div>
+ <p class="demo">Náhled směru. Čísla, ceny a podmínky jsou ukázkové (DEMO), kancelář je potvrdí před spuštěním.</p>
+
+ <section class="sec" id="standard">
+  <div class="sh"><h2>Standard <br><em>SVOBODOVA.</em></h2><p>Sedm závazků, které dostanete písemně. Recenze zatím nemáme, tak u každého píšeme, kde si ho ověříte sami.</p></div>
+  <div class="tiles">
+   <article class="t t1"><span class="n">D1</span><h3>Firma, kterou najdete v ARES</h3><p>Zadejte naše IČO do rejstříku a uvidíte sídlo i předmět podnikání. IČO doplníme po založení firmy.</p><p class="v">Ověříte: ARES</p></article>
+   <article class="t t2"><span class="n">D2</span><h3>Makléř s oprávněním</h3><p>Odbornou způsobilost podle zákona č. 39/2020 Sb. ukážeme před podpisem.</p><p class="v">Ověříte: živnostenský rejstřík</p></article>
+   <article class="t t4"><span class="n">D3</span><h3>Pojištění odpovědnosti</h3><p>Kancelář je pojištěná pro případ chyby makléře. Pojistku vám ukážeme před podpisem.</p><p class="v">Ověříte: pojistná smlouva</p></article>
+   <article class="t t5"><span class="n">D4</span><h3>Peníze jen v úschově</h3><p>Kupní cenu drží advokát, notář nebo banka, nikdy kancelář.</p><p class="v">Ověříte: smlouva o úschově</p></article>
+   <article class="t t3"><span class="n">D5</span><h3>Cena podle skutečných prodejů</h3><p>Ocenění podložíme prodeji z katastru ve vaší čtvrti.</p><p class="v">Ověříte: katastr nemovitostí</p></article>
+   <article class="t t6"><span class="n">D6</span><h3>Výpověď bez sankce</h3><p>Vzor smlouvy dostanete předem a vypovědět ji můžete kdykoli.</p><p class="v">Ověříte: vzor smlouvy</p></article>
+   <article class="t t7"><span class="n">D7</span><h3>Report každý pátek</h3><p>Zájemci, prohlídky a co řekli. Jednou týdně, e-mailem.</p><p class="v">Ověříte: ukázka reportu</p></article>
+  </div>
+ </section>
+</div>
+</main>
+<script>
+const dp=document.getElementById("dp"),ct=document.getElementById("ct"),o=document.getElementById("out");
+function c(){const m={2:48,3:70,4:96}[dp.value]*+ct.value/1000;o.textContent=(m*.92).toFixed(1).replace(".",",")+"–"+(m*1.06).toFixed(1).replace(".",",")+" mil."}
+dp.onchange=ct.onchange=c;c();
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D · Osobně a měkce – SVOBODOVA. GROUP (skica v27)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#13201B;--mut:#4A5A53;--g:#0B6E4F;--mint:#E2F3EA;--sky:#E5EDFB;--lil:#EEE8FA;--sun:#FFF3C9;--r:32px}
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color:var(--ink);font:400 18px/1.6 "Host Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1380px;margin:0 auto;padding:0 28px}
+header .wrap{display:flex;align-items:center;gap:28px;height:88px}
+.wm{font-weight:700;letter-spacing:.03em;font-size:18px;text-decoration:none}.wm b{color:var(--g)}
+nav{display:flex;gap:6px;margin-left:auto;background:#F3F6F4;border-radius:999px;padding:6px}
+nav a{text-decoration:none;font-size:16px;font-weight:500;padding:8px 16px;border-radius:999px}
+nav a:hover{background:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;background:var(--g);color:#fff;font-weight:600;font-size:17px;text-decoration:none}
+.btn:hover{background:#095C42}
+.btn.s{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #C9D5CF}
+.hero{display:grid;grid-template-columns:7fr 5fr;gap:16px}
+.hc{background:var(--mint);border-radius:var(--r);padding:64px 64px 56px;display:flex;flex-direction:column;justify-content:space-between;min-height:660px}
+.hi{display:flex;align-items:center;gap:14px;font-size:16px;font-weight:600}
+.hi i{width:10px;height:10px;border-radius:50%;background:var(--g)}
+h1{font-size:clamp(44px,5.4vw,84px);line-height:1;letter-spacing:-.035em;font-weight:600;margin-top:28px}
+h1 em{font-style:normal;color:var(--g)}
+.lead{color:var(--mut);max-width:540px;margin-top:24px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.sign{display:flex;gap:32px;margin-top:40px;padding-top:28px;border-top:1.5px solid rgba(19,32,27,.12);font-size:16px}
+.sign b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em}
+.sign span{color:var(--mut)}
+.pc{position:relative;border-radius:var(--r);overflow:hidden;background:var(--lil);min-height:660px}
+.pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.note{position:absolute;left:20px;right:20px;bottom:20px;background:#fff;border-radius:24px;padding:20px 22px}
+.note p{font-size:17px;line-height:1.5}
+.note small{display:block;font-size:14px;color:var(--mut);margin-top:8px}
+.demo{font-size:15px;color:var(--mut);margin:18px 6px 0}
+/* kroky */
+.sec{padding:120px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:40px}
+.sh h2{font-size:clamp(38px,4.4vw,64px);line-height:1.02;letter-spacing:-.03em;font-weight:600;max-width:14ch}
+.sh p{color:var(--mut);max-width:440px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:k}
+.st{border-radius:var(--r);padding:32px 30px 30px;min-height:400px;display:flex;flex-direction:column}
+.st:nth-child(1){background:var(--mint)}.st:nth-child(2){background:var(--sky)}.st:nth-child(3){background:var(--lil)}.st:nth-child(4){background:var(--sun)}
+.st .w{align-self:flex-start;font-size:15px;font-weight:600;background:#fff;border-radius:999px;padding:6px 14px}
+.st .n{font-size:120px;line-height:.85;font-weight:600;letter-spacing:-.06em;margin-top:auto;color:rgba(19,32,27,.22)}
+.st h3{font-size:26px;line-height:1.15;letter-spacing:-.02em;font-weight:600;margin-top:8px}
+.st p{font-size:17px;color:#33433C;margin-top:10px}
+.quote{margin-top:16px;background:var(--ink);color:#fff;border-radius:var(--r);padding:40px 48px;display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center}
+.quote img{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:50% 15%}
+.quote p{font-size:24px;line-height:1.35;letter-spacing:-.01em}
+.quote small{display:block;font-size:15px;color:#B9C8C1;margin-top:8px}
+.quote .btn{background:#fff;color:var(--ink)}
+@media (max-width:900px){
+ body{font-size:17px}.wrap{padding:0 12px} nav{display:none} header .wrap{height:68px;padding:0 8px}
+ header .btn{margin-left:auto;min-height:44px;padding:0 18px;font-size:16px}
+ .hero{grid-template-columns:1fr}
+ .pc{min-height:420px;order:-1}
+ .hc{padding:32px 24px 28px;min-height:auto}
+ h1{font-size:42px;margin-top:18px}
+ .acts .btn{flex:1 1 100%;justify-content:center}
+ .sign{gap:20px}.sign b{font-size:20px}
+ .sec{padding:72px 0}.sh{display:block;padding:0 8px}.sh p{margin-top:12px}
+ .steps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin:0 -12px;padding-left:12px;padding-right:12px;scroll-padding:12px}
+ .st{scroll-snap-align:start;min-height:360px}
+ .quote{grid-template-columns:1fr;padding:28px 24px;gap:18px}.quote p{font-size:21px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="wm" href="#">SVOBODOVA<b>.</b> GROUP</a>
+ <nav><a href="#">Nabídka</a><a href="#">Ocenění</a><a href="#postup">Jak prodávám</a><a href="#">O mně</a><a href="#">Kontakt</a></nav>
+ <a class="btn" href="tel:+420778033655">778 033 655</a>
+</div></header>
+<main>
+<div class="wrap">
+ <section class="hero" aria-label="Úvod">
+  <div class="hc">
+   <div>
+    <p class="hi"><i aria-hidden="true"></i>Realitní kancelář v Ostravě · od 1. 2. 2027</p>
+    <h1>Váš byt v Ostravě prodám <em>osobně.</em> Od ocenění po klíče.</h1>
+    <p class="lead">Jsem Simona Svobodová. Prodávám, oceňuji a hledám byty, domy a pozemky v Ostravě a okolí. Celý prodej vedu sama a za kancelář ručím vlastním jménem.</p>
+    <div class="acts"><a class="btn" href="#">Zjistit cenu nemovitosti</a><a class="btn s" href="#postup">Jak prodávám</a></div>
+   </div>
+   <div class="sign"><div><b>1 člověk</b><span>od prvního hovoru po předání</span></div><div><b>Pátek</b><span>report o vašem prodeji</span></div><div><b>0 Kč</b><span>ocenění</span></div></div>
+  </div>
+  <figure class="pc">
+   <img src="../../v26/img/portret-c-720.webp" alt="Zástupný portrét makléřky (ilustrační, nejde o Simonu)">
+   <figcaption class="note"><p>„Prodej je pro většinu lidí největší obchod v životě. Chci, abyste o něm věděli všechno.“</p><small>Ing. Simona Svobodová · zástupný portrét a citát (DEMO)</small></figcaption>
+  </figure>
+ </section>
+ <p class="demo">Náhled směru. Portrét, citát a podmínky jsou ukázkové (DEMO), kancelář je potvrdí před spuštěním.</p>
+
+ <section class="sec" id="postup">
+  <div class="sh"><h2>Jak spolu prodáme váš byt</h2><p>Čtyři kroky, u každého víte kdy a co dostanete. Každý krok stojí na písemném závazku.</p></div>
+  <div class="steps">
+   <article class="st"><span class="w">do 48 h od prohlídky</span><span class="n" aria-hidden="true">1</span><h3>Cena z prodejů</h3><p>Cenu stanovím podle prodejů z katastru ve vaší čtvrti, ne odhadem od oka.</p></article>
+   <article class="st"><span class="w">před podpisem</span><span class="n" aria-hidden="true">2</span><h3>Smlouva bez pasti</h3><p>Vzor dostanete předem a vypovědět ji můžete kdykoli bez sankce.</p></article>
+   <article class="st"><span class="w">každý pátek</span><span class="n" aria-hidden="true">3</span><h3>Report o zájemcích</h3><p>Kolik bylo zájemců a prohlídek a co přesně říkali.</p></article>
+   <article class="st"><span class="w">při prodeji</span><span class="n" aria-hidden="true">4</span><h3>Peníze v úschově</h3><p>Kupní cenu drží advokát, notář nebo banka, nikdy kancelář.</p></article>
+  </div>
+  <div class="quote"><img src="../../v26/img/portret-c-480.webp" alt=""><p>Nevíte, kolik váš byt stojí? Zavolejte, za 10 minut vám řeknu orientační rozpětí.<small>Simona Svobodová · DEMO</small></p><a class="btn" href="tel:+420778033655">778 033 655</a></div>
+ </section>
+</div>
+</main>
+</body>
+</html>
