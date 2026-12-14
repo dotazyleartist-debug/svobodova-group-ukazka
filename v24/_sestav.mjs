@@ -67,9 +67,9 @@ head = head.replace('aria-label="Zavolat Simoně: 778 033 655"', 'aria-label="Za
 head = must(head, `<p class="eb">Jedna makléřka. Jeden telefon.</p>
         <h1><span>Simona</span>`, `<h1><span class="eb">Realitní kancelář v&nbsp;Ostravě</span><span>Simona</span>`);
 // v24: perex = řádek z pátečního reportu (Prodejní deník vidět do 5 s), pod ním služba + město (SEO); na mobilu telefon (z v23 B)
-head = must(head, /<p class="lead">[\s\S]*?<\/p>/, `<a class="rep" href="#prodejni-denik"><span class="rep__k">Z&nbsp;pátečního reportu prodávajícímu <span class="rep__d">DEMO</span></span><q>Dva zájemci chtějí druhou prohlídku. Ve středu je provedu znovu a&nbsp;v&nbsp;pátek vám napíšu, co řekli.</q><span class="rep__go">Takový report dostanete každý pátek ${arrow}</span></a>
+head = must(head, /<p class="lead">[\s\S]*?<\/p>/, `<a class="hrep" href="#prodejni-denik"><span class="hrep__k">Z&nbsp;pátečního reportu prodávajícímu <span class="hrep__d">DEMO</span></span><q>Dva zájemci chtějí druhou prohlídku. Ve středu je provedu znovu a&nbsp;v&nbsp;pátek vám napíšu, co řekli.</q><span class="hrep__go">Takový report dostanete každý pátek ${arrow}</span></a>
         <p class="lead">Prodej, ocenění, nákup a&nbsp;pronájem nemovitostí v&nbsp;Ostravě a&nbsp;okolí. <b>Za kancelář osobně odpovídá zakladatelka a&nbsp;majitelka.</b></p>
-        <a class="hph" href="tel:+420778033655"><span class="hph__n">778&nbsp;033&nbsp;655</span><span class="hph__s">Telefon zvedá Simona, po–pá 8–19&nbsp;h <span class="rep__d">DEMO</span></span></a>`);
+        <a class="hph" href="tel:+420778033655"><span class="hph__n">778&nbsp;033&nbsp;655</span><span class="hph__s">Telefon zvedá Simona, po–pá 8–19&nbsp;h <span class="hrep__d">DEMO</span></span></a>`);
 head = must(head, `Chci prodat byt ${arrow}`, `Chci prodat nemovitost ${arrow}`);
 head = must(head, ">Kolik má můj byt cenu?<", ">Zjistit cenu<");
 head = must(head, /<ul class="checks">[\s\S]*?<\/ul>/, `<ul class="checks">
