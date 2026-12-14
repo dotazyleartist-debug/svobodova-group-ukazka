@@ -32,7 +32,7 @@ function head(name, abspaths) {
   const can = one(/<link rel="canonical"[^>]*>/);
   let out = ["<!DOCTYPE html>", '<html lang="cs">', "<head>", '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
     one(/<title>[\s\S]*?<\/title>/), one(/<meta name="description"[^>]*>/), one(/<meta name="robots"[^>]*>/), can, og,
-    '<meta name="theme-color" content="#0C2A21">', ICONS,
+    '<meta name="theme-color" content="#0E0E0E">', ICONS,
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>', FONT,
     '<link rel="stylesheet" href="v29.css">', '<link rel="stylesheet" href="v29p.css">', ld, '<script>document.documentElement.classList.add("js")</script>', "</head>"].filter(Boolean).join("\n").replaceAll("/v25/", "/v29/");
   if (abspaths) out = abs(out);

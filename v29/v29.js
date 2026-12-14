@@ -66,3 +66,5 @@
     els.forEach(el => { const i = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0; el.style.setProperty("--rd", Math.min(i, 4) * 0.07 + "s"); el.classList.add("rv"); io.observe(el); });
   }
 })();
+// aktivní položka navigace
+(() => { const f = location.pathname.split("/").pop() || "index.html"; document.querySelectorAll(".hd__nav a").forEach(a => { if (a.getAttribute("href") === f) a.setAttribute("aria-current", "page"); }); })();

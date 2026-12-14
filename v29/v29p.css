@@ -19,7 +19,7 @@
 .pg__g .rows dd a, .pg__g a:not(.btn) { color: #fff; }
 .pg__g .note { color: rgba(255,255,255,.62); }
 .pg__tel, .pg__g .kon__tel { grid-column: 1 / -1; margin-top: clamp(24px, 3vw, 40px); justify-self: start; color: var(--acc-l) !important; }
-.pg__g .btn { background: var(--acc-l); color: #06281C; box-shadow: none; }
+.pg__g .btn { background: var(--acc-l); color: #0E0E0E; box-shadow: none; }
 .pg__ph { margin-top: clamp(40px, 5vw, 72px); }
 .pg__ph img { width: 100%; height: min(56vh, 600px); object-fit: cover; border-radius: var(--r-c); }
 .pg__ph figcaption { padding-top: 10px; font-size: var(--xs); color: var(--ink-2); }
