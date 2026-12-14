@@ -242,9 +242,7 @@ h1 .acc { display: block; }
 .band__g { display: grid; grid-template-columns: 1fr 1fr; border-radius: var(--r-p); overflow: hidden; background: var(--dk); color: #fff; min-height: 460px; }
 .band__t { padding: clamp(32px, 4.4vw, 64px); display: grid; justify-items: start; align-content: center; }
 .band__t h2 { font-size: var(--h2); max-width: 18ch; }
-.band__t > p:not(.eb):not(.chip) { margin-top: 18px; max-width: 44ch; color: var(--on-dk-2); }
-.chip { margin: 24px 0 28px; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px; border-radius: 99px; border: 1px solid var(--dk-line); background: var(--dk-2); color: var(--acc-l); font-size: var(--s); font-weight: 600; }
-.chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--acc-l); }
+.band__t > p:not(.eb) { margin-top: 18px; max-width: 44ch; color: var(--on-dk-2); }
 .band__img { position: relative; min-height: 320px; }
 .band__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .band__cr { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 14px; font-size: var(--xs); color: #fff; background: linear-gradient(0deg, rgba(var(--dk-rgb),.75), rgba(var(--dk-rgb),0)); }
