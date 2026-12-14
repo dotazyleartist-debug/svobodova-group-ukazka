@@ -621,3 +621,66 @@ h2 .acc, .sec--d h2 .acc, .band h2 .acc { color: inherit; }
 .prov__r .cols3 { grid-template-columns: 1fr 1fr; }
 .prov__r .cols3 > div:first-child ul { columns: 1; }
 @media (max-width: 560px) { .prov__r .cols3 { grid-template-columns: 1fr; } }
+
+/* ===== v30 kolo 3 – kalkulačka v úvodu odlišená od fotky ===== */
+.hero__dots { display: none; }
+.hero__sl img { filter: saturate(.72) contrast(1.02) brightness(.96); }
+.calc__note { font-size: var(--xs); color: var(--on-dk-2); }
+/* světlý panel přes hranu hero (varianta A z render-v30/kalkulacka-varianty.jpg) */
+.pan .calc { background: #fff; color: var(--ink); border: 1px solid var(--line); box-shadow: 0 2px 4px rgba(var(--dk-rgb),.06), 0 34px 70px -30px rgba(var(--dk-rgb),.5); gap: 22px; padding: clamp(24px, 2.6vw, 40px) clamp(22px, 3vw, 44px) clamp(20px, 2vw, 28px); }
+.pan .calc :focus-visible { outline-color: var(--acc); }
+.pan .calc__t { color: var(--ink); }
+.pan .calc__s { color: var(--ink-2); }
+.pan .fld > span { color: var(--ink-2); font-weight: 600; }
+.pan .fld select, .pan .fld input { background-color: var(--bg-2); border: 1px solid var(--line); }
+.pan .fld select:hover, .pan .fld input:hover, .pan .fld select:focus, .pan .fld input:focus { border-color: var(--acc); background-color: #fff; }
+.pan .calc__row { background: var(--dk); color: #fff; padding: 12px 12px 12px 30px; }
+.pan .calc__k, .pan .calc__m, .pan .calc__dum { color: var(--on-dk-2); }
+.pan .calc__v { color: #fff; font-size: clamp(28px, 2.7vw, 40px); }
+.pan .calc .btn { background: var(--acc-l); color: var(--on-acc-l); }
+.pan .calc .btn:hover { background: var(--acc-lh); }
+.pan .calc__ft { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 32px; color: var(--ink-2); padding-top: 18px; border-top: 1px solid var(--line); }
+.pan .calc__ft div { display: grid; gap: 2px; align-content: start; }
+.pan .calc__ft dt { color: var(--ink); font-weight: 700; font-size: var(--b); }
+.pan .calc__note { color: var(--ink-2); }
+.pan + .sec, .nab { padding-top: clamp(72px, 6.5vw, 104px); }
+@media (max-width: 760px) {
+  .pan .calc__ft { grid-template-columns: 1fr; gap: 10px; }
+  .pan .calc__ft div { grid-template-columns: 4.2em 1fr; gap: 12px; }
+  .pan .calc__row { border-radius: var(--r-c); padding: 18px; }
+  .pan .calc__row .btn { width: 100%; }
+}
+@media (max-width: 760px) {
+  .pan .calc { padding: 22px 18px 18px; }
+  .pan .calc__row { padding: 16px; }
+  .pan .calc__row .btn { padding: 0 16px; gap: 8px; }
+}
+
+/* ===== v30 kolo 3 – opravy design-eye kola 2 ===== */
+/* odstavec pod nadpisem, ne v pravém sloupci */
+.sec__hd .sec__p { margin-top: 16px; max-width: 52ch; }
+.std__hd { display: block; }
+.std__hd .lead { margin-top: 16px; max-width: 52ch; }
+/* Standard na úvodu jen jedním řádkem názvů, celý na O kanceláři */
+.std__s { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.std__s li { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 18px 8px 10px; border: 1px solid var(--line); border-radius: var(--r); font-weight: 600; font-size: var(--s); background: #fff; }
+.std__s .std__c { display: inline-grid; place-items: center; min-width: 36px; height: 30px; padding: 0 8px; border-radius: var(--r); background: var(--bg-2); color: var(--acc); font-size: var(--xs); font-weight: 700; }
+.std__more { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 24px; }
+/* mobilní lišta: aktivní jen položka aktuální stránky */
+@media (max-width: 760px) {
+  .tab__c { color: var(--ink-2) !important; font-weight: 500 !important; }
+  .tab a[aria-current] { color: var(--acc) !important; font-weight: 650 !important; }
+}
+/* dotykové cíle ≥ 44 px */
+.hero__tel a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
+.hd .wm, .ft .wm { display: inline-flex; align-items: center; min-height: 44px; }
+.by__std a, .rows dd a { display: inline-flex; align-items: center; min-height: 44px; }
+/* design-eye kolo 3: logo v inline-flex ztrácí mezeru, Standard méně prázdna, mobil: cena v první obrazovce */
+.hd .wm .wm__g, .ft .wm .wm__g { margin-left: .3em; }
+.std__s li { font-size: 15px; padding: 10px 18px 10px 10px; }
+.sec.std { padding-block: clamp(64px, 6.5vw, 96px); }
+@media (max-width: 480px) {
+  .hero h1 { font-size: 34px; }
+  .hero .lead { font-size: var(--s); margin-top: 12px; }
+  .hero { padding-top: 32px; }
+}

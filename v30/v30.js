@@ -57,6 +57,10 @@
   dots.forEach((d, i) => d.addEventListener("click", () => { clearInterval(tm); show(i); }));
   if (sl.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) tm = setInterval(() => { if (!document.hidden) show((si + 1) % sl.length); }, 7000);
 
+  // mobilní lišta: aria-current jen u položky aktuální stránky
+  { const f = location.pathname.split("/").pop() || "index.html", m = { "index.html": "./", "oceneni.html": "./#cena", "kontakt.html": "kontakt.html" };
+    $$(".tab a").forEach(a => { if (a.getAttribute("href") === m[f]) a.setAttribute("aria-current", "page"); }); }
+
   $$("[data-print]").forEach(b => b.addEventListener("click", () => print()));
 
   // odhalení při scrollu (Markovy weby: Rabiec, DCM)
