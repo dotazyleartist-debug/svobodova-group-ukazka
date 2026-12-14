@@ -8,7 +8,7 @@ const HLAVICKA = cut(idx, "<!--HLAVICKA-->", "<!--/HLAVICKA-->").replace(/<!--\/
 const PATICKA = cut(idx, "<!--PATICKA-->", "<!--/PATICKA-->").replace(/<!--\/?PATICKA-->\n?/g, "");
 const ZL = cut(idx, '<section class="zl"', "</section>");
 const STD = cut(idx, '<section class="sec std"', "</section>").replace('href="#prodejni-denik"', 'href="index.html#prodejni-denik"');
-const CALC = cut(idx, '<form class="calc" data-calc', "</form>").replace('href="oceneni.html">Požádat', 'href="#form">Požádat');
+const CALC = cut(idx, '<form class="calc" data-calc', "</form>").replace('href="oceneni.html">Požádat', 'href="#form">Požádat').replace('href="#doklady"', 'href="o-kancelari.html#doklady"');
 const FORM = cut(idx, '<form class="form" id="form"', "</form>");
 const ICONS = idx.split("\n").slice(18, 22).join("\n");
 const BASE = "/svobodova-group-ukazka/v30/";
@@ -76,13 +76,11 @@ function byt(name) {
     <h1 id="h1" class="by__h">${h1}</h1>
     <div class="by__pr"><p class="by__pc">${price}</p><p class="by__loc">${loc}</p></div>
   </div>
-  <figure class="by__ph">
-    ${img(gal[0], "100vw", ' fetchpriority="high"')}
+  <figure class="w by__gal">
+    <div class="by__g1">${img(gal[0], "(max-width: 760px) 100vw, 64vw", ' fetchpriority="high"')}</div>
+    <div class="by__g2">${img(gal[1], "(max-width: 760px) 100vw, 32vw", ' loading="lazy"')}</div>
+    <figcaption class="note">Ukázkový inzerát, nejde o&nbsp;skutečnou nabídku. ${src}</figcaption>
   </figure>
-  <div class="w by__ph2">
-    <figure>${img(gal[1], "(max-width: 760px) 100vw, 42vw", ' loading="lazy"')}</figure>
-    <p class="note">Ukázkový inzerát, nejde o&nbsp;skutečnou nabídku. ${src}</p>
-  </div>
   <div class="w split by__sp">
     <div class="split__l by__s">
       <p class="by__sp1">${price}</p>
@@ -124,20 +122,17 @@ function oceneni() {
   const cmp = [...grab(s, /<tbody>([\s\S]*?)<\/tbody>/).matchAll(/<tr><td>([\s\S]*?)<\/td><td>([\s\S]*?)<\/td><td>([\s\S]*?)<\/td><\/tr>/g)].map(x => [x[1], x[2], x[3]]);
   const legal = T(grab(s, /<p class="legal-mini">([\s\S]*?)<\/p>/));
   const get = [...grab(s, /<ul class="val__get"[^>]*>([\s\S]*?)<\/ul>/).matchAll(/<li><b>([\s\S]*?)<\/b><span>([\s\S]*?)<\/span><\/li>/g)].map(x => [x[1], T(x[2])]);
-  const main = `<section class="w pg__g" aria-labelledby="h1">
+  const main = `<section class="w pg__g pg__g--oc" aria-labelledby="h1">
   <h1 id="h1" class="pg__h">${T(grab(s, /<h1[^>]*>([\s\S]*?)<\/h1>/))}</h1>
   <p class="lead pg__l">Orientační cenu uvidíte hned, písemné ocenění dostanete do&nbsp;48&nbsp;h od prohlídky a&nbsp;nic vás nezavazuje.</p>
-  <dl class="rows pg__r">${get.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+  <div class="pg__calc oc" id="cena">
+    ${CALC.replace(/<p class="calc__s">[^<]*<\/p>/, '<p class="calc__s">Ukázková data · přesnou cenu určíme po prohlídce, zdarma</p>')}
+  </div>
 </section>
 <figure class="pg__ph">
   <img src="img/ostrava-vily-1300-1300.webp" srcset="img/ostrava-vily-1300-800.webp 800w, img/ostrava-vily-1300-1200.webp 1200w, img/ostrava-vily-1300-1300.webp 1300w" sizes="100vw" width="1300" height="900" alt="Vilová čtvrť na svahu nad Ostravou na podzim, výhled z věže Nové radnice" fetchpriority="high">
   <figcaption class="w">Ostrava, výhled z&nbsp;Nové radnice · foto Palickap, CC BY-SA 4.0</figcaption>
 </figure>
-<section class="sec oc" id="cena" aria-labelledby="h-calc">
-  <div class="w">
-    ${CALC.replace(/<p class="calc__s">[^<]*<\/p>/, '<p class="calc__s">Ukázková data · přesnou cenu určíme po prohlídce, zdarma</p>')}
-  </div>
-</section>
 <section class="sec" aria-labelledby="h-rep">
   <div class="w split">
     <div class="split__l">
@@ -182,16 +177,16 @@ function okancelari() {
   const para = grab(s, /<p class="ag__p">([\s\S]*?)<\/p>/).replace(/\s*<span class="ver">[^<]*<\/span>/, "");
   const quote = grab(s, /<p class="ag__q">([\s\S]*?)<\/p>/);
   const cta = [grab(s, /<div class="cta"[^>]*>\s*<div><h2>([\s\S]*?)<\/h2>/), grab(s, /<div class="cta"[^>]*>\s*<div><h2>[\s\S]*?<\/h2><p>([\s\S]*?)<\/p>/)];
-  const main = `<section class="w pg__g" aria-labelledby="h1">
-  <h1 id="h1" class="pg__h">Kancelář, za kterou ručí majitelka<span class="wm__dot">.</span></h1>
+  const main = `<section class="w pg__g pg__g--ok" aria-labelledby="h1">
+  <h1 id="h1" class="pg__h">Kancelář, za kterou ručí majitelka</h1>
   <p class="lead pg__l">${lead}</p>
-  <dl class="rows pg__r">${sd.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+  <figure class="pg__por">
+    <img src="img/portret-who-720.webp" srcset="img/portret-who-480.webp 480w, img/portret-who-720.webp 720w" sizes="(max-width: 960px) 100vw, 36vw" width="720" height="900" alt="Zástupná fotka. Na tomto místě bude portrét Simony Svobodové, zakladatelky kanceláře" fetchpriority="high">
+  </figure>
 </section>
 <section class="sec kdo" id="o-nas" aria-labelledby="h-kdo">
   <div class="w kdo__g">
-    <figure class="kdo__img">
-      <img src="img/portret-who-720.webp" srcset="img/portret-who-480.webp 480w, img/portret-who-720.webp 720w" sizes="(max-width: 760px) 100vw, 46vw" width="720" height="900" alt="Zástupná fotka. Na tomto místě bude portrét Simony Svobodové, zakladatelky kanceláře" fetchpriority="high">
-    </figure>
+    <dl class="rows kdo__sd">${sd.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
     <div class="kdo__t">
       <h2 id="h-kdo" class="vh">Kdo za kanceláří stojí</h2>
       <blockquote class="quote"><p>${quote}</p></blockquote>

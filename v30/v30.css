@@ -570,3 +570,54 @@ h2 { letter-spacing: -.035em; line-height: 1.04; }
 .band__g { grid-template-columns: 1.15fr 1fr; }
 .band__t h2 { max-width: 16ch; }
 @media (max-width: 860px) { .band__g { grid-template-columns: 1fr; } }
+
+/* ===== v30 kolo 2 – opravy podle design-eye (kolo 1) ===== */
+/* 1 jednobarevné nadpisy: druhý řádek zůstává na novém řádku, ale v barvě textu; zelená jen v hero H1 a CTA pásu */
+h2 .acc, .sec--d h2 .acc, .band h2 .acc { color: inherit; }
+.cta h2 .acc { color: var(--acc-l); }
+/* 2 žádné verzálky: štítky, navigace, tlačítka, popisky polí – větné písmo, bez prostrkání */
+.eb, .hd__nav a, .btn, .tl, .menu__x, .fld > span, .calc__k, .filt button, .it__tag, .stav p b, .steps__k, .cols3 h3, .cols3 h4, .mail h3, .std__c, .std__v, .facts dt, .ctv__k, .cta__tel, .seg legend, .f > span { text-transform: none; letter-spacing: 0; }
+.eb { font-size: var(--s); font-weight: 600; margin-bottom: 14px; }
+.hd__nav a { font-size: var(--s); font-weight: 500; }
+.btn { font-size: var(--s); font-weight: 600; }
+.tl { font-size: var(--s); }
+.fld > span, .calc__k { font-size: var(--xs); font-weight: 500; }
+.cols3 h3, .mail h3 { font-size: var(--b); font-weight: 650; color: var(--ink); }
+.ctv__k { font-size: var(--s); }
+.std__c { font-size: var(--s); font-weight: 700; }
+.std__v { font-weight: 500; font-size: var(--s); }
+.facts dt { font-size: var(--xs); }
+/* 4 tlačítka na tmavé: bílá plocha, text v tónu jedle */
+.sec--d .btn, .hero .btn, .cta .btn, .ft .btn, .menu .btn, .band .btn, .calc .btn, .ctv__p .btn, .pg__g .btn { background: #fff; color: var(--dk); }
+.sec--d .btn:hover, .hero .btn:hover, .cta .btn:hover, .ft .btn:hover, .menu .btn:hover, .band .btn:hover, .calc .btn:hover, .ctv__p .btn:hover, .pg__g .btn:hover { background: var(--bg-3); }
+/* 5 hero: závoj jen zleva, pravá polovina fotky čistá (bez barevného blendu) */
+.hero__bg::before { -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 36%, transparent 64%); mask-image: linear-gradient(90deg, #000 0%, #000 36%, transparent 64%); }
+.hero__bg::after { background: linear-gradient(90deg, rgba(var(--dk-rgb),.9) 0%, rgba(var(--dk-rgb),.76) 38%, rgba(var(--dk-rgb),0) 64%), linear-gradient(0deg, rgba(var(--dk-rgb),.5) 0%, rgba(var(--dk-rgb),0) 26%); }
+.hero__sl img { filter: saturate(.82) contrast(1.04); }
+@media (max-width: 760px) { .hero__bg::before { -webkit-mask-image: none; mask-image: none; } .hero__bg::after { background: linear-gradient(180deg, rgba(var(--dk-rgb),.5) 0%, rgba(var(--dk-rgb),.8) 70%, rgba(var(--dk-rgb),.9) 100%); } }
+/* 6 bez pruhu 48 h / 0 Kč / 3 % / D1–D7 – je v patičce kalkulačky */
+.calc__ft { gap: 8px 32px; }
+.calc__ft a { color: #fff; text-underline-offset: 4px; }
+.pan + .sec, .nab { padding-top: clamp(88px, 8vw, 120px); }
+.note--hero { margin-top: 24px; }
+/* 7 kroky: hlavní je čas, ne pořadové číslo */
+.steps li::before, .steps li:last-child::before, .sec--d .steps li::before { content: none; }
+.steps__k { font-size: var(--h4); font-weight: 600; letter-spacing: -.025em; line-height: 1.1; color: var(--acc); margin-bottom: 18px; }
+.steps__k::first-letter { text-transform: uppercase; }
+.ctv__l a { grid-template-columns: 1fr; }
+/* 8 mobil: telefon jako obrys, střední záložka bez vyvýšeného kruhu */
+@media (max-width: 760px) {
+  .hd__tel { background: none !important; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .hd__tel:hover { box-shadow: inset 0 0 0 1.5px var(--acc); color: var(--acc); }
+  .tab__c span { width: auto; height: auto; margin: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; }
+  .tab__c svg { stroke: currentColor; }
+}
+/* 13 provize: „V provizi je“ vlevo pod textem */
+.prov__in { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); max-width: 44ch; }
+.prov__in h3 { font-size: var(--b); font-weight: 650; margin-bottom: 10px; }
+.prov__in li { padding: 6px 0 6px 22px; position: relative; font-size: var(--s); color: var(--ink-2); }
+.prov__in li::before { content: "✓"; position: absolute; left: 0; color: var(--acc); font-weight: 700; }
+.prov__r .cols3, .prov__r .cols3 > div:first-child { grid-column: auto; }
+.prov__r .cols3 { grid-template-columns: 1fr 1fr; }
+.prov__r .cols3 > div:first-child ul { columns: 1; }
+@media (max-width: 560px) { .prov__r .cols3 { grid-template-columns: 1fr; } }

@@ -105,14 +105,10 @@
         <div><dt>Hned</dt><dd>orientační rozpětí podle čtvrti a&nbsp;plochy</dd></div>
         <div><dt>Do 48 h</dt><dd>písemné ocenění od prohlídky, podložené prodeji z&nbsp;katastru</dd></div>
         <div><dt>0 Kč</dt><dd>bez povinnosti u&nbsp;nás prodávat</dd></div>
+        <div><dt>3 %</dt><dd>provize až po prodeji, z&nbsp;peněz v&nbsp;úschově</dd></div>
+        <div><dt>Výpověď</dt><dd>kdykoli bez sankce, <a href="#doklady">sedm závazků písemně</a></dd></div>
       </dl>
     </form>
-    <ul class="tru" aria-label="Co platí vždy">
-      <li><span class="tru__i" aria-hidden="true">48 h</span><div><b>Cena písemně do 48&nbsp;h</b><p>písemné ocenění od prohlídky</p></div></li>
-      <li><span class="tru__i" aria-hidden="true">0 Kč</span><div><b>Ocenění zdarma</b><p>za ocenění, inzerci i&nbsp;prohlídky</p></div></li>
-      <li><span class="tru__i" aria-hidden="true">3 %</span><div><b>Provize až po prodeji</b><p>platí se z&nbsp;peněz v&nbsp;úschově</p></div></li>
-      <li><span class="tru__i" aria-hidden="true">D1–D7</span><div><b>Výpověď bez sankce</b><p>a&nbsp;dalších šest závazků písemně, s&nbsp;doklady</p></div></li>
-    </ul>
     <p class="note note--hero">Náhled webu: nabídky, čísla, report, portrét a&nbsp;podmínky jsou ukázkové. Kancelář je potvrdí před spuštěním 1. 2. 2027. Foto Vítkovice: Oleksandr Dede, CC BY-SA 4.0; Poruba: viz kredity v&nbsp;patičce.</p>
   </div>
 </section>
@@ -120,12 +116,12 @@
 <section class="sec nab" id="nabidka" aria-labelledby="h-nab">
   <div class="w">
     <div class="sec__hd">
-      <div><p class="eb">Nabídka · Ostrava</p><h2 id="h-nab">Co právě prodáváme. <span class="acc">I&nbsp;s&nbsp;tím, jak to jde.</span></h2></div>
+      <div><h2 id="h-nab">Co právě prodáváme. <span class="acc">I&nbsp;s&nbsp;tím, jak to jde.</span></h2></div>
       <div class="filt" role="group" aria-label="Filtrovat nabídku">
         <button type="button" aria-pressed="true" data-f="*">Vše <span>3</span></button>
         <button type="button" aria-pressed="false" data-f="byt">Byty <span>3</span></button>
-        <button type="button" aria-pressed="false" data-f="dum">Domy <span>0</span></button>
-        <button type="button" aria-pressed="false" data-f="pozemek">Pozemky <span>0</span></button>
+        <button type="button" aria-pressed="false" data-f="dum" hidden>Domy <span>0</span></button>
+        <button type="button" aria-pressed="false" data-f="pozemek" hidden>Pozemky <span>0</span></button>
       </div>
     </div>
     <div class="nab__g">
@@ -183,7 +179,7 @@
 <section class="sec prodej sec--t" id="jak-prodavame" aria-labelledby="h-prodej">
   <div class="w">
     <div class="sec__hd">
-      <div><p class="eb">Jak prodáváme</p><h2 id="h-prodej">Od prohlídky <span class="acc">k&nbsp;penězům v&nbsp;úschově.</span></h2></div>
+      <div><h2 id="h-prodej">Od prohlídky <span class="acc">k&nbsp;penězům v&nbsp;úschově.</span></h2></div>
       <p class="sec__p">Víte, co se kdy stane, kdo to dělá a&nbsp;čím to doložíme. Každý krok stojí na závazku ze Standardu.</p>
     </div>
     <ol class="steps">
@@ -198,9 +194,10 @@
 <section class="sec prov" id="provize" aria-labelledby="h-prov">
   <div class="w split">
     <div class="split__l">
-      <p class="eb">Provize</p>
+      
       <h2 id="h-prov">3&nbsp;% z&nbsp;kupní ceny. <span class="acc">Až po prodeji.</span></h2>
       <p>Platí se z&nbsp;peněz uvolněných z&nbsp;úschovy. Do té doby od vás nechceme nic.</p>
+      <div class="prov__in"><h3>V&nbsp;provizi je</h3><ul><li>fotografie a&nbsp;popis nemovitosti</li><li>inzerce na realitních portálech</li><li>prohlídky se zájemci</li><li>jednání s&nbsp;kupujícím až do podpisu</li><li>podklady ke smlouvě a&nbsp;koordinace podpisu</li><li>report každý pátek</li></ul></div>
     </div>
     <div class="prov__r">
       <table class="ledger">
@@ -213,7 +210,6 @@
         </tbody>
       </table>
       <div class="cols3">
-        <div><h3>V&nbsp;provizi je</h3><ul><li>fotografie a&nbsp;popis nemovitosti</li><li>inzerce na realitních portálech</li><li>prohlídky se zájemci</li><li>jednání s&nbsp;kupujícím až do podpisu</li><li>podklady ke smlouvě a&nbsp;koordinace podpisu</li><li>report každý pátek</li></ul></div>
         <div><h3>Platíte zvlášť</h3><ul><li>průkaz energetické náročnosti, pokud je povinný</li><li>úschovu u&nbsp;advokáta, notáře nebo banky</li><li>poplatek za vklad do katastru</li></ul></div>
         <div><h3>Neplatíte</h3><ul><li>ocenění nemovitosti</li></ul></div>
       </div>
@@ -224,7 +220,7 @@
 <section class="sec denik sec--g" id="prodejni-denik" aria-labelledby="h-denik">
   <div class="w denik__g">
     <div class="denik__l">
-      <p class="eb">Prodejní deník</p>
+      
       <h2 id="h-denik">Každý pátek <span class="acc">v&nbsp;e-mailu.</span></h2>
       <p>Stručný report o&nbsp;vašem bytě: kolik lidí se dívalo, kdo byl na prohlídce a&nbsp;co řekl. Takhle vypadá jeden týden.</p>
       <a class="btn" href="kontakt.html">Chci report k&nbsp;mému bytu <i class="ar" aria-hidden="true">↗</i></a>
@@ -257,7 +253,7 @@
 <section class="sec std" id="doklady" aria-labelledby="h-std">
   <div class="w">
     <div class="std__hd">
-      <div><p class="eb">Standard D1–D7</p><h2 id="h-std" class="std__t">Standard SVOBODOVA<span class="wm__dot">.</span> <span class="acc">Sedm závazků písemně.</span></h2></div>
+      <div><p class="eb">Standard D1–D7</p><h2 id="h-std" class="std__t">Standard SVOBODOVA. <span class="acc">Sedm závazků písemně.</span></h2></div>
       <p class="lead">U&nbsp;každého víte, kde si ho ověříte. Recenze zatím nemáme, tak důvěru stavíme na tom, co si zkontrolujete sami.</p>
     </div>
     <ol class="std__l">
@@ -297,7 +293,7 @@
 <section class="sec ctv" id="lokality" aria-labelledby="h-ctv">
   <div class="w">
     <div class="sec__hd">
-      <div><p class="eb">Lokality</p><h2 id="h-ctv">Kde v&nbsp;Ostravě prodáváme</h2></div>
+      <div><h2 id="h-ctv">Kde v&nbsp;Ostravě prodáváme</h2></div>
       <p class="sec__p">Devět částí města. Cenu v&nbsp;každé stanovujeme podle prodejů v&nbsp;konkrétní čtvrti.</p>
     </div>
     <div class="ctv__g">
@@ -308,15 +304,15 @@
       <div class="ctv__p">
         <p class="ctv__k">Každá čtvrť má jinou cenu za m²</p>
         <ol class="ctv__l">
-      <li><a href="#cena"><i>01</i><b>Poruba</b><span>Plánované sídliště z&nbsp;50. let u&nbsp;kampusu VŠB.</span></a></li>
-      <li><a href="#cena"><i>02</i><b>Moravská Ostrava a&nbsp;Přívoz</b><span>Historické centrum, cihlové činžovní domy.</span></a></li>
-      <li><a href="#cena"><i>03</i><b>Ostrava-Jih</b><span>Zábřeh, Hrabůvka, Výškovice. Převážně panelová sídliště.</span></a></li>
-      <li><a href="#cena"><i>04</i><b>Vítkovice</b><span>Bývalé železárny, Dolní oblast je národní kulturní památka.</span></a></li>
-      <li><a href="#cena"><i>05</i><b>Mariánské Hory</b><span>Městská činžovní zástavba západně od centra.</span></a></li>
-      <li><a href="#cena"><i>06</i><b>Slezská Ostrava</b><span>Rodinné domy a&nbsp;vily pod Slezskoostravským hradem.</span></a></li>
-      <li><a href="#cena"><i>07</i><b>Svinov</b><span>Západní okraj města, železniční uzel, rodinné domy.</span></a></li>
-      <li><a href="#cena"><i>08</i><b>Krásné Pole</b><span>Okrajová čtvrť na severozápadě, rodinné domy.</span></a></li>
-      <li><a href="#cena"><i>09</i><b>Hrabová</b><span>Jihovýchodní okraj, původně samostatná obec.</span></a></li>
+      <li><a href="#cena"><b>Poruba</b><span>Plánované sídliště z&nbsp;50. let u&nbsp;kampusu VŠB.</span></a></li>
+      <li><a href="#cena"><b>Moravská Ostrava a&nbsp;Přívoz</b><span>Historické centrum, cihlové činžovní domy.</span></a></li>
+      <li><a href="#cena"><b>Ostrava-Jih</b><span>Zábřeh, Hrabůvka, Výškovice. Převážně panelová sídliště.</span></a></li>
+      <li><a href="#cena"><b>Vítkovice</b><span>Bývalé železárny, Dolní oblast je národní kulturní památka.</span></a></li>
+      <li><a href="#cena"><b>Mariánské Hory</b><span>Městská činžovní zástavba západně od centra.</span></a></li>
+      <li><a href="#cena"><b>Slezská Ostrava</b><span>Rodinné domy a&nbsp;vily pod Slezskoostravským hradem.</span></a></li>
+      <li><a href="#cena"><b>Svinov</b><span>Západní okraj města, železniční uzel, rodinné domy.</span></a></li>
+      <li><a href="#cena"><b>Krásné Pole</b><span>Okrajová čtvrť na severozápadě, rodinné domy.</span></a></li>
+      <li><a href="#cena"><b>Hrabová</b><span>Jihovýchodní okraj, původně samostatná obec.</span></a></li>
         </ol>
         <a class="tl" href="#cena">Spočítat cenu pro vaši čtvrť <i class="ar" aria-hidden="true">→</i></a>
       </div>
@@ -337,7 +333,7 @@
 <section class="sec faq" id="otazky" aria-labelledby="h-faq">
   <div class="w split">
     <div class="split__l">
-      <p class="eb">Otázky</p>
+      
       <h2 id="h-faq">Na co se ptáte, než zavoláte</h2>
       <p>Odpověď tu nenajdete? Zeptejte se Simony přímo.</p>
       <a class="btn" href="tel:+420778033655">Zavolat 778 033 655 <i class="ar" aria-hidden="true">↗</i></a>
@@ -357,7 +353,7 @@
 <section class="sec kon sec--g" id="kontakt" aria-labelledby="h-kon">
   <div class="w kon__g">
     <div class="kon__l">
-      <p class="eb">Kontakt</p>
+      
       <h2 id="h-kon">Napište, <span class="acc">nebo zavolejte.</span></h2>
       <a class="kon__tel" href="tel:+420778033655">778 033 655</a>
       <p>Telefon zvedá Simona, po–pá 8–19 h. E-mail simona@svobodovagroup.cz připravujeme.</p>
