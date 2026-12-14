@@ -137,3 +137,19 @@ a,button,summary{transition-timing-function:var(--ease)!important}
 .ag__cta .btn:not(:first-child),.ag__cta .btn+.btn{border-color:transparent!important;background:none!important;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 /* patička 901–1240: velké logo nesmí najet na telefon a tlačítko */
 @media (max-width:1240px) and (min-width:901px){.ft__dk .ft__wm{font-size:clamp(56px,8.2vw,104px)!important}}
+
+/* Čitelnost (Mark 2026-12-14): tělo 18/17 px, řádkování 1,55, řádek ≤ 70 znaků, nic pod 14 px, žádné řezy pod 400 */
+:root{--fs-b:18px;--fs-s:15px;--fs-cap:14px}
+body{line-height:1.55}
+main p,main li,main dd,.ft p{line-height:1.55}
+main p{max-width:70ch}
+.hnote,.credit,small,.ss,.ss__i,.lst__fine,.fee__fine,.dn__fine,.nbm__f,.nxt__f,.fq__note,figcaption,label,legend,.f label,.agc__r,.ag__pl,.rc__no,.ml__hd,.cmp__src,dt,.nows__hd,.hrep__k,.eb,.tl__w,.fv__when,.ft__dk li,.ft__dk a,.ft__dk p{font-size:max(14px,1em)!important}
+.hnote,.credit,.hrep__k,.nows__hd,.eb,.rc__no{font-size:14px!important}
+*{font-weight:max(400,inherit)}
+@media (max-width:760px){:root{--fs-b:17px}}
+
+/* design-eye kolo 1 (HIGH 2, 3, MED 5) */
+.hero .lead{display:none!important} /* perex: služba + město nese štítek v H1 a meta description */
+.lst .pc__rep,.lst .ss{display:none!important} /* karta nabídky: cena, název, parametry; stav prodeje a report jsou na detailu bytu */
+.lst .pc__pr{font-size:22px!important}
+.calc,.val__pn{box-shadow:none!important;border:1px solid var(--ln)}
