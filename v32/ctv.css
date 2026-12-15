@@ -27,3 +27,6 @@
   .ctv__l--f .ctv__go { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .ctv__img img, .ctv__go::after { transition: none; } }
+/* design-eye k5 MED 2: jednotný tón fotek čtvrtí (ČB jako hero), barva při najetí */
+.ctv__l--f .ctv__img img { filter: grayscale(1) contrast(1.08); }
+.ctv__l--f a:hover .ctv__img img, .ctv__l--f a:focus-visible .ctv__img img { filter: none; }
