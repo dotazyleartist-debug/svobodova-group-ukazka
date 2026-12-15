@@ -80,16 +80,17 @@
   nav.addEventListener("click", (e) => {
     const a = e.target.closest("a");
     if (!a) return;
-    if (a.dataset.tab) selectTab(a.dataset.tab);
-    if (a.dataset.tema) setTema(a.dataset.tema, e, a);
+    if (a.dataset.typ && tabs.length && document.body.classList.contains("p-nemovitosti")) { e.preventDefault(); selectTab(a.dataset.typ); history.replaceState(null, "", "?typ=" + a.dataset.typ); }
+    if (a.dataset.tema && form) setTema(a.dataset.tema, e);
     closeAll();
     if (nav.classList.contains("is-open")) setMenu(false);
   });
 
-  /* --- 01 Nemovitosti: Prodej / Pronájem --- */
+  /* --- Nemovitosti: Prodej / Pronájem (homepage i podstránka, ?typ=) --- */
   const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
-  const panel = document.getElementById("nem-list");
+  const panel = tabs.length ? document.getElementById(tabs[0].getAttribute("aria-controls")) : null;
   function selectTab(name) {
+    if (!panel || !tabs.some((t) => t.dataset.tab === name)) return;
     tabs.forEach((t) => {
       const on = t.dataset.tab === name;
       t.setAttribute("aria-selected", String(on));
@@ -107,23 +108,26 @@
       selectTab(n.dataset.tab);
     });
   });
+  const qs = new URLSearchParams(location.search);
+  if (qs.get("typ")) selectTab(qs.get("typ"));
 
-  /* --- 04 Magazín: rubriky jako filtry --- */
+  /* --- Magazín: rubriky jako filtry (?rubrika=) --- */
   const chips = [...document.querySelectorAll(".chips button")];
-  chips.forEach((c) =>
-    c.addEventListener("click", () => {
-      chips.forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
-      document.querySelectorAll(".mag li").forEach((li) => {
-        li.hidden = c.dataset.rub !== "vse" && li.dataset.rub !== c.dataset.rub;
-      });
-    })
-  );
+  const pickRub = (c) => {
+    chips.forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
+    document.querySelectorAll(".mag li").forEach((li) => {
+      li.hidden = c.dataset.rub !== "vse" && li.dataset.rub !== c.dataset.rub;
+    });
+  };
+  chips.forEach((c) => c.addEventListener("click", () => pickRub(c)));
+  const qr = chips.find((c) => c.dataset.rub === qs.get("rubrika"));
+  if (qr) pickRub(qr);
 
-  /* --- SPOLUPRÁCE.: předvyplněné téma (?tema=odhad) --- */
+  /* --- SPOLUPRÁCE.: předvyplněné téma (?tema=odhad); bez formuláře odkaz vede na kontakt.html --- */
   const form = document.getElementById("spoluprace");
   const sel = document.getElementById("f-tema");
-  function setTema(tema, e, a) {
-    if (![...sel.options].some((o) => o.value === tema)) return;
+  function setTema(tema, e) {
+    if (!sel || ![...sel.options].some((o) => o.value === tema)) return;
     sel.value = tema;
     if (e) {
       e.preventDefault();
@@ -134,13 +138,56 @@
       setTimeout(() => sel.focus({ preventScroll: true }), 400);
     }
   }
-  document.querySelectorAll("a[data-tema]").forEach((a) => {
-    if (!nav.contains(a)) a.addEventListener("click", (e) => setTema(a.dataset.tema, e, a));
-  });
-  const q = new URLSearchParams(location.search).get("tema");
-  if (q) setTema(q);
+  if (form) {
+    document.querySelectorAll("a[data-tema]").forEach((a) => {
+      if (!nav.contains(a)) a.addEventListener("click", (e) => setTema(a.dataset.tema, e));
+    });
+    if (qs.get("tema")) setTema(qs.get("tema"));
+  }
 
-  form.addEventListener("submit", (e) => {
+  /* --- Detail nemovitosti: kotvy se zvýrazněním, galerie, hypotéka --- */
+  const dlinks = [...document.querySelectorAll(".dnav a")];
+  if (dlinks.length && "IntersectionObserver" in window) {
+    const map = new Map(dlinks.map((a) => [a.hash.slice(1), a]));
+    const io = new IntersectionObserver((es) => es.forEach((en) => {
+      if (!en.isIntersecting) return;
+      dlinks.forEach((a) => a.removeAttribute("aria-current"));
+      map.get(en.target.id)?.setAttribute("aria-current", "true");
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+  }
+  document.querySelectorAll("[data-dlg]").forEach((b) => b.addEventListener("click", () => document.getElementById(b.dataset.dlg)?.showModal()));
+  document.querySelectorAll("dialog.dlg").forEach((d) => {
+    d.querySelector(".dlg__x")?.addEventListener("click", () => d.close());
+    d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+  });
+  document.querySelector("[data-oblibit]")?.addEventListener("click", (e) => {
+    const b = e.currentTarget, on = b.getAttribute("aria-pressed") !== "true";
+    b.setAttribute("aria-pressed", String(on));
+    b.setAttribute("aria-label", on ? "Odebrat z oblíbených" : "Uložit do oblíbených");
+  });
+  document.querySelector("[data-sdilet]")?.addEventListener("click", async (e) => {
+    const b = e.currentTarget;
+    try {
+      if (navigator.share) await navigator.share({ title: document.title, url: location.href });
+      else { await navigator.clipboard.writeText(location.href); b.setAttribute("aria-label", "Odkaz zkopírován"); b.classList.add("is-done"); }
+    } catch (_) { /* zrušeno uživatelem */ }
+  });
+  const hypo = document.getElementById("hypo");
+  if (hypo) {
+    const out = document.getElementById("hypo-out");
+    const calc = () => {
+      const cena = +hypo.cena.value || 0, vl = +hypo.vlastni.value || 0, r = (+hypo.urok.value || 0) / 1200, n = (+hypo.roky.value || 0) * 12;
+      const uver = Math.max(cena - vl, 0);
+      const spl = n ? (r ? uver * r / (1 - Math.pow(1 + r, -n)) : uver / n) : 0;
+      out.textContent = Math.round(spl).toLocaleString("cs-CZ") + " Kč / měsíc";
+    };
+    hypo.addEventListener("input", calc);
+    hypo.addEventListener("submit", (e) => e.preventDefault());
+    calc();
+  }
+
+  form?.addEventListener("submit", (e) => {
     e.preventDefault();
     document.getElementById("form-msg").textContent =
       "Děkujeme. Toto je ukázka webu, zpráva se zatím nikam neodeslala. Volejte prosím +420 737 788 133.";

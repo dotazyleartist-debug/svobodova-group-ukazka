@@ -13,7 +13,7 @@
 <link rel="preload" href="f/lato-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="v33.css">
 </head>
-<body>
+<body class="p-uvod">
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
 
 <header class="bar" id="bar">
@@ -27,56 +27,55 @@
     <nav class="nav" id="nav" aria-label="Hlavní navigace">
       <ul class="nav__list">
         <li class="nav__item has-sub">
-          <button class="nav__top" type="button" aria-expanded="false" aria-controls="sub-nem">Nemovitosti<span class="nav__chev" aria-hidden="true"></span></button>
+          <button class="nav__top" type="button" aria-expanded="false" aria-controls="sub-nem" data-page="nemovitosti">Nemovitosti<span class="nav__chev" aria-hidden="true"></span></button>
           <div class="sub" id="sub-nem">
             <ul>
-              <li><a href="#nemovitosti" data-tab="prodej" data-page="nemovitosti.html?typ=prodej">Prodej</a></li>
-              <li><a href="#nemovitosti" data-tab="pronajem" data-page="nemovitosti.html?typ=pronajem">Pronájem</a></li>
+              <li><a href="nemovitosti.html?typ=prodej" data-typ="prodej">Prodej</a></li>
+              <li><a href="nemovitosti.html?typ=pronajem" data-typ="pronajem">Pronájem</a></li>
             </ul>
           </div>
         </li>
-        <li class="nav__item"><a class="nav__top" href="#development" data-page="development.html">Development</a></li>
+        <li class="nav__item"><a class="nav__top" href="development.html" data-page="development">Development</a></li>
         <li class="nav__item has-sub">
-          <button class="nav__top" type="button" aria-expanded="false" aria-controls="sub-slu">Služby<span class="nav__chev" aria-hidden="true"></span></button>
+          <button class="nav__top" type="button" aria-expanded="false" aria-controls="sub-slu" data-page="sluzby">Služby<span class="nav__chev" aria-hidden="true"></span></button>
           <div class="sub sub--wide" id="sub-slu">
             <ul>
-              <li><a href="#sl-odhad">Odhad</a></li>
-              <li><a href="#sl-poradenstvi">Poradenství</a></li>
-              <li><a href="#sl-studio">Studio.</a></li>
-              <li><a href="#sl-penb">PENB</a></li>
-              <li><a href="#sl-vyklizeni">Vyklizení nemovitostí</a></li>
-              <li><a href="#sl-pravni">Právní servis</a></li>
-              <li><a href="#sl-financovani">Financování</a></li>
+              <li><a href="sluzby.html#odhad">Odhad</a></li>
+              <li><a href="sluzby.html#poradenstvi">Poradenství</a></li>
+              <li><a href="sluzby.html#studio">Studio.</a></li>
+              <li><a href="sluzby.html#penb">PENB</a></li>
+              <li><a href="sluzby.html#vyklizeni">Vyklizení nemovitostí</a></li>
+              <li><a href="sluzby.html#pravni-servis">Právní servis</a></li>
+              <li><a href="sluzby.html#financovani">Financování</a></li>
             </ul>
           </div>
         </li>
-        <li class="nav__item"><a class="nav__top" href="#magazin" data-page="magazin.html">Magazín</a></li>
+        <li class="nav__item"><a class="nav__top" href="magazin.html" data-page="magazin">Magazín</a></li>
         <li class="nav__item has-sub">
-          <button class="nav__top" type="button" aria-expanded="false" aria-controls="sub-ide">Identita<span class="nav__chev" aria-hidden="true"></span></button>
+          <button class="nav__top" type="button" aria-expanded="false" aria-controls="sub-ide" data-page="identita">Identita<span class="nav__chev" aria-hidden="true"></span></button>
           <div class="sub" id="sub-ide">
             <ul>
-              <li><a href="#identita">Příběh S²</a></li>
-              <li><a href="#identita">Simona &amp; Lukáš</a></li>
-              <li><a href="#identita">Filozofie</a></li>
-              <li><a href="#identita">Osobnosti / tým</a></li>
-              <li><a href="#identita">Výsledky</a></li>
-              <li><a href="#identita">Reference</a></li>
+              <li><a href="identita.html#pribeh">Příběh S²</a></li>
+              <li><a href="identita.html#simona-lukas">Simona &amp; Lukáš</a></li>
+              <li><a href="identita.html#filozofie">Filozofie</a></li>
+              <li><a href="identita.html#tym">Osobnosti / tým</a></li>
+              <li><a href="identita.html#vysledky">Výsledky</a></li>
+              <li><a href="identita.html#reference">Reference</a></li>
             </ul>
           </div>
         </li>
-        <li class="nav__item"><a class="nav__top" href="#kontakt" data-page="kontakt.html">Kontakt</a></li>
+        <li class="nav__item"><a class="nav__top" href="kontakt.html" data-page="kontakt">Kontakt</a></li>
       </ul>
-      <a class="pill pill--menu" href="?tema=spoluprace#spoluprace" data-tema="spoluprace">SPOLUPRÁCE.<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
+      <a class="pill pill--menu" href="kontakt.html?tema=spoluprace#spoluprace" data-tema="spoluprace">SPOLUPRÁCE.<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
     </nav>
 
-    <a class="pill pill--bar" href="?tema=spoluprace#spoluprace" data-tema="spoluprace">SPOLUPRÁCE.<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
+    <a class="pill pill--bar" href="kontakt.html?tema=spoluprace#spoluprace" data-tema="spoluprace">SPOLUPRÁCE.<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Otevřít menu"><span></span><span></span></button>
   </div>
 </header>
 
 <main id="obsah">
-
-  <section class="hero" aria-labelledby="hero-h">
+<section class="hero" aria-labelledby="hero-h">
     <picture class="hero__img">
       <source media="(max-width: 700px)" srcset="img/hero-ukazka-m.webp">
       <img src="img/hero-ukazka-1671.webp" srcset="img/hero-ukazka-1000.webp 1000w, img/hero-ukazka-1671.webp 1671w" sizes="100vw" width="1671" height="829" alt="Moderní stavba za soumraku s fialovým světelným pásem pod střechou a výhledem přes prosklenou stěnu">
@@ -84,12 +83,16 @@
     <div class="hero__in wrap">
       <h1 class="claim" id="hero-h"><span>Smysl</span> <span>Souhra</span> <strong>Svoboda<i>.</i></strong></h1>
       <p class="hero__lead">Nemovitosti, development a&nbsp;služby kolem bydlení v&nbsp;Ostravě.</p>
+      <div class="hero__cta">
+        <a class="pill" href="kontakt.html?tema=spoluprace#spoluprace" data-tema="spoluprace">SPOLUPRÁCE.<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
+        <a class="hero__more" href="nemovitosti.html">Nabídka<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a>
+      </div>
     </div>
     <p class="hero__note">Ukázkový vizuál z&nbsp;podkladu klientky</p>
   </section>
 
   <!-- 01 Nemovitosti · světlá -->
-  <section class="sec sec--light" id="nemovitosti" aria-labelledby="h-nem">
+  <section class="sec sec--light sec--first" id="nemovitosti" aria-labelledby="h-nem">
     <div class="wrap">
       <header class="sec__head">
         <p class="num">01</p>
@@ -101,52 +104,55 @@
       </header>
       <ul class="cards" id="nem-list" role="tabpanel" aria-labelledby="tab-prodej">
         <li class="card" data-typ="prodej">
-          <a href="#nemovitosti" data-page="nemovitost-2kk-poruba.html">
-            <span class="card__img"><img src="img/d-byt-4-800.webp" srcset="img/d-byt-4-480.webp 480w, img/d-byt-4-800.webp 800w" sizes="(max-width: 760px) 100vw, 33vw" width="960" height="720" alt="Světlý pokoj s dřevěnou podlahou a okny do ulice (ilustrační foto)" loading="lazy"></span>
-            <span class="card__meta">Ostrava – Poruba<em class="demo">Ukázka</em></span>
+          <a href="nemovitost-2kk-poruba.html">
+            <span class="card__img"><img src="img/karta-poruba-400.webp" width="400" height="300" alt="Obývací pokoj s lodžií a výhledem na večerní Porubu" loading="lazy"></span>
+            <span class="card__meta">Ostrava – Poruba</span>
             <strong class="card__t">Byt 2+kk, 57,7&nbsp;m²</strong>
             <span class="card__p">Design, světlo a skvělá adresa.</span>
-            <span class="card__price">4&nbsp;290&nbsp;000&nbsp;Kč</span>
+            <span class="card__price">4&nbsp;190&nbsp;000&nbsp;Kč</span>
           </a>
         </li>
         <li class="card" data-typ="prodej">
-          <a href="#nemovitosti">
-            <span class="card__img"><img src="img/d-byt-1-800.webp" srcset="img/d-byt-1-480.webp 480w, img/d-byt-1-800.webp 800w" sizes="(max-width: 760px) 100vw, 33vw" width="960" height="720" alt="Obývací pokoj s červeným křeslem a velkým oknem (ilustrační foto)" loading="lazy"></span>
-            <span class="card__meta">Ostrava – Poruba<em class="demo">Ukázka</em></span>
+          <a href="nemovitosti.html?typ=prodej">
+            <span class="card__img"><img class="warm" src="img/d-byt-3-800.webp" srcset="img/d-byt-3-480.webp 480w, img/d-byt-3-800.webp 800w" sizes="(max-width: 760px) 100vw, 33vw" width="960" height="720" alt="Obývací pokoj se šedou pohovkou a rostlinami" loading="lazy"></span>
+            <span class="card__meta">Ostrava – Zábřeh</span>
+            <strong class="card__t">Byt 3+kk, 72&nbsp;m²</strong>
+            <span class="card__p">Rodinné bydlení s&nbsp;lodžií a&nbsp;sklepem.</span>
+            <span class="card__price">5&nbsp;490&nbsp;000&nbsp;Kč</span>
+          </a>
+        </li>
+        <li class="card" data-typ="prodej">
+          <a href="nemovitosti.html?typ=prodej">
+            <span class="card__img"><img class="warm" src="img/d-byt-1-800.webp" srcset="img/d-byt-1-480.webp 480w, img/d-byt-1-800.webp 800w" sizes="(max-width: 760px) 100vw, 33vw" width="960" height="720" alt="Obývací pokoj s červeným křeslem a velkým oknem" loading="lazy"></span>
+            <span class="card__meta">Ostrava – Poruba</span>
             <strong class="card__t">Byt 3+1, 74&nbsp;m²</strong>
             <span class="card__p">Cihlový dům v&nbsp;klidné části u&nbsp;parku.</span>
             <span class="card__price">5&nbsp;150&nbsp;000&nbsp;Kč</span>
           </a>
         </li>
-        <li class="card" data-typ="prodej">
-          <a href="#nemovitosti">
-            <span class="card__img"><img src="img/d-byt-3-800.webp" srcset="img/d-byt-3-480.webp 480w, img/d-byt-3-800.webp 800w" sizes="(max-width: 760px) 100vw, 33vw" width="960" height="720" alt="Obývací pokoj se šedou pohovkou (ilustrační foto)" loading="lazy"></span>
-            <span class="card__meta">Ostrava – Zábřeh<em class="demo">Ukázka</em></span>
-            <strong class="card__t">Byt 4+kk, 92&nbsp;m²</strong>
-            <span class="card__p">Rodinné bydlení s&nbsp;lodžií a&nbsp;sklepem.</span>
-            <span class="card__price">6&nbsp;480&nbsp;000&nbsp;Kč</span>
-          </a>
-        </li>
         <li class="card" data-typ="pronajem" hidden>
-          <a href="#nemovitosti">
-            <span class="card__img"><img src="img/d-byt-2-800.webp" srcset="img/d-byt-2-480.webp 480w, img/d-byt-2-800.webp 800w" sizes="(max-width: 760px) 100vw, 33vw" width="960" height="720" alt="Zařízený pokoj s velkým oknem (ilustrační foto)" loading="lazy"></span>
-            <span class="card__meta">Moravská Ostrava<em class="demo">Ukázka</em></span>
+          <a href="nemovitosti.html?typ=pronajem">
+            <span class="card__img"><img class="warm" src="img/d-byt-2-800.webp" srcset="img/d-byt-2-480.webp 480w, img/d-byt-2-800.webp 800w" sizes="(max-width: 760px) 100vw, 33vw" width="960" height="720" alt="Zařízený pokoj s velkým oknem" loading="lazy"></span>
+            <span class="card__meta">Moravská Ostrava</span>
             <strong class="card__t">Byt 2+kk, 48&nbsp;m²</strong>
             <span class="card__p">Zařízený byt pět minut od centra.</span>
             <span class="card__price">16&nbsp;500&nbsp;Kč / měsíc</span>
           </a>
         </li>
         <li class="card" data-typ="pronajem" hidden>
-          <a href="#nemovitosti">
-            <span class="card__img"><img src="img/d-byt-4-800.webp" srcset="img/d-byt-4-480.webp 480w, img/d-byt-4-800.webp 800w" sizes="(max-width: 760px) 100vw, 33vw" width="960" height="720" alt="Světlý pokoj s dřevěnou podlahou (ilustrační foto)" loading="lazy"></span>
-            <span class="card__meta">Ostrava – Poruba<em class="demo">Ukázka</em></span>
+          <a href="nemovitosti.html?typ=pronajem">
+            <span class="card__img"><img class="warm" src="img/d-byt-4-800.webp" srcset="img/d-byt-4-480.webp 480w, img/d-byt-4-800.webp 800w" sizes="(max-width: 760px) 100vw, 33vw" width="960" height="720" alt="Světlý pokoj s dřevěnou podlahou" loading="lazy"></span>
+            <span class="card__meta">Ostrava – Poruba</span>
             <strong class="card__t">Byt 1+kk, 34&nbsp;m²</strong>
             <span class="card__p">Pro studenta i&nbsp;první samostatné bydlení.</span>
             <span class="card__price">11&nbsp;900&nbsp;Kč / měsíc</span>
           </a>
         </li>
       </ul>
-      <a class="more" href="#nemovitosti" data-page="nemovitosti.html">Celá nabídka<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a>
+      <div class="sec__foot">
+        <a class="more" href="nemovitosti.html">Celá nabídka<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a>
+        <p class="note">Ukázková data: nabídky, ceny, projekt a&nbsp;články na této stránce jsou ilustrační, fotografie jsou ilustrační.</p>
+      </div>
     </div>
   </section>
 
@@ -158,10 +164,10 @@
         <h2 id="h-dev">Development</h2>
         <p class="sec__lead">Developerské projekty na jednom místě: stav výstavby, dispozice a&nbsp;ceny bez hledání.</p>
       </header>
-      <a class="dev__card" href="#development" data-page="development.html">
-        <span class="dev__img"><img src="img/ostrava-vily-why-1100.webp" srcset="img/ostrava-vily-why-800.webp 800w, img/ostrava-vily-why-1100.webp 1100w" sizes="(max-width: 900px) 100vw, 58vw" width="1100" height="1448" alt="Rodinné vily v zeleni na okraji Ostravy (ilustrační foto)" loading="lazy"></span>
+      <a class="dev__card" href="development.html">
+        <span class="dev__img"><img src="img/dev-soumrak-690.webp" width="691" height="679" alt="Prosklená stavba za soumraku s terasou a výhledem do kopců" loading="lazy"></span>
         <span class="dev__txt">
-          <span class="card__meta">Projekt v&nbsp;přípravě<em class="demo">Ukázka</em></span>
+          <span class="card__meta">Projekt v&nbsp;přípravě</span>
           <strong>Rezidence u&nbsp;lesa</strong>
           <span>12 bytů a&nbsp;4 řadové domy, Ostrava-Jih</span>
           <span class="dev__go">Přehled projektů<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
@@ -179,13 +185,13 @@
         <p class="sec__lead">Vše kolem nemovitosti pod jednou střechou. Vyberte službu a&nbsp;formulář už bude vědět, o&nbsp;co jde.</p>
       </header>
       <ol class="svc">
-        <li id="sl-odhad"><a href="?tema=odhad#spoluprace" data-tema="odhad"><b>Odhad</b><span>Tržní cena podle skutečných prodejů v&nbsp;okolí.</span><i aria-hidden="true"></i></a></li>
-        <li id="sl-poradenstvi"><a href="?tema=poradenstvi#spoluprace" data-tema="poradenstvi"><b>Poradenství</b><span>Prodat, pronajmout, nebo počkat? Spočítáme to s&nbsp;vámi.</span><i aria-hidden="true"></i></a></li>
-        <li id="sl-studio" class="svc__studio"><a href="?tema=studio#spoluprace" data-tema="studio"><b>Studio<span class="dot">.</span></b><span>Home staging, fotografie, video a&nbsp;prezentace nemovitosti.</span><i aria-hidden="true"></i></a></li>
-        <li id="sl-penb"><a href="?tema=penb#spoluprace" data-tema="penb"><b>PENB</b><span>Průkaz energetické náročnosti budovy pro prodej i&nbsp;pronájem.</span><i aria-hidden="true"></i></a></li>
-        <li id="sl-vyklizeni"><a href="?tema=vyklizeni#spoluprace" data-tema="vyklizeni"><b>Vyklizení nemovitostí</b><span>Prázdný a&nbsp;čistý prostor před focením i&nbsp;předáním.</span><i aria-hidden="true"></i></a></li>
-        <li id="sl-pravni"><a href="?tema=pravni-servis#spoluprace" data-tema="pravni-servis"><b>Právní servis</b><span>Smlouvy, úschova a&nbsp;vklad do katastru.</span><i aria-hidden="true"></i></a></li>
-        <li id="sl-financovani"><a href="?tema=financovani#spoluprace" data-tema="financovani"><b>Financování</b><span>Hypotéka a&nbsp;financování koupě.</span><i aria-hidden="true"></i></a></li>
+        <li><a href="sluzby.html#odhad"><b>Odhad</b><span>Tržní cena podle skutečných prodejů v&nbsp;okolí.</span><i aria-hidden="true"></i></a></li>
+        <li><a href="sluzby.html#poradenstvi"><b>Poradenství</b><span>Prodat, pronajmout, nebo počkat? Spočítáme to s&nbsp;vámi.</span><i aria-hidden="true"></i></a></li>
+        <li class="svc__studio"><a href="sluzby.html#studio"><b>Studio<span class="dot">.</span></b><span>Home staging, fotografie, video a&nbsp;prezentace nemovitosti.</span><i aria-hidden="true"></i></a></li>
+        <li><a href="sluzby.html#penb"><b>PENB</b><span>Průkaz energetické náročnosti budovy pro prodej i&nbsp;pronájem.</span><i aria-hidden="true"></i></a></li>
+        <li><a href="sluzby.html#vyklizeni"><b>Vyklizení nemovitostí</b><span>Prázdný a&nbsp;čistý prostor před focením i&nbsp;předáním.</span><i aria-hidden="true"></i></a></li>
+        <li><a href="sluzby.html#pravni-servis"><b>Právní servis</b><span>Smlouvy, úschova a&nbsp;vklad do katastru.</span><i aria-hidden="true"></i></a></li>
+        <li><a href="sluzby.html#financovani"><b>Financování</b><span>Hypotéka a&nbsp;financování koupě.</span><i aria-hidden="true"></i></a></li>
       </ol>
     </div>
   </section>
@@ -206,23 +212,23 @@
       </div>
       <ul class="mag" aria-live="polite">
         <li data-rub="pripravujeme">
-          <a href="#magazin" data-page="magazin.html">
+          <a href="magazin.html?rubrika=pripravujeme">
             <span class="mag__img"><img src="img/ctv-centrum-800.webp" width="800" height="600" alt="Střechy Moravské Ostravy z výšky" loading="lazy"></span>
-            <span class="card__meta">Připravujeme<em class="demo">Ukázka</em></span>
+            <span class="card__meta">Připravujeme</span>
             <strong>Nová nabídka v&nbsp;centru: tři byty před zveřejněním</strong>
           </a>
         </li>
         <li data-rub="trh">
-          <a href="#magazin" data-page="magazin.html">
+          <a href="magazin.html?rubrika=trh">
             <span class="mag__img"><img src="img/ctv-poruba-800.webp" width="800" height="600" alt="Poruba z letadla, sídliště a široké bulváry" loading="lazy"></span>
-            <span class="card__meta">Realitní trh<em class="demo">Ukázka</em></span>
+            <span class="card__meta">Realitní trh</span>
             <strong>Jak číst ceny bytů v&nbsp;Porubě</strong>
           </a>
         </li>
         <li data-rub="design">
-          <a href="#magazin" data-page="magazin.html">
+          <a href="magazin.html?rubrika=design">
             <span class="mag__img"><img src="img/ctv-vitkovice-800.webp" width="800" height="600" alt="Vysoké pece Dolní oblasti Vítkovice" loading="lazy"></span>
-            <span class="card__meta">Design a&nbsp;lifestyle<em class="demo">Ukázka</em></span>
+            <span class="card__meta">Design a&nbsp;lifestyle</span>
             <strong>Industriální Ostrava jako inspirace pro interiér</strong>
           </a>
         </li>
@@ -230,25 +236,23 @@
     </div>
   </section>
 
-  <!-- 05 Identita · kombinovaná -->
+  <!-- 05 Identita · tmavá -->
   <section class="sec ide" id="identita" aria-labelledby="h-ide">
-    <div class="ide__dark">
+    <div class="wrap ide__grid">
       <div class="ide__in">
+        <span class="ide__mark" aria-hidden="true">S²</span>
         <p class="num num--on-dark">05</p>
         <h2 id="h-ide">Identita</h2>
         <p class="ide__quote">Dva makléři. Jedna provize. Víc péče, víc energie, víc pro Vás<i>.</i></p>
         <p class="ide__sig">Simona &amp; Lukáš Svobodovi</p>
       </div>
-      <span class="ide__mark" aria-hidden="true">S²</span>
-    </div>
-    <div class="ide__light">
       <ul class="ide__list">
-        <li><a href="#identita" data-page="identita.html#pribeh"><span>Příběh S²</span><small>Jak vznikla kancelář dvou makléřů</small></a></li>
-        <li><a href="#identita" data-page="identita.html#simona-lukas"><span>Simona &amp; Lukáš</span><small>Kdo se o&nbsp;vás postará</small></a></li>
-        <li><a href="#identita" data-page="identita.html#filozofie"><span>Filozofie</span><small>Smysl, souhra, svoboda</small></a></li>
-        <li><a href="#identita" data-page="identita.html#tym"><span>Osobnosti / tým</span><small>Lidé, se kterými spolupracujeme</small></a></li>
-        <li><a href="#identita" data-page="identita.html#vysledky"><span>Výsledky</span><small>Prodané a&nbsp;pronajaté nemovitosti</small></a></li>
-        <li><a href="#identita" data-page="identita.html#reference"><span>Reference</span><small>Co říkají klienti</small></a></li>
+        <li><a href="identita.html#pribeh"><span>Příběh S²</span><small>Jak vznikla kancelář dvou makléřů</small></a></li>
+        <li><a href="identita.html#simona-lukas"><span>Simona &amp; Lukáš</span><small>Kdo se o&nbsp;vás postará</small></a></li>
+        <li><a href="identita.html#filozofie"><span>Filozofie</span><small>Smysl, souhra, svoboda</small></a></li>
+        <li><a href="identita.html#tym"><span>Osobnosti / tým</span><small>Lidé, se kterými spolupracujeme</small></a></li>
+        <li><a href="identita.html#vysledky"><span>Výsledky</span><small>Prodané a&nbsp;pronajaté nemovitosti</small></a></li>
+        <li><a href="identita.html#reference"><span>Reference</span><small>Co říkají klienti</small></a></li>
       </ul>
     </div>
   </section>
@@ -278,7 +282,6 @@
         </ul>
         <address class="kon__addr">SVOBODOVA. Group s.r.o.<br>U&nbsp;Soudu 6200/17, Poruba<br>708&nbsp;00 Ostrava</address>
       </div>
-
       <form class="form" id="spoluprace" action="#" novalidate aria-labelledby="form-h">
         <h3 id="form-h"><span class="pill pill--static">SPOLUPRÁCE.</span>Napište nám</h3>
         <p class="form__lead">Napište, co řešíte. Ozve se vám Simona nebo Lukáš.</p>
@@ -295,6 +298,7 @@
           <option value="vyklizeni">Vyklizení nemovitostí</option>
           <option value="pravni-servis">Právní servis</option>
           <option value="financovani">Financování</option>
+          <option value="nemovitost-2kk-poruba">Zájem o byt 2+kk, Poruba</option>
         </select>
         <div class="form__row">
           <div><label for="f-jmeno">Jméno</label><input id="f-jmeno" name="jmeno" autocomplete="name" required></div>
@@ -310,11 +314,12 @@
 </main>
 
 <footer class="foot">
+  <span class="foot__glow" aria-hidden="true"></span>
   <div class="wrap foot__in">
     <div class="foot__brand">
       <span class="wm wm--foot" role="img" aria-label="SVOBODOVA. GROUP">
         <span class="wm__name" aria-hidden="true">SVO<span class="wm__b">B</span>ODOV<span class="wm__a">V</span><span class="wm__dot">.</span></span>
-        <span class="wm__group" aria-hidden="true">GROUP</span>
+      <span class="wm__group" aria-hidden="true">GROUP</span>
       </span>
       <p>SVOBODOVA. Group s.r.o.<br>IČO 07348878<br>U&nbsp;Soudu 6200/17, Poruba, 708&nbsp;00 Ostrava<br>Zapsáno u&nbsp;KS v&nbsp;Ostravě, oddíl C, vložka 75373</p>
     </div>
@@ -327,16 +332,16 @@
     <nav class="foot__col" aria-label="Patička">
       <p class="foot__h">Web</p>
       <ul>
-        <li><a href="#nemovitosti">Nemovitosti</a></li>
-        <li><a href="#development">Development</a></li>
-        <li><a href="#sluzby">Služby</a></li>
-        <li><a href="#magazin">Magazín</a></li>
-        <li><a href="#identita">Identita</a></li>
-        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a href="nemovitosti.html">Nemovitosti</a></li>
+        <li><a href="development.html">Development</a></li>
+        <li><a href="sluzby.html">Služby</a></li>
+        <li><a href="magazin.html">Magazín</a></li>
+        <li><a href="identita.html">Identita</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
       </ul>
     </nav>
   </div>
-  <p class="wrap foot__small">Náhled webu v33. Nemovitosti, ceny, projekt a články označené „Ukázka“ jsou ilustrační.</p>
+  <p class="wrap foot__small">Náhled webu v33 pro SVOBODOVA. Group. Ukázková data jsou označena u&nbsp;příslušných sekcí.</p>
 </footer>
 
 <script src="v33.js" defer></script>
