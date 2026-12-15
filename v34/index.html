@@ -20,7 +20,7 @@
   <span class="bar__glow" aria-hidden="true"></span>
   <div class="bar__in">
     <a class="wm" href="./" aria-label="SVOBODOVA. GROUP – úvod">
-      <span class="wm__name" aria-hidden="true">SVO<span class="wm__b">B</span>ODOV<span class="wm__a">V</span><span class="wm__dot">.</span></span>
+      <span class="wm__name" aria-hidden="true">SVO<span class="wm__b">B</span>ODOV<span class="wm__a">V</span><span class="wm__dot"></span></span>
       <span class="wm__group" aria-hidden="true">GROUP</span>
     </a>
     <span class="bar__div" aria-hidden="true"></span>
@@ -107,7 +107,7 @@
   </section>
 
   <!-- 01 Nemovitosti · horizontální galerie -->
-  <section class="ch" id="nemovitosti" aria-labelledby="h-nem">
+  <section class="ch is-light" id="nemovitosti" aria-labelledby="h-nem">
     <div class="wrap ch__head rv">
       <p class="ch__no" aria-hidden="true">01</p>
       <h2 class="ch__t" id="h-nem">Nemovitosti</h2>
@@ -175,13 +175,17 @@
   </section>
 
   <!-- 02 Development · celoplošná fotka -->
-  <section class="ch ch--bleed" id="development" aria-labelledby="h-dev">
-    <a class="bleed" href="development.html">
+  <section class="ch ch--dev is-grey" id="development" aria-labelledby="h-dev">
+    <div class="wrap ch__head rv">
+      <p class="ch__no" aria-hidden="true">02</p>
+      <h2 class="ch__t" id="h-dev">Development</h2>
+      <p class="ch__lead">Developerské projekty od pozemku po předání klíčů. Stavíme málo, ale pořádně.</p>
+    </div>
+    <a class="bleed bleed--frame is-dark" href="development.html">
       <span class="bleed__img"><img src="img/dev-dum-2400.webp" srcset="img/dev-dum-1400.webp 1400w, img/dev-dum-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="Nový bytový dům na okraji lesa za soumraku s rozsvícenými lodžiemi" loading="lazy"></span>
       <span class="bleed__shade" aria-hidden="true"></span>
       <span class="wrap bleed__in rv">
-        <span class="ch__no" aria-hidden="true">02</span>
-        <span class="kicker" id="h-dev">Development</span>
+        <span class="kicker">Projekt v&nbsp;přípravě</span>
         <strong class="bleed__t">Rezidence u&nbsp;lesa</strong>
         <span class="bleed__facts"><span>12 bytů</span><span>4 řadové domy</span><span>Ostrava-Jih</span><span>v&nbsp;přípravě</span></span>
         <span class="link">Developerské projekty<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></span>
@@ -190,7 +194,7 @@
   </section>
 
   <!-- 03 Služby · index s náhledem -->
-  <section class="ch" id="sluzby" aria-labelledby="h-slu">
+  <section class="ch is-light" id="sluzby" aria-labelledby="h-slu">
     <div class="wrap idx">
       <div class="idx__aside rv">
         <p class="ch__no" aria-hidden="true">03</p>
@@ -213,7 +217,7 @@
   </section>
 
   <!-- 04 Magazín · editorial asymetrie -->
-  <section class="ch ch--mag" id="magazin" aria-labelledby="h-mag">
+  <section class="ch ch--mag is-light" id="magazin" aria-labelledby="h-mag">
     <div class="wrap ch__head rv">
       <p class="ch__no" aria-hidden="true">04</p>
       <h2 class="ch__t" id="h-mag">Magazín</h2>
@@ -254,13 +258,16 @@
 
   <!-- 05 Identita · typografický manifest -->
   <section class="ch ch--id" id="identita" aria-labelledby="h-ide">
-    <div class="wrap">
+    <div class="wrap id__dark">
       <div class="ch__head rv">
         <p class="ch__no" aria-hidden="true">05</p>
-        <h2 class="kicker" id="h-ide">Identita</h2>
+        <h2 class="ch__t" id="h-ide">Identita</h2>
       </div>
       <p class="manifest rv"><span>Dva makléři.</span> <span>Jedna provize.</span> <span class="manifest__soft">Víc péče, víc energie, víc pro Vás<i>.</i></span></p>
       <p class="manifest__sig rv">Simona &amp; Lukáš Svobodovi <span class="s2" aria-hidden="true">S<sup>2</sup></span></p>
+    </div>
+    <div class="id__light is-light">
+      <div class="wrap">
       <ul class="pillars">
         <li class="rv"><a href="identita.html#pribeh"><span>01</span><b>Příběh S²</b><em>Jak vznikla kancelář dvou makléřů.</em></a></li>
         <li class="rv"><a href="identita.html#simona-lukas"><span>02</span><b>Simona &amp; Lukáš</b><em>Kdo se vám ozve a&nbsp;proč dva.</em></a></li>
@@ -269,11 +276,12 @@
         <li class="rv"><a href="identita.html#vysledky"><span>05</span><b>Výsledky</b><em>Prodané a&nbsp;pronajaté nemovitosti.</em></a></li>
         <li class="rv"><a href="identita.html#reference"><span>06</span><b>Reference</b><em>Co říkají klienti.</em></a></li>
       </ul>
+      </div>
     </div>
   </section>
 
   <!-- 06 Kontakt -->
-  <section class="ch ch--kon" id="kontakt" aria-labelledby="h-kon">
+  <section class="ch ch--kon is-grey" id="kontakt" aria-labelledby="h-kon">
     <div class="wrap kon">
       <div class="kon__info rv">
         <p class="ch__no" aria-hidden="true">06</p>
@@ -358,7 +366,7 @@
     </nav>
   </div>
   <div class="wrap foot__mark" aria-hidden="true">
-    <span class="wm wm--giant"><span class="wm__name" aria-hidden="true">SVO<span class="wm__b">B</span>ODOV<span class="wm__a">V</span><span class="wm__dot">.</span></span>
+    <span class="wm wm--giant"><span class="wm__name" aria-hidden="true">SVO<span class="wm__b">B</span>ODOV<span class="wm__a">V</span><span class="wm__dot"></span></span>
       <span class="wm__group" aria-hidden="true">GROUP</span></span>
   </div>
   <p class="wrap foot__small">SVOBODOVA. Group s.r.o. · IČO 07348878 · zapsáno u&nbsp;KS v&nbsp;Ostravě, oddíl C, vložka 75373 · Náhled webu v34, ukázková data jsou označena u&nbsp;příslušných sekcí.</p>
