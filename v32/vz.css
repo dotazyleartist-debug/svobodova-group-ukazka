@@ -1,64 +1,57 @@
-/* v32 kolo 6: sekce „Vše zařídíme za vás“ – dvě dráhy po fázích prodeje: Zařídíme my (hustá) × Uděláte vy (téměř prázdná). Bez ikon, bez karet. */
+/* v32 kolo 7: sekce „Vše zařídíme za vás“ zjednodušená – 12 krátkých úkonů pod jemnou osou fází × 3 výrazné kroky klienta v tmavém panelu. Bez vět, bez štítků, bez ikon. */
 .vz { background: #fff; }
-.vz__hd { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); align-items: end; margin-bottom: clamp(40px, 5vw, 64px); }
-.vz__hd > div { grid-column: 1 / 8; }
-.vz__hd h2 { max-width: 18ch; }
-.vz__hd > p { grid-column: 9 / 13; color: var(--ink-2); }
-/* Hlavička drah: velká čísla – sdělení na první pohled */
-.vz__k, .vz__ph { display: grid; grid-template-columns: 3fr 6fr 3fr; column-gap: var(--gap); }
-.vz__k { align-items: end; padding-bottom: 20px; border-bottom: 2px solid var(--ink); }
-.vz__k > p { display: grid; gap: 4px; }
-.vz__k > p:first-child { grid-column: 2; }
-.vz__k b { font-size: var(--t76); font-weight: 650; letter-spacing: -.045em; line-height: .95; font-variant-numeric: tabular-nums; }
-.vz__k span { font-size: var(--t16); font-weight: 600; color: var(--ink-2); }
-.vz__k .vz__kv { padding: 0 24px; }
-.vz__k .vz__kv b { color: var(--acc); }
-/* Fáze */
-.vz__ph { border-bottom: 1px solid var(--line-2); }
-.vz__pt { padding: 26px 0; font-size: var(--t20); font-weight: 650; letter-spacing: -.015em; line-height: 1.25; }
-.vz__pt small { display: block; font-size: var(--t14); font-weight: 600; color: var(--acc); letter-spacing: 0; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
-.vz__my { list-style: none; }
-.vz__my li { display: grid; grid-template-columns: minmax(0, 15ch) minmax(0, 1fr); gap: 4px 24px; padding: 22px 0; }
-.vz__my li + li { border-top: 1px solid var(--line); }
-.vz__my b { font-weight: 650; font-size: var(--t18); letter-spacing: -.01em; line-height: 1.35; }
-.vz__my span { color: var(--ink-2); font-size: var(--t16); line-height: 1.5; }
-.vz__my em { font-style: normal; font-size: var(--t14); font-weight: 600; color: var(--ink-2); white-space: nowrap; }
-/* Dráha „vy“: souvislý tónovaný pruh přes všechny fáze */
-.vz__vy { background: var(--acc-bg); padding: 24px; }
-.vz__vy p { font-size: var(--t16); color: var(--ink-2); line-height: 1.45; }
-.vz__vy p b { display: block; color: var(--ink); font-size: var(--t18); font-weight: 650; letter-spacing: -.01em; margin-bottom: 4px; }
-.vz__vy--a p b { color: var(--acc-h); }
-.vz__vy--a { box-shadow: inset 3px 0 0 var(--acc); }
-.vz__ft { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: 40px; }
+.vz__hd { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px var(--gap); margin-bottom: clamp(32px, 4vw, 56px); }
+.vz__hd > p { max-width: 46ch; color: var(--ink-2); font-size: var(--t20); line-height: 1.5; }
+.vz__b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); border-radius: 20px; overflow: hidden; }
+.vz__my { background: var(--bg-2); padding: clamp(28px, 3.4vw, 48px); }
+.vz__vy { background: var(--dk); color: #fff; padding: clamp(28px, 3.4vw, 48px); }
+/* Velká čísla 12 × 3 */
+.vz__n { display: flex; align-items: baseline; gap: 16px; margin-bottom: clamp(28px, 3vw, 44px); }
+.vz__n b { font-size: clamp(64px, 7.6vw, 112px); font-weight: 650; letter-spacing: -.05em; line-height: .85; font-variant-numeric: tabular-nums; }
+.vz__n span { font-size: var(--t20); font-weight: 600; line-height: 1.3; color: var(--ink-2); }
+.vz__vy .vz__n b { color: var(--acc-l); }
+.vz__vy .vz__n span { color: var(--on-dk-2); }
+/* 12 úkonů: čtyři fáze jako jemná osa (linka + číslo), pod ní krátké položky */
+.vz__f { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(16px, 1.6vw, 22px); }
+.vz__fp { font-size: var(--t14); font-weight: 600; color: var(--ink-2); padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--line-2); position: relative; }
+.vz__fp::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 28px; height: 2px; background: var(--acc); }
+.vz__fp span { color: var(--acc); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.vz__f ul { list-style: none; display: grid; gap: 12px; }
+.vz__f ul li { font-size: var(--t18); font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+.vz__s { font-style: normal; color: var(--acc); font-weight: 600; margin-left: 2px; }
+/* 3 kroky klienta */
+.vz__k { list-style: none; counter-reset: k; display: grid; gap: 0; }
+.vz__k li { counter-increment: k; display: grid; grid-template-columns: 40px 1fr; padding: 20px 0; border-top: 1px solid rgba(255,255,255,.16); }
+.vz__k li::before { content: counter(k); grid-row: 1 / 3; font-size: var(--t24); font-weight: 650; color: var(--acc-l); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.vz__k b { font-size: var(--t24); font-weight: 650; letter-spacing: -.02em; line-height: 1.2; }
+.vz__k span { color: var(--on-dk-2); font-size: var(--t16); line-height: 1.45; margin-top: 4px; }
+.vz__note { margin-top: 18px; font-size: var(--t14); color: var(--ink-2); line-height: 1.5; max-width: 90ch; }
+.vz__note .vz__s { margin: 0 4px 0 0; }
+.vz__ft { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: clamp(32px, 4vw, 48px); }
 .vz__ft p { max-width: 62ch; color: var(--ink-2); }
 .vz__ft p b { color: var(--ink); }
-.vz__note { margin-top: 20px; font-size: var(--t14); color: var(--ink-2); }
-
-/* Štítky u úkonů: platíte zvlášť (fakt) × ukázka (kancelář nepotvrdila) */
-.vz__my span em { display: inline-block; margin: 6px 6px 0 0; padding: 2px 8px; border-radius: 6px; font-size: var(--t14); line-height: 1.5; }
-.vz__my .vz__z { background: var(--bg-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
-.vz__my .vz__d { background: none; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); font-weight: 500; }
-.vz__vy p + p { margin-top: 18px; }
 .vz__act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
 @media (max-width: 1060px) {
-  .vz__k, .vz__ph { grid-template-columns: 2fr 6fr 3fr; }
-  .vz__my li { grid-template-columns: 1fr; }
+  .vz__b { grid-template-columns: 1fr; }
+  .vz__k { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
 }
-@media (max-width: 960px) { .vz__hd { display: block; } .vz__hd > p { margin-top: 20px; } }
+/* Mobil: fáze ze dvou sloupců, kroky pod sebou */
 @media (max-width: 760px) {
-  .vz__k { grid-template-columns: 1fr 1fr; column-gap: 16px; }
-  .vz__k > p:first-child { grid-column: 1; }
-  .vz__k .vz__kv { padding: 0; }
-  .vz__ph { display: block; padding-bottom: 24px; }
-  .vz__pt { padding: 24px 0 4px; }
-  .vz__my li { padding: 16px 0; }
-  .vz__vy { padding: 16px 18px; margin-top: 4px; border-radius: 12px; }
-  .vz__vy:not(.vz__vy--a) { background: none; padding: 8px 0 0; border-radius: 0; }
-  .vz__vy:not(.vz__vy--a) p b { display: inline; font-size: var(--t16); margin: 0 4px 0 0; }
+  .vz__b { border-radius: 16px; }
+  .vz__my, .vz__vy { padding: 24px 20px; }
+  .vz__n { margin-bottom: 22px; gap: 12px; }
+  .vz__n b { font-size: 72px; }
+  .vz__n span { font-size: var(--t18); }
+  .vz__f { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+  .vz__f ul { gap: 10px; }
+  .vz__f ul li { font-size: var(--t16); }
+  .vz__fp { margin-bottom: 12px; padding-bottom: 8px; }
+  .vz__k { grid-template-columns: 1fr; }
+  .vz__k li { padding: 16px 0; }
+  .vz__k b { font-size: var(--t20); }
+  .vz__hd > p { font-size: var(--t18); }
 }
-
-/* k6 design-eye: DEMO štítek ztlumený, vždy na vlastním řádku; mobil: krok „vy“ hned pod názvem fáze */
-.vz__my span em.vz__d { display: block; width: max-content; max-width: 100%; margin-top: 6px; padding: 0; box-shadow: none; font-size: var(--t14); font-weight: 500; color: var(--ink-2); }
-.vz__my span em.vz__d::before { content: "Ukázka: "; font-weight: 600; }
-@media (min-width: 961px) { .vz__hd h2 { max-width: none; } }
-@media (max-width: 760px) { .vz__ph { display: flex; flex-direction: column; } .vz__pt { order: 0; } .vz__vy { order: 1; margin: 4px 0 8px; } .vz__my { order: 2; } }
+/* k7 design-eye: bez hvězdiček, poplatek přímo u položky; seznam dole, výšky panelů vyrovnané */
+.vz__x { display: block; font-size: var(--t14); font-weight: 500; color: var(--ink-2); letter-spacing: 0; margin-top: 2px; }
+.vz__my { display: flex; flex-direction: column; }
+.vz__f { margin-top: auto; }
