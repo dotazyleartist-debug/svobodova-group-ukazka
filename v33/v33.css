@@ -735,3 +735,27 @@ h2{font-weight:200;letter-spacing:.015em}
 .facts__price{column-gap:24px}
 .facts__price b{font-size:clamp(26px,2.3vw,34px)}
 @media (max-width:620px){.tour__play{left:50%;top:30%}}
+/* ================= v33-fix: opravy podle posudku D3 ================= */
+/* O1 lišta: téměř černá a plná; nad tmavým hero průhledná, po odjetí plná */
+.bar{background:#0d0c10;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid rgba(255,255,255,.05);transition:background .45s var(--ease-out),border-color .45s}
+body:has(#obsah>:is(.hero,.dhero):first-child) .bar{position:fixed;left:0;right:0;top:0;background:linear-gradient(180deg,rgba(10,9,12,.55),rgba(10,9,12,0));border-bottom-color:transparent;background-origin:border-box}
+body:has(#obsah>:is(.hero,.dhero):first-child) .bar.is-solid,body.menu-open .bar{background:rgba(13,12,16,.97);border-bottom-color:rgba(255,255,255,.05)}
+.hero{min-height:100svh}
+.dhero{min-height:calc(100svh - 64px)}
+.dhero__tools{top:calc(var(--bar-h) + 22px)}
+@media (min-width:621px){.dhero__in{padding-top:calc(var(--bar-h) + 72px)}}
+/* play v detailu: dřív ho překrýval .dhero__in (klik nešel) */
+.tour__play{z-index:3}
+/* O2 osa pod hero: 01–06 */
+@media (max-width:1180px){.hero__axis ol{display:none}}
+/* O4 galerie: liché zbytky přes celou šířku */
+.dlg__grid img:last-child:nth-child(even){grid-column:1/-1;aspect-ratio:3.4/1}
+@media (max-width:620px){
+  .hero{min-height:100svh}
+  .dhero{min-height:100svh}
+}
+/* podstránky: nadpis stránky a první sekce bez prázdné mezery (v33-top .sec ji přebíjel) */
+.sec.sec--after-head{padding-top:clamp(24px,3vw,40px)}
+/* patička za tmavým pásem: oblouk se slévá do čočky, místo něj jemná linka */
+main:has(>.band:last-child) + .foot .foot__glow{display:none}
+main:has(>.band:last-child) + .foot{border-top:1px solid var(--ink-3)}

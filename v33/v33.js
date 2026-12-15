@@ -6,6 +6,12 @@
   const mqDesk = window.matchMedia("(min-width: 1061px)");
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
 
+  /* --- v33-fix: lišta průhledná nad tmavým hero, po odjetí plná --- */
+  const bar = document.getElementById("bar");
+  const solid = () => bar.classList.toggle("is-solid", scrollY > 24);
+  solid();
+  addEventListener("scroll", solid, { passive: true });
+
   /* --- rozbalovací položky --- */
   const setSub = (li, open) => {
     li.classList.toggle("is-open", open);
@@ -222,7 +228,7 @@
     time.textContent = "0:00 / " + fmt(total);
     const show = (i) => { if (i === cur) return; slides[cur].classList.remove("is-on"); slides[i].classList.add("is-on"); cur = i; };
     const tick = (now) => {
-      const t = Math.min(acc + now - t0, total);
+      const t = Math.max(0, Math.min(acc + now - t0, total)); /* rAF čas může předcházet t0 z kliku */
       bar.style.transform = "scaleX(" + t / total + ")";
       time.textContent = fmt(t) + " / " + fmt(total);
       show(Math.min(Math.floor(t / per), slides.length - 1));
