@@ -51,21 +51,26 @@
     const ok = $(".form__ok", form); $$(":scope > :not(.form__ok)", form).forEach(n => n.hidden = true); ok.hidden = false; ok.focus();
   });
 
-  // hero: crossfade fotek (VT), tečky = tlačítka; klik zastaví automatiku; bez automatiky při omezeném pohybu
-  const sl = $$(".hero__sl"), dots = $$(".hero__dots button"); let si = 0, tm = null;
-  const show = i => { si = i; sl.forEach((x, j) => x.classList.toggle("is-on", j === i)); dots.forEach((d, j) => d.setAttribute("aria-pressed", j === i)); };
-  dots.forEach((d, i) => d.addEventListener("click", () => { clearInterval(tm); show(i); }));
-  if (sl.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) tm = setInterval(() => { if (!document.hidden) show((si + 1) % sl.length); }, 7000);
+  // hero: ČB video jen na desktopu bez omezeného pohybu; mobil a reduced-motion = poster (zdroje se vůbec nestáhnou)
+  const v = $(".hero__v"), pp = $(".hero__pp");
+  if (v && matchMedia("(min-width: 761px) and (prefers-reduced-motion: no-preference)").matches) {
+    const go = () => { [["webm", "video/webm"], ["mp4", "video/mp4"]].forEach(([k, t]) => v.append(Object.assign(document.createElement("source"), { src: v.dataset[k], type: t }))); v.load();
+      v.addEventListener("playing", () => { v.classList.add("is-on"); if (pp) pp.hidden = false; }, { once: true }); v.play().catch(() => 0); };
+    (document.readyState === "complete" ? setTimeout(go, 300) : addEventListener("load", () => setTimeout(go, 300), { once: true }));
+    if (pp) pp.addEventListener("click", () => { const st = !v.paused; st ? v.pause() : v.play(); pp.setAttribute("aria-pressed", st); pp.querySelector("span").textContent = st ? "Spustit video" : "Zastavit video"; });
+  }
 
   // lokality: klik na čtvrť předvyplní kalkulačku
   $$(".ctv__l a[data-o]").forEach(a => a.addEventListener("click", () => { const o = $(".pan .c-o"), t = $(".pan .c-t"); if (!o) return; if (t) t.value = "byt"; o.value = a.dataset.o; o.dispatchEvent(new Event("change", { bubbles: true })); }));
 
   $$("[data-print]").forEach(b => b.addEventListener("click", () => print()));
 
+  // deník: čísla reportu dojedou (jen bez omezeného pohybu; výchozí HTML = koncový stav)
+  const cnt = r => $("[data-n]", r).forEach(b => { const n = +b.dataset.n, t0 = performance.now(), d = 1100; const f = t => { const k = Math.min(1, (t - t0) / d), v = Math.round(n * (1 - Math.pow(1 - k, 3))); b.textContent = v; if (k < 1) requestAnimationFrame(f); }; b.textContent = 0; requestAnimationFrame(f); });
   // odhalení při scrollu (Markovy weby: Rabiec, DCM)
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const els = $$(".sec__hd, .split__l, .it, .steps li, .std__l, .ctv__l, .kdo__img, .kdo__t, .dev, .form, .cta__g > *, .band__g, .by__b");
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); if (e.target.matches(".dev")) cnt(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
     els.forEach(el => { const i = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0; el.style.setProperty("--rd", Math.min(i, 4) * 0.07 + "s"); el.classList.add("rv"); io.observe(el); });
   }
 })();

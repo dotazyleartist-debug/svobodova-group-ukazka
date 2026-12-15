@@ -22,7 +22,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,400..600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,400..600&display=swap"></noscript>
-<link rel="preload" as="image" media="(max-width: 760px)" imagesrcset="img/h32-centrum-m-480.webp 480w, img/h32-centrum-m-800.webp 800w" imagesizes="100vw" fetchpriority="high"><link rel="preload" as="image" media="(min-width: 761px)" imagesrcset="img/h32-centrum-800.webp 800w, img/h32-centrum-1200.webp 1200w, img/h32-centrum-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 760px)" href="video/hero-video-poster-800.webp" fetchpriority="high"><link rel="preload" as="image" media="(min-width: 761px)" href="video/hero-video-poster.webp" fetchpriority="high">
 <link rel="stylesheet" href="v32.css">
 <!--LD-->
 <script>document.documentElement.classList.add("js")</script>
@@ -67,18 +67,25 @@
 <main id="obsah">
 
 <section class="hero" aria-labelledby="h1">
-  <div class="hero__bg" data-slides>
-    <figure class="hero__sl is-on"><picture><source media="(max-width: 760px)" srcset="img/h32-centrum-m-480.webp 480w, img/h32-centrum-m-800.webp 800w" sizes="100vw"><img src="img/h32-centrum-1920.webp" srcset="img/h32-centrum-800.webp 800w, img/h32-centrum-1200.webp 1200w, img/h32-centrum-1920.webp 1920w" sizes="100vw" width="1920" height="1200" alt="" fetchpriority="high"></picture></figure>
-    <figure class="hero__sl"><picture><source media="(max-width: 760px)" srcset="img/h32-vitkovice-m-480.webp 480w, img/h32-vitkovice-m-800.webp 800w" sizes="100vw"><img src="img/h32-vitkovice-1920.webp" srcset="img/h32-vitkovice-800.webp 800w, img/h32-vitkovice-1200.webp 1200w, img/h32-vitkovice-1920.webp 1920w" sizes="100vw" width="1920" height="1200" alt="" loading="lazy"></picture></figure>
+  <div class="hero__bg">
+    <picture><source media="(max-width: 760px)" srcset="video/hero-video-poster-800.webp"><img class="hero__po" src="video/hero-video-poster.webp" width="1600" height="900" alt="" fetchpriority="high"></picture>
+    <video class="hero__v" autoplay muted loop playsinline preload="metadata" poster="video/hero-video-poster.webp" aria-hidden="true" tabindex="-1" data-webm="video/hero.webm" data-mp4="video/hero.mp4"></video>
   </div>
   <div class="w hero__in">
     <div class="hero__t">
       <p class="hero__k">Realitní kancelář · Ostrava a&nbsp;okolí</p>
       <h1 id="h1">Simona Svobodová.<br>Prodej v&nbsp;Ostravě, písemně.</h1>
-      <p class="lead">Prodej, ocenění, nákup a&nbsp;pronájem bytů, domů a&nbsp;pozemků. Každý slib dostanete písemně a&nbsp;za kancelář ručím osobně.</p>
+      <p class="lead">Realitní kancelář pro Ostravu a&nbsp;okolí: prodej, ocenění, nákup a&nbsp;pronájem. Každý slib dostanete písemně a&nbsp;za kancelář ručím osobně.</p>
+      <p class="hero__cta"><a class="btn btn--g" href="#cena">Zjistit cenu bytu <i class="ar" aria-hidden="true">↓</i></a></p>
       <p class="hero__tel">nebo rovnou zavolejte <a href="tel:+420778033655">778 033 655</a></p>
+      <ul class="hero__p" aria-label="Co u nás dostanete navíc">
+        <li><a href="#prodejni-denik"><b>Report každý pátek</b><span>kolik zájemců a&nbsp;co řekli</span></a></li>
+        <li><a href="#lokality"><b>Ceny podle čtvrtí</b><span>Kč/m² z&nbsp;prodejů v&nbsp;katastru</span></a></li>
+        <li><a href="#doklady"><b>7 závazků písemně</b><span>sepsáno ve smlouvě</span></a></li>
+        <li><a href="#provize"><b>Provize až po prodeji</b><span>do té doby 0&nbsp;Kč</span></a></li>
+      </ul>
     </div>
-    <div class="hero__dots" role="group" aria-label="Fotky na pozadí"><button type="button" aria-pressed="true" aria-label="Fotka 1: Masarykovo náměstí"></button><button type="button" aria-pressed="false" aria-label="Fotka 2: Dolní oblast Vítkovice"></button></div>
+    <button class="hero__pp" type="button" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 16 16"><path class="i-pa" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-pl" d="M4 2.5v11l9-5.5z"/></svg><span>Zastavit video</span></button>
   </div>
 </section>
 
@@ -107,7 +114,56 @@
         <div><dt>0 Kč</dt><dd>bez povinnosti u&nbsp;nás prodávat</dd></div>
       </dl>
     </form>
-    <p class="note note--hero">Náhled webu: nabídky, čísla, report, portrét a&nbsp;podmínky jsou ukázkové. Kancelář je potvrdí před spuštěním 1. 2. 2027. Foto: Masarykovo náměstí a Nová radnice, Statutární město Ostrava (volné dílo); Dolní oblast Vítkovice, Czech Tea, CC BY 4.0.</p>
+    <p class="note note--hero">Náhled webu: nabídky, čísla, report, portrét a&nbsp;podmínky jsou ukázkové. Kancelář je potvrdí před spuštěním 1. 2. 2027. Video v úvodu: Dolní oblast Vítkovice, Pawel Graniczny / Pexels.</p>
+  </div>
+</section>
+
+<section class="sec denik sec--d" id="prodejni-denik" aria-labelledby="h-denik">
+  <div class="w denik__g">
+    <div class="denik__l">
+            <h2 id="h-denik">Prodejní deník každý pátek v&nbsp;e-mailu</h2>
+      <p class="denik__p">Stručný report o&nbsp;vašem bytě: kolik lidí se dívalo, kdo byl na prohlídce a&nbsp;co řekl. Takhle vypadá jeden týden.</p>
+      <ol class="denik__o">
+        <li><b>16:00</b><span>report odchází každý pátek</span></li>
+        <li><b>4 čísla</b><span>zobrazení, dotazy, prohlídky, nabídky</span></li>
+        <li><b>3 věty</b><span>co řekl každý zájemce</span></li>
+        <li><b>1 doporučení</b><span>co s&nbsp;cenou a&nbsp;inzerátem dál</span></li>
+      </ol>
+      <a class="btn" href="kontakt.html">Chci report k&nbsp;mému bytu <i class="ar" aria-hidden="true">↗</i></a>
+    </div>
+    <div class="dev" role="group" aria-label="Ukázkový páteční report v notebooku a v telefonu">
+      <div class="lap">
+        <div class="lap__scr">
+          <article class="mail" aria-label="Ukázkový páteční report">
+            <div class="mail__bar"><span>Doručená pošta</span><span>pátek 26. 2. 2027, 16:00</span></div>
+            <p class="mail__od">Simona Svobodová, SVOBODOVA<span class="wm__dot">.</span> GROUP</p>
+            <h3 class="mail__s">Týden 3: byt 3+1 Poruba, 4&nbsp;150&nbsp;000&nbsp;Kč</h3>
+            <ul class="mail__n">
+              <li><b data-n="612">612</b> zobrazení</li><li><b data-n="9">9</b> dotazů</li><li><b data-n="4">4</b> prohlídky</li><li><b>0</b> nabídek</li>
+            </ul>
+            <h4>Z&nbsp;prohlídek</h4>
+            <ul class="mail__l">
+              <li><b>Zájemce A.</b> Líbí se kuchyň i&nbsp;koupelna, ptal se na poplatky za správu.</li>
+              <li><b>Zájemce B.</b> Pár s&nbsp;dítětem. Líbí se balkon, váhá kvůli 5. patru.</li>
+              <li><b>Zájemce C.</b> Investor. Chce vidět srovnatelné prodeje v&nbsp;Porubě.</li>
+            </ul>
+            <p class="mail__r"><b>Co z&nbsp;toho plyne.</b> Cenu doporučuji ponechat. Kuchyň na hlavní fotce je tmavší než ve skutečnosti, fotku vyměníme.</p>
+          </article>
+        </div>
+        <div class="lap__base" aria-hidden="true"></div>
+      </div>
+      <div class="phn" aria-hidden="true">
+        <div class="phn__scr">
+          <p class="phn__d">pátek 26. února</p>
+          <p class="phn__t">16:00</p>
+          <div class="phn__n"><p class="phn__a"><span>Prodejní deník</span><span>teď</span></p><p class="phn__h">Páteční report je tady</p><p>Týden 3: 4 prohlídky, 9 dotazů. Cenu doporučuji ponechat.</p></div>
+          <div class="phn__c"><p class="phn__a"><span>Zobrazení po týdnech</span></p>
+            <svg viewBox="0 0 120 56" width="100%" height="56"><rect x="4" y="30" width="28" height="26" rx="3"/><rect x="46" y="16" width="28" height="40" rx="3"/><rect class="on" x="88" y="2" width="28" height="54" rx="3"/></svg>
+            <p class="phn__l"><span>T1</span><span>T2</span><span>T3</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -176,6 +232,24 @@
   </div>
 </section>
 
+<section class="sec ctv" id="lokality" aria-labelledby="h-ctv">
+  <div class="w">
+    <div class="sec__hd">
+      <div><h2 id="h-ctv">Kde v&nbsp;Ostravě prodáváme</h2></div>
+      <p class="sec__p">Cenu stanovujeme podle prodejů v&nbsp;konkrétní čtvrti, ne podle průměru za město. Klepněte na čtvrť a&nbsp;kalkulačka ji předvyplní.</p>
+    </div>
+    <ol class="ctv__l">
+      <li><a href="#cena" data-o="62000"><b>Moravská Ostrava a&nbsp;Přívoz</b><span>Historické centrum, cihlové činžovní domy.</span><em>62&nbsp;000&nbsp;Kč/m²</em><i style="--p:1" aria-hidden="true"></i></a></li>
+      <li><a href="#cena" data-o="56000"><b>Poruba</b><span>Plánované sídliště z&nbsp;50. let u&nbsp;kampusu VŠB.</span><em>56&nbsp;000&nbsp;Kč/m²</em><i style="--p:.903" aria-hidden="true"></i></a></li>
+      <li><a href="#cena" data-o="52000"><b>Zábřeh</b><span>Ostrava-Jih, panelová sídliště a&nbsp;Bělský les.</span><em>52&nbsp;000&nbsp;Kč/m²</em><i style="--p:.839" aria-hidden="true"></i></a></li>
+      <li><a href="#cena" data-o="50000"><b>Výškovice</b><span>Ostrava-Jih, klidné sídliště u&nbsp;lesa.</span><em>50&nbsp;000&nbsp;Kč/m²</em><i style="--p:.806" aria-hidden="true"></i></a></li>
+      <li><a href="#cena" data-o="47000"><b>Hrabůvka</b><span>Ostrava-Jih, sídliště u&nbsp;dálničního přivaděče.</span><em>47&nbsp;000&nbsp;Kč/m²</em><i style="--p:.758" aria-hidden="true"></i></a></li>
+      <li><a href="#cena" data-o="44000"><b>Vítkovice</b><span>Bývalé železárny, Dolní oblast je národní kulturní památka.</span><em>44&nbsp;000&nbsp;Kč/m²</em><i style="--p:.71" aria-hidden="true"></i></a></li>
+    </ol>
+    <p class="ctv__ft">Mariánské Hory, Slezskou Ostravu, Svinov, Krásné Pole a&nbsp;Hrabovou oceníme po prohlídce. <span>Ceny za m² jsou ukázková data, kancelář je doplní z&nbsp;katastru.</span></p>
+  </div>
+</section>
+
 <section class="sec prodej sec--t" id="jak-prodavame" aria-labelledby="h-prodej">
   <div class="w">
     <div class="sec__hd">
@@ -215,50 +289,7 @@
   </div>
 </section>
 
-<section class="sec denik sec--g" id="prodejni-denik" aria-labelledby="h-denik">
-  <div class="w denik__g">
-    <div class="denik__l">
-            <h2 id="h-denik">Prodejní deník každý pátek v&nbsp;e-mailu</h2>
-      <p>Stručný report o&nbsp;vašem bytě: kolik lidí se dívalo, kdo byl na prohlídce a&nbsp;co řekl. Takhle vypadá jeden týden.</p>
-      <a class="btn" href="kontakt.html">Chci report k&nbsp;mému bytu <i class="ar" aria-hidden="true">↗</i></a>
-    </div>
-    <div class="dev" aria-label="Ukázkový páteční report v notebooku a v telefonu" role="group">
-      <div class="lap">
-        <div class="lap__scr">
-          <article class="mail" aria-label="Ukázkový páteční report">
-            <div class="mail__bar"><span>Doručená pošta</span><span>pátek 26. 2. 2027, 16:00</span></div>
-            <dl class="mail__hd">
-              <div><dt>Od</dt><dd>Simona Svobodová, SVOBODOVA. GROUP</dd></div>
-              <div><dt>Předmět</dt><dd>Týden 3: byt 3+1 Poruba, 4 150 000 Kč</dd></div>
-            </dl>
-            <ul class="mail__n">
-              <li><b>612</b> zobrazení</li><li><b>9</b> dotazů</li><li><b>4</b> prohlídky</li><li><b>0</b> nabídek</li>
-            </ul>
-            <h3>Z&nbsp;prohlídek</h3>
-            <ul class="mail__l">
-              <li><b>Zájemce A.</b> Líbí se kuchyň i&nbsp;koupelna, ptal se na poplatky za správu.</li>
-              <li><b>Zájemce B.</b> Pár s&nbsp;dítětem. Líbí se balkon, váhá kvůli 5. patru.</li>
-              <li><b>Zájemce C.</b> Investor. Chce vidět srovnatelné prodeje v&nbsp;Porubě.</li>
-            </ul>
-            <h3>Co z&nbsp;toho plyne</h3>
-            <p>Cenu doporučuji ponechat. Kuchyň na hlavní fotce je tmavší než ve skutečnosti, fotku vyměníme.</p>
-          </article>
-        </div>
-        <div class="lap__base" aria-hidden="true"></div>
-      </div>
-      <div class="phn" aria-hidden="true">
-        <div class="phn__scr">
-          <p class="phn__t">16:00</p>
-          <div class="phn__n"><p class="phn__a">Prodejní deník · teď</p><p class="phn__h">Týden 3: 4 prohlídky, 9 dotazů</p><p>Cenu doporučuji ponechat.</p></div>
-          <div class="phn__c"><p class="phn__a">Zobrazení po týdnech</p>
-            <svg viewBox="0 0 120 64" width="100%" height="64"><rect x="4" y="34" width="28" height="30" rx="3"/><rect x="46" y="18" width="28" height="46" rx="3"/><rect class="on" x="88" y="4" width="28" height="60" rx="3"/></svg>
-            <p class="phn__l"><span>T1</span><span>T2</span><span>T3</span></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <section class="sec std" id="doklady" aria-labelledby="h-std">
   <div class="w">
@@ -299,23 +330,7 @@
   </div>
 </section>
 
-<section class="sec ctv" id="lokality" aria-labelledby="h-ctv">
-  <div class="w">
-    <div class="sec__hd">
-      <div><h2 id="h-ctv">Kde v&nbsp;Ostravě prodáváme</h2></div>
-      <p class="sec__p">Cenu stanovujeme podle prodejů v&nbsp;konkrétní čtvrti, ne podle průměru za město. Klepněte na čtvrť a&nbsp;kalkulačka ji předvyplní.</p>
-    </div>
-    <ol class="ctv__l">
-      <li><a href="#cena" data-o="62000"><b>Moravská Ostrava a&nbsp;Přívoz</b><span>Historické centrum, cihlové činžovní domy.</span><em>62&nbsp;000&nbsp;Kč/m²</em><i style="--p:1" aria-hidden="true"></i></a></li>
-      <li><a href="#cena" data-o="56000"><b>Poruba</b><span>Plánované sídliště z&nbsp;50. let u&nbsp;kampusu VŠB.</span><em>56&nbsp;000&nbsp;Kč/m²</em><i style="--p:.903" aria-hidden="true"></i></a></li>
-      <li><a href="#cena" data-o="52000"><b>Zábřeh</b><span>Ostrava-Jih, panelová sídliště a&nbsp;Bělský les.</span><em>52&nbsp;000&nbsp;Kč/m²</em><i style="--p:.839" aria-hidden="true"></i></a></li>
-      <li><a href="#cena" data-o="50000"><b>Výškovice</b><span>Ostrava-Jih, klidné sídliště u&nbsp;lesa.</span><em>50&nbsp;000&nbsp;Kč/m²</em><i style="--p:.806" aria-hidden="true"></i></a></li>
-      <li><a href="#cena" data-o="47000"><b>Hrabůvka</b><span>Ostrava-Jih, sídliště u&nbsp;dálničního přivaděče.</span><em>47&nbsp;000&nbsp;Kč/m²</em><i style="--p:.758" aria-hidden="true"></i></a></li>
-      <li><a href="#cena" data-o="44000"><b>Vítkovice</b><span>Bývalé železárny, Dolní oblast je národní kulturní památka.</span><em>44&nbsp;000&nbsp;Kč/m²</em><i style="--p:.71" aria-hidden="true"></i></a></li>
-    </ol>
-    <p class="ctv__ft">Mariánské Hory, Slezskou Ostravu, Svinov, Krásné Pole a&nbsp;Hrabovou oceníme po prohlídce. <span>Ceny za m² jsou ukázková data, kancelář je doplní z&nbsp;katastru.</span></p>
-  </div>
-</section>
+
 
 <section class="cta" aria-labelledby="h-cta">
   <figure class="cta__bg"><img src="img/h32-radnice-1920.webp" srcset="img/h32-radnice-480.webp 480w, img/h32-radnice-800.webp 800w, img/h32-radnice-1200.webp 1200w, img/h32-radnice-1920.webp 1920w" sizes="100vw" width="1920" height="1200" alt="" loading="lazy"></figure>
@@ -393,7 +408,7 @@
     </div>
     <div class="ft__legal">
       <p>SVOBODOVA. GROUP · Ing. Simona Svobodová · IČO a&nbsp;sídlo doplníme · <a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a> · <a href="cookies.html">Cookies</a></p>
-      <p>Náhled v32: portrét a&nbsp;nabídky jsou zástupné, podmínky (provize, lhůty, závazky D1–D7, osobní odpovědnost majitelky) a&nbsp;čísla jsou ukázková a&nbsp;potvrdí je kancelář. Orientační cena nenahrazuje znalecký posudek. Foto Ostrava (Wikimedia Commons): Statutární město Ostrava (volné dílo), Czech Tea (CC BY 4.0), Palickap (CC BY-SA 4.0); interiéry Unsplash, ilustrační. Web: LE Artist.</p>
+      <p>Náhled v32: portrét a&nbsp;nabídky jsou zástupné, podmínky (provize, lhůty, závazky D1–D7, osobní odpovědnost majitelky) a&nbsp;čísla jsou ukázková a&nbsp;potvrdí je kancelář. Orientační cena nenahrazuje znalecký posudek. Foto Ostrava (Wikimedia Commons): Statutární město Ostrava (volné dílo), Palickap (CC BY-SA 4.0); video Dolní Vítkovice: Pawel Graniczny / Pexels; interiéry Unsplash, ilustrační. Web: LE Artist.</p>
     </div>
   </div>
 </footer>
