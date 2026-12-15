@@ -1,0 +1,29 @@
+/* v32 kolo 5: čtvrti s reálnou fotkou z výšky (Commons) – mřížka karet, klik předvyplní kalkulačku */
+.ctv__l--f { grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 2.4vw, 32px); border-top: 0; }
+.ctv__l--f li { display: flex; }
+.ctv__l--f a { grid-template-columns: 1fr auto; grid-template-rows: auto auto auto auto; align-content: start; width: 100%; padding: 0 0 22px; border-bottom: 1px solid var(--line); }
+.ctv__l--f .ctv__img { grid-column: 1 / -1; margin: 0 0 18px; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; background: var(--bg-3); position: relative; }
+.ctv__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .9s var(--ease), filter .9s var(--ease); }
+.ctv__img::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(15,26,22,.06); pointer-events: none; }
+.ctv__l--f b { grid-column: 1; grid-row: 2; }
+.ctv__l--f em { grid-column: 2; grid-row: 2; }
+.ctv__l--f a > span:not([class]) { grid-column: 1 / -1; grid-row: 3; margin-top: 4px; min-height: 2.9em; }
+.ctv__l--f i { grid-row: 4; }
+.ctv__l--f .ctv__go { grid-column: 1 / -1; grid-row: 5; margin-top: 16px; font-size: var(--t16); font-weight: 600; color: var(--ink); text-decoration: none; }
+.ctv__go::after { content: "→"; display: inline-block; margin-left: 8px; transition: transform .35s var(--ease); }
+.ctv__l--f a:hover .ctv__img img, .ctv__l--f a:focus-visible .ctv__img img { transform: scale(1.04); }
+.ctv__l--f a:hover .ctv__go, .ctv__l--f a:focus-visible .ctv__go { color: var(--acc); }
+.ctv__l--f a:hover .ctv__go::after { transform: translateX(4px); }
+.ctv__kr { margin-top: 10px; font-size: var(--t14); color: var(--ink-2); max-width: 110ch; }
+@media (max-width: 1080px) { .ctv__l--f { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) {
+  .ctv__l--f { grid-template-columns: 1fr; gap: 0; }
+  .ctv__l--f a { grid-template-columns: 112px 1fr auto; column-gap: 16px; padding: 16px 0; align-items: center; }
+  .ctv__l--f .ctv__img { grid-column: 1; grid-row: 1 / span 3; margin: 0; aspect-ratio: 1; border-radius: 10px; }
+  .ctv__l--f b { grid-column: 2; grid-row: 1; font-size: var(--t18); }
+  .ctv__l--f em { grid-column: 2 / -1; grid-row: 2; font-size: var(--t16); }
+  .ctv__l--f a > span:not([class]) { display: none; }
+  .ctv__l--f i { grid-column: 2 / -1; grid-row: 3; margin-top: 8px; }
+  .ctv__l--f .ctv__go { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ctv__img img, .ctv__go::after { transition: none; } }

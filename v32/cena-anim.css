@@ -1,0 +1,103 @@
+/* v32 – pruh „Cenu neodhadujeme od oka“: 2D vizualizace postupu ocenění (4 kroky).
+   Výchozí stav = koncový (bez JS, prefers-reduced-motion). Animaci zapíná cena-anim.js třídou .cv--arm.
+   Křivky podle motion-design-craft: příchod (.16,1,.3,1), odchod (.7,0,.84,0), přesun (.65,0,.35,1). */
+.cv { --in: cubic-bezier(.16,1,.3,1); --mv: cubic-bezier(.65,0,.35,1);
+  min-height: 0; background: #F1F4F2; color: var(--ink); padding: clamp(24px, 3.2vw, 44px);
+  display: grid; align-content: center; gap: 16px; font-size: var(--t16); line-height: 1.45; }
+
+.cv__hd { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.cv__t { font-weight: 650; font-size: var(--t18); }
+.cv__demo { font-size: var(--t14); font-weight: 600; letter-spacing: .04em; color: var(--ink-2); border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+
+/* kroky: číslo jako text, probíhající krok akcentem + linka pod ním */
+.cv__st { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; font-size: var(--t14); line-height: 1.3; color: var(--ink-2); }
+.cv__st li { position: relative; padding-bottom: 9px; border-bottom: 2px solid var(--line-2); transition: color .3s var(--mv); }
+.cv__st li::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--acc); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--in); }
+.cv__st b { display: block; font-size: var(--t20); font-weight: 650; color: var(--acc); font-variant-numeric: tabular-nums; }
+.cv:not(.cv--arm) .cv__st li { color: var(--ink); }
+.cv .cv__st li.is-cur { color: var(--ink); }
+.cv .cv__st li.is-cur::after { transform: scaleX(1); }
+
+/* 1 · zadaný byt */
+.cv__card { display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 18px; background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--acc); border-radius: 10px; font-weight: 600; }
+.cv__card span + span { color: var(--ink-2); font-weight: 500; }
+
+/* 2 + 3 · prodeje a přepočet na m² */
+.cv__tw { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 6px 14px; }
+.cv__tb { width: 100%; border-collapse: collapse; font-size: var(--t14); font-variant-numeric: tabular-nums; }
+.cv__tb th, .cv__tb td { padding: 5px 6px; text-align: right; white-space: nowrap; }
+.cv__tb th:first-child { text-align: left; font-weight: 500; }
+.cv__tb thead th { font-weight: 600; color: var(--ink-2); border-bottom: 1px solid var(--line); }
+.cv__tb tbody tr + tr > * { border-top: 1px solid #EDF1EF; }
+.cv__r { position: relative; }
+.cv__m { font-weight: 650; color: var(--acc); }
+.cv__tb td.cv__m { text-align: left; }
+.cv__tb td.cv__m > span:first-child { display: inline-block; min-width: 6ch; text-align: right; }
+.cv__tb thead .cv__m { color: var(--ink-2); text-align: left; }
+.cv__x { font-weight: 500; color: var(--ink-2); }
+.cv__r.is-out > * { color: #7A8781; }
+.cv__r.is-out .cv__m span:first-child { text-decoration: line-through; text-decoration-thickness: 2px; }
+.cv__r.is-out > :not(.cv__m) { text-decoration: line-through; text-decoration-color: rgba(15,26,22,.35); }
+
+/* 4 · rozpětí s mediánem */
+.cv__rg { display: grid; gap: 12px; padding-top: 30px; }
+.cv__ax { position: relative; height: 14px; background: #fff; border: 1px solid var(--line-2); border-radius: 3px; }
+.cv__band { position: absolute; top: -1px; bottom: -1px; background: var(--acc-l); border-inline: 2px solid var(--acc); transform-origin: var(--o) 50%; }
+.cv__ax > i { position: absolute; top: 3px; bottom: 3px; width: 2px; margin-left: -1px; background: var(--acc-h); }
+.cv__med { position: absolute; top: -8px; bottom: -8px; width: 3px; margin-left: -1.5px; background: var(--dk); }
+.cv__med > span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); padding-bottom: 4px; font-size: var(--t14); font-weight: 600; white-space: nowrap; }
+.cv__res { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+.cv__res span { font-size: var(--t14); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.cv__res strong { font-size: var(--t32); font-weight: 650; line-height: 1.1; color: var(--ink); letter-spacing: -.01em; }
+.cv__cap { font-size: var(--t14); color: var(--ink-2); }
+
+/* ——— animace (jen s .cv--arm z JS) ——— */
+.cv--arm .cv__card, .cv--arm .cv__tw, .cv--arm .cv__r, .cv--arm .cv__ax, .cv--arm .cv__med, .cv--arm .cv__res { opacity: 0; }
+.cv--arm .cv__card { transform: translateY(14px); }
+.cv--arm .cv__r { transform: translateY(8px); }
+.cv--arm .cv__band { transform: scaleX(0); }
+.cv--arm .cv__med { transform: scaleY(.2); }
+.cv--arm .cv__res { transform: translateY(10px); }
+.cv--arm .cv__m span:first-child { opacity: 0; }
+.cv--arm .cv__x { opacity: 0; }
+
+.cv--arm.s1 .cv__card { opacity: 1; transform: none; transition: opacity .5s var(--in), transform .6s var(--in); }
+.cv--arm.s2 .cv__tw { opacity: 1; transition: opacity .35s var(--in); }
+.cv--arm.s2 .cv__r { opacity: 1; transform: none; transition: opacity .42s var(--in), transform .5s var(--in); transition-delay: calc(.2s + var(--i) * .11s); }
+.cv--arm.s3 .cv__m span:first-child { opacity: 1; transition: opacity .2s var(--in); transition-delay: calc(var(--i) * .06s); }
+.cv--arm .cv__r.is-out > * { color: inherit; text-decoration-color: transparent; transition: color .4s var(--mv), text-decoration-color .4s var(--mv); }
+.cv--arm .cv__r.is-out .cv__m { color: var(--acc); }
+.cv--arm.s3b .cv__r.is-out > * { color: #7A8781; text-decoration-color: rgba(15,26,22,.35); }
+.cv--arm .cv__r.is-out .cv__m span:first-child { text-decoration-color: transparent; transition: opacity .2s var(--in), text-decoration-color .4s var(--mv); }
+.cv--arm.s3b .cv__r.is-out .cv__m span:first-child { text-decoration-color: currentColor; }
+.cv--arm.s3b .cv__x { opacity: 1; transition: opacity .35s var(--in) .15s; }
+.cv--arm.s4 .cv__ax { opacity: 1; transition: opacity .3s var(--in); }
+.cv--arm.s4 .cv__band { transform: none; transition: transform .7s var(--in) .15s; }
+.cv--arm.s4 .cv__med { opacity: 1; transform: none; transition: opacity .3s var(--in) .55s, transform .45s var(--in) .55s; }
+.cv--arm.s4 .cv__res { opacity: 1; transform: none; transition: opacity .5s var(--in) .8s, transform .6s var(--in) .8s; }
+
+@media (max-width: 860px) {
+  .band__img.cv { order: 0; min-height: 0; }
+}
+@media (max-width: 860px) { .band__g { grid-template-columns: minmax(0, 1fr); } }
+/* mobil: řádek prodeje = 2 řádky (ulice + Kč/m², pod tím údaje), nic se neořezává */
+@media (max-width: 560px) {
+  .cv { padding: 24px 16px; }
+  .cv__st { grid-template-columns: repeat(2, 1fr); gap: 10px 14px; }
+  .cv__tw { padding: 2px 12px; }
+  .cv__tb, .cv__tb tbody { display: block; }
+  .cv__tb thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .cv__tb tr { display: flex; flex-wrap: wrap; align-items: baseline; padding: 8px 0; }
+  .cv__tb tbody tr + tr { border-top: 1px solid #EDF1EF; }
+  .cv__tb tbody tr + tr > * { border-top: 0; }
+  .cv__tb th, .cv__tb td { padding: 0; text-align: left; }
+  .cv__tb th:first-child { flex: 1 0 55%; font-weight: 600; font-size: var(--t16); }
+  .cv__tb td { order: 3; margin-right: 12px; color: var(--ink-2); }
+  .cv__tb td:nth-of-type(4)::after { content: " Kč"; }
+  .cv__tb td.cv__m > span:first-child { min-width: 0; }
+  .cv__tb td.cv__m { order: 2; flex: 0 0 45%; margin-right: 0; text-align: right; font-size: var(--t16); color: var(--acc); }
+  .cv__m > span:first-child::after { content: " Kč/m²"; font-weight: 500; font-size: var(--t14); }
+  .cv__x { display: block; }
+  .cv__res strong { font-size: var(--t32); }
+}
+@media (prefers-reduced-motion: reduce) { .cv * { transition: none !important; } }

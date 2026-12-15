@@ -24,6 +24,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,400..600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,400..600&display=swap"></noscript>
 <link rel="preload" as="image" media="(max-width: 760px)" href="video/hero-video-poster-800.webp" fetchpriority="high"><link rel="preload" as="image" media="(min-width: 761px)" href="video/hero-video-poster.webp" fetchpriority="high">
 <link rel="stylesheet" href="v32.css">
+<link rel="stylesheet" href="cena-anim.css"><link rel="stylesheet" href="ctv.css">
 <!--LD-->
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -74,8 +75,8 @@
   <div class="w hero__in">
     <div class="hero__t">
       <p class="hero__k">Realitní kancelář · Ostrava a&nbsp;okolí</p>
-      <h1 id="h1">Simona Svobodová.<br>Prodej v&nbsp;Ostravě, písemně.</h1>
-      <p class="lead">Realitní kancelář pro Ostravu a&nbsp;okolí: prodej, ocenění, nákup a&nbsp;pronájem. Každý slib dostanete písemně a&nbsp;za kancelář ručím osobně.</p>
+      <h1 id="h1">Víte, za kolik prodáte byt v&nbsp;Ostravě?</h1>
+      <p class="lead">Orientační cenu zjistíte hned podle čtvrti a&nbsp;plochy. Do 48 hodin k&nbsp;ní dostanete písemné ocenění podložené skutečnými prodeji z&nbsp;katastru.</p>
       <p class="hero__cta"><a class="btn btn--g" href="#cena">Zjistit cenu bytu <i class="ar" aria-hidden="true">↓</i></a></p>
       <p class="hero__tel">nebo rovnou zavolejte <a href="tel:+420778033655">778 033 655</a></p>
       <ul class="hero__p" aria-label="Co u nás dostanete navíc">
@@ -134,20 +135,26 @@
     <div class="dev" role="group" aria-label="Ukázkový páteční report v notebooku a v telefonu">
       <div class="lap">
         <div class="lap__scr">
-          <article class="mail" aria-label="Ukázkový páteční report">
-            <div class="mail__bar"><span>Doručená pošta</span><span>pátek 26. 2. 2027, 16:00</span></div>
-            <p class="mail__od">Simona Svobodová, SVOBODOVA<span class="wm__dot">.</span> GROUP</p>
-            <h3 class="mail__s">Týden 3: byt 3+1 Poruba, 4&nbsp;150&nbsp;000&nbsp;Kč</h3>
-            <ul class="mail__n">
-              <li><b data-n="612">612</b> zobrazení</li><li><b data-n="9">9</b> dotazů</li><li><b data-n="4">4</b> prohlídky</li><li><b>0</b> nabídek</li>
-            </ul>
-            <h4>Z&nbsp;prohlídek</h4>
-            <ul class="mail__l">
-              <li><b>Zájemce A.</b> Líbí se kuchyň i&nbsp;koupelna, ptal se na poplatky za správu.</li>
-              <li><b>Zájemce B.</b> Pár s&nbsp;dítětem. Líbí se balkon, váhá kvůli 5. patru.</li>
-              <li><b>Zájemce C.</b> Investor. Chce vidět srovnatelné prodeje v&nbsp;Porubě.</li>
-            </ul>
-            <p class="mail__r"><b>Co z&nbsp;toho plyne.</b> Cenu doporučuji ponechat. Kuchyň na hlavní fotce je tmavší než ve skutečnosti, fotku vyměníme.</p>
+          <article class="mail" aria-label="Ukázkový páteční report (data jsou ukázková)">
+            <div class="mail__top" aria-hidden="true"><span>Pošta</span><span class="mail__uk">ukázka</span><span class="mail__ctl"><i></i><i></i><i></i></span></div>
+            <div class="mail__app">
+              <ul class="mail__fd" aria-hidden="true"><li class="on"><i></i>Doručená<b>1</b></li><li><i></i>Označené</li><li><i></i>Odeslané</li><li><i></i>Archiv</li></ul>
+              <div class="mail__msg">
+                <div class="mail__hd"><span class="mail__av" aria-hidden="true">SS</span><p><b>Simona Svobodová</b><span>SVOBODOVA<span class="wm__dot">.</span> GROUP</span></p><span class="mail__tm">pá 16:00</span></div>
+                <h3 class="mail__s">Týden 3: byt 3+1 Poruba, 4&nbsp;150&nbsp;000&nbsp;Kč</h3>
+                <ul class="mail__n">
+                  <li class="mail__z"><span><b data-n="612">612</b> zobrazení</span><span class="mail__g" aria-label="Zobrazení po týdnech: 248, 391, 612"><i></i><i></i><i></i></span></li><li><b data-n="9">9</b> dotazů</li><li><b data-n="4">4</b> prohlídky</li><li><b>0</b> nabídek</li>
+                </ul>
+                <h4>Z&nbsp;prohlídek</h4>
+                <ul class="mail__l">
+                  <li><b>Zájemce A</b><span>Líbí se kuchyň, ptal se na fond oprav.</span></li>
+                  <li><b>Zájemce B</b><span>Pár s&nbsp;dítětem, váhá kvůli 5. patru.</span></li>
+                  <li><b>Zájemce C</b><span>Investor, chce srovnatelné prodeje.</span></li>
+                </ul>
+                <p class="mail__r"><b>Doporučení.</b> Cenu ponechat. Hlavní fotku kuchyně vyměníme za světlejší.</p>
+                <p class="mail__f">Další report: pátek 5. 3. v&nbsp;16:00</p>
+              </div>
+            </div>
           </article>
         </div>
         <div class="lap__base" aria-hidden="true"></div>
@@ -156,10 +163,9 @@
         <div class="phn__scr">
           <p class="phn__d">pátek 26. února</p>
           <p class="phn__t">16:00</p>
-          <div class="phn__n"><p class="phn__a"><span>Prodejní deník</span><span>teď</span></p><p class="phn__h">Páteční report je tady</p><p>Týden 3: 4 prohlídky, 9 dotazů. Cenu doporučuji ponechat.</p></div>
-          <div class="phn__c"><p class="phn__a"><span>Zobrazení po týdnech</span></p>
-            <svg viewBox="0 0 120 56" width="100%" height="56"><rect x="4" y="30" width="28" height="26" rx="3"/><rect x="46" y="16" width="28" height="40" rx="3"/><rect class="on" x="88" y="2" width="28" height="54" rx="3"/></svg>
-            <p class="phn__l"><span>T1</span><span>T2</span><span>T3</span></p>
+          <div class="phn__n"><p class="phn__a"><span><i></i>Prodejní deník</span><span>teď</span></p><p class="phn__h">Páteční report je tady</p><p>Týden 3: byt 3+1 Poruba, 4&nbsp;150&nbsp;000&nbsp;Kč</p></div>
+          <div class="phn__c"><p class="phn__a"><span>Zobrazení</span><span>ukázka</span></p>
+            <div class="phn__g"><span><b>248</b><i></i>T1</span><span><b>391</b><i></i>T2</span><span class="on"><b>612</b><i></i>T3</span></div>
           </div>
         </div>
       </div>
@@ -180,7 +186,7 @@
     </div>
     <div class="nab__g">
       <article class="it" data-t="byt">
-        <a class="it__img" href="byt-3-1-poruba.html"><img src="img/d-byt-1-800.webp" srcset="img/d-byt-1-480.webp 480w, img/d-byt-1-800.webp 800w, img/d-byt-1-960.webp 960w" sizes="(max-width: 760px) 100vw, 33vw" width="960" height="720" alt="Byt 3+1 v Porubě: obývací pokoj s červeným křeslem a velkým oknem (ilustrační foto)" loading="lazy"><span class="it__tag">Poruba</span></a>
+        <a class="it__img" href="byt-3-1-poruba.html"><img src="img/d-byt-1-800.webp" srcset="img/d-byt-1-480.webp 480w, img/d-byt-1-800.webp 800w, img/d-byt-1-960.webp 960w" sizes="(max-width: 760px) 100vw, 33vw" width="960" height="720" alt="Byt 3+1 v Porubě: obývací pokoj s červeným křeslem a velkým oknem (ilustrační foto)" loading="lazy"><span class="it__tag">Poruba</span><span class="it__demo">Ukázka</span></a>
         <div class="it__b">
           <h3><a href="byt-3-1-poruba.html">Byt 3+1, Ostrava-Poruba</a></h3>
           <p class="it__m">68 m² · 5. patro · výtah · balkon</p>
@@ -189,7 +195,7 @@
         </div>
       </article>
       <article class="it" data-t="byt">
-        <a class="it__img" href="byt-4-kk-zabreh.html"><img src="img/d-byt-3-800.webp" srcset="img/d-byt-3-480.webp 480w, img/d-byt-3-800.webp 800w, img/d-byt-3-960.webp 960w" sizes="(max-width: 760px) 100vw, 33vw" width="960" height="720" alt="Byt 4+kk v Zábřehu: obývací pokoj se šedou pohovkou (ilustrační foto)" loading="lazy"><span class="it__tag">Zábřeh</span></a>
+        <a class="it__img" href="byt-4-kk-zabreh.html"><img src="img/d-byt-3-800.webp" srcset="img/d-byt-3-480.webp 480w, img/d-byt-3-800.webp 800w, img/d-byt-3-960.webp 960w" sizes="(max-width: 760px) 100vw, 33vw" width="960" height="720" alt="Byt 4+kk v Zábřehu: obývací pokoj se šedou pohovkou (ilustrační foto)" loading="lazy"><span class="it__tag">Zábřeh</span><span class="it__demo">Ukázka</span></a>
         <div class="it__b">
           <h3><a href="byt-4-kk-zabreh.html">Byt 4+kk, Ostrava-Zábřeh</a></h3>
           <p class="it__m">98 m² · terasa 18 m² · garážové stání</p>
@@ -198,7 +204,7 @@
         </div>
       </article>
       <article class="it" data-t="byt">
-        <a class="it__img" href="byt-2-kk-moravska-ostrava.html"><img src="img/d-byt-4-800.webp" srcset="img/d-byt-4-480.webp 480w, img/d-byt-4-800.webp 800w, img/d-byt-4-960.webp 960w" sizes="(max-width: 760px) 100vw, 33vw" width="960" height="720" alt="Byt 2+kk v Moravské Ostravě: pokoj s dřevěnou podlahou a okny do ulice (ilustrační foto)" loading="lazy"><span class="it__tag">Moravská Ostrava</span></a>
+        <a class="it__img" href="byt-2-kk-moravska-ostrava.html"><img src="img/d-byt-4-800.webp" srcset="img/d-byt-4-480.webp 480w, img/d-byt-4-800.webp 800w, img/d-byt-4-960.webp 960w" sizes="(max-width: 760px) 100vw, 33vw" width="960" height="720" alt="Byt 2+kk v Moravské Ostravě: pokoj s dřevěnou podlahou a okny do ulice (ilustrační foto)" loading="lazy"><span class="it__tag">Moravská Ostrava</span><span class="it__demo">Ukázka</span></a>
         <div class="it__b">
           <h3><a href="byt-2-kk-moravska-ostrava.html">Byt 2+kk, Moravská Ostrava</a></h3>
           <p class="it__m">46 m² · 3. patro · cihlový dům</p>
@@ -224,9 +230,35 @@
         <p class="band__f">Ocenění zdarma, písemně do 48&nbsp;h.</p>
         <a class="btn" href="#cena">Spočítat orientační cenu <i class="ar" aria-hidden="true">↗</i></a>
       </div>
-      <figure class="band__img">
-        <img src="img/ostrava-vily-1300-1200.webp" srcset="img/ostrava-vily-1300-480.webp 480w, img/ostrava-vily-1300-800.webp 800w, img/ostrava-vily-1300-1200.webp 1200w, img/ostrava-vily-1300-1300.webp 1300w" sizes="(max-width: 860px) 100vw, 50vw" width="1300" height="900" alt="Vilová čtvrť v Ostravě z věže Nové radnice" loading="lazy">
-        <figcaption class="band__cr">Foto: vilová čtvrť z věže Nové radnice, Palickap, CC BY-SA 4.0</figcaption>
+      <figure class="band__img cv" aria-labelledby="cv-cap">
+        <div class="cv__hd"><p class="cv__t">Jak vzniká cena: byt 3+1 v&nbsp;Porubě</p><p class="cv__demo">DEMO data</p></div>
+        <ol class="cv__st">
+          <li data-s="1"><b>1</b> Zadáte byt</li>
+          <li data-s="2"><b>2</b> Prodeje z&nbsp;katastru</li>
+          <li data-s="3"><b>3</b> Přepočet na m²</li>
+          <li data-s="4"><b>4</b> Rozpětí ceny</li>
+        </ol>
+        <div class="cv__card" data-p="1"><span>Byt 3+1</span><span>68&nbsp;m²</span><span>Poruba</span><span>5.&nbsp;patro</span></div>
+        <div class="cv__tw" data-p="2">
+          <table class="cv__tb">
+            <caption class="vh">Srovnatelné prodeje bytů v Porubě (ukázková data)</caption>
+            <thead><tr><th scope="col">Ulice</th><th scope="col">Disp.</th><th scope="col">Plocha</th><th scope="col">Prodej</th><th scope="col">Cena, Kč</th><th scope="col" class="cv__m">Kč/m²</th></tr></thead>
+            <tbody>
+              <tr class="cv__r" style="--i:0"><th scope="row">Hlavní třída</th><td>3+1</td><td>72&nbsp;m²</td><td>10/2026</td><td>4&nbsp;020&nbsp;000</td><td class="cv__m"><span data-cv="55833">55&nbsp;833</span></td></tr>
+              <tr class="cv__r" style="--i:1"><th scope="row">Opavská</th><td>3+1</td><td>66&nbsp;m²</td><td>09/2026</td><td>3&nbsp;500&nbsp;000</td><td class="cv__m"><span data-cv="53030">53&nbsp;030</span></td></tr>
+              <tr class="cv__r is-out" style="--i:2"><th scope="row">Dělnická</th><td>3+1</td><td>74&nbsp;m²</td><td>09/2026</td><td>3&nbsp;450&nbsp;000</td><td class="cv__m"><span data-cv="46622">46&nbsp;622</span><span class="cv__x"> vyřazeno</span></td></tr>
+              <tr class="cv__r" style="--i:3"><th scope="row">Francouzská</th><td>2+1</td><td>58&nbsp;m²</td><td>08/2026</td><td>3&nbsp;310&nbsp;000</td><td class="cv__m"><span data-cv="57069">57&nbsp;069</span></td></tr>
+              <tr class="cv__r" style="--i:4"><th scope="row">Svazácká</th><td>3+1</td><td>69&nbsp;m²</td><td>07/2026</td><td>3&nbsp;780&nbsp;000</td><td class="cv__m"><span data-cv="54783">54&nbsp;783</span></td></tr>
+              <tr class="cv__r is-out" style="--i:5"><th scope="row">Hlavní třída</th><td>3+kk</td><td>64&nbsp;m²</td><td>06/2026</td><td>4&nbsp;150&nbsp;000</td><td class="cv__m"><span data-cv="64844">64&nbsp;844</span><span class="cv__x"> vyřazeno</span></td></tr>
+              <tr class="cv__r" style="--i:6"><th scope="row">Dělnická</th><td>3+1</td><td>70&nbsp;m²</td><td>05/2026</td><td>4&nbsp;100&nbsp;000</td><td class="cv__m"><span data-cv="58571">58&nbsp;571</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cv__rg" data-p="4">
+          <div class="cv__ax"><div class="cv__band" style="left:25.3%;right:calc(100% - 71.4%);--o:50.6%"></div><i style="left:25.3%"></i><i style="left:39.9%"></i><i style="left:48.6%"></i><i style="left:58.9%"></i><i style="left:71.4%"></i><span class="cv__med" style="left:48.6%"><span>medián 55&nbsp;833&nbsp;Kč/m²</span></span></div>
+          <p class="cv__res"><span>53&nbsp;030 – 58&nbsp;571&nbsp;Kč/m² × 68&nbsp;m²</span><strong>3,6 – 4,0&nbsp;mil.&nbsp;Kč</strong></p>
+        </div>
+        <figcaption id="cv-cap" class="cv__cap">Ukázková data, skutečné ocenění vychází z&nbsp;katastru nemovitostí. Přeškrtnuté prodeje se příliš odchylují a do výpočtu nevstupují.</figcaption>
       </figure>
     </div>
   </div>
@@ -238,15 +270,16 @@
       <div><h2 id="h-ctv">Kde v&nbsp;Ostravě prodáváme</h2></div>
       <p class="sec__p">Cenu stanovujeme podle prodejů v&nbsp;konkrétní čtvrti, ne podle průměru za město. Klepněte na čtvrť a&nbsp;kalkulačka ji předvyplní.</p>
     </div>
-    <ol class="ctv__l">
-      <li><a href="#cena" data-o="62000"><b>Moravská Ostrava a&nbsp;Přívoz</b><span>Historické centrum, cihlové činžovní domy.</span><em>62&nbsp;000&nbsp;Kč/m²</em><i style="--p:1" aria-hidden="true"></i></a></li>
-      <li><a href="#cena" data-o="56000"><b>Poruba</b><span>Plánované sídliště z&nbsp;50. let u&nbsp;kampusu VŠB.</span><em>56&nbsp;000&nbsp;Kč/m²</em><i style="--p:.903" aria-hidden="true"></i></a></li>
-      <li><a href="#cena" data-o="52000"><b>Zábřeh</b><span>Ostrava-Jih, panelová sídliště a&nbsp;Bělský les.</span><em>52&nbsp;000&nbsp;Kč/m²</em><i style="--p:.839" aria-hidden="true"></i></a></li>
-      <li><a href="#cena" data-o="50000"><b>Výškovice</b><span>Ostrava-Jih, klidné sídliště u&nbsp;lesa.</span><em>50&nbsp;000&nbsp;Kč/m²</em><i style="--p:.806" aria-hidden="true"></i></a></li>
-      <li><a href="#cena" data-o="47000"><b>Hrabůvka</b><span>Ostrava-Jih, sídliště u&nbsp;dálničního přivaděče.</span><em>47&nbsp;000&nbsp;Kč/m²</em><i style="--p:.758" aria-hidden="true"></i></a></li>
-      <li><a href="#cena" data-o="44000"><b>Vítkovice</b><span>Bývalé železárny, Dolní oblast je národní kulturní památka.</span><em>44&nbsp;000&nbsp;Kč/m²</em><i style="--p:.71" aria-hidden="true"></i></a></li>
+    <ol class="ctv__l ctv__l--f">
+      <li><a href="#cena" data-o="62000"><span class="ctv__img"><img src="img/ctv-centrum-800.webp" srcset="img/ctv-centrum-480.webp 480w, img/ctv-centrum-800.webp 800w, img/ctv-centrum-1200.webp 1200w" sizes="(max-width: 620px) 112px, (max-width: 1080px) 46vw, 31vw" width="1200" height="900" alt="Moravská Ostrava z výšky, střechy centra" loading="lazy"></span><b>Moravská Ostrava</b><span>Historické centrum a&nbsp;Přívoz, cihlové činžovní domy.</span><em>62&nbsp;000&nbsp;Kč/m²</em><i style="--p:1" aria-hidden="true"></i><span class="ctv__go">Spočítat cenu</span></a></li>
+      <li><a href="#cena" data-o="56000"><span class="ctv__img"><img src="img/ctv-poruba-800.webp" srcset="img/ctv-poruba-480.webp 480w, img/ctv-poruba-800.webp 800w, img/ctv-poruba-1200.webp 1200w" sizes="(max-width: 620px) 112px, (max-width: 1080px) 46vw, 31vw" width="1200" height="900" alt="Poruba z letadla, sídliště a široké bulváry" loading="lazy"></span><b>Poruba</b><span>Plánované sídliště z&nbsp;50. let u&nbsp;kampusu VŠB.</span><em>56&nbsp;000&nbsp;Kč/m²</em><i style="--p:.903" aria-hidden="true"></i><span class="ctv__go">Spočítat cenu</span></a></li>
+      <li><a href="#cena" data-o="52000"><span class="ctv__img"><img src="img/ctv-zabreh-800.webp" srcset="img/ctv-zabreh-480.webp 480w, img/ctv-zabreh-800.webp 800w, img/ctv-zabreh-1200.webp 1200w" sizes="(max-width: 620px) 112px, (max-width: 1080px) 46vw, 31vw" width="1200" height="900" alt="Ostrava-Jih z letadla, sídliště kolem Bělského lesa" loading="lazy"></span><b>Zábřeh</b><span>Ostrava-Jih, panelová sídliště a&nbsp;Bělský les.</span><em>52&nbsp;000&nbsp;Kč/m²</em><i style="--p:.839" aria-hidden="true"></i><span class="ctv__go">Spočítat cenu</span></a></li>
+      <li><a href="#cena" data-o="50000"><span class="ctv__img"><img src="img/ctv-vyskovice-800.webp" srcset="img/ctv-vyskovice-480.webp 480w, img/ctv-vyskovice-800.webp 800w, img/ctv-vyskovice-1200.webp 1200w" sizes="(max-width: 620px) 112px, (max-width: 1080px) 46vw, 31vw" width="1200" height="900" alt="Sídliště Výškovice za polem" loading="lazy"></span><b>Výškovice</b><span>Ostrava-Jih, klidné sídliště u&nbsp;lesa.</span><em>50&nbsp;000&nbsp;Kč/m²</em><i style="--p:.806" aria-hidden="true"></i><span class="ctv__go">Spočítat cenu</span></a></li>
+      <li><a href="#cena" data-o="47000"><span class="ctv__img"><img src="img/ctv-hrabuvka-800.webp" srcset="img/ctv-hrabuvka-480.webp 480w, img/ctv-hrabuvka-800.webp 800w, img/ctv-hrabuvka-1200.webp 1200w" sizes="(max-width: 620px) 112px, (max-width: 1080px) 46vw, 31vw" width="1200" height="900" alt="Sídliště Hrabůvka s tramvajovou tratí" loading="lazy"></span><b>Hrabůvka</b><span>Ostrava-Jih, sídliště u&nbsp;dálničního přivaděče.</span><em>47&nbsp;000&nbsp;Kč/m²</em><i style="--p:.758" aria-hidden="true"></i><span class="ctv__go">Spočítat cenu</span></a></li>
+      <li><a href="#cena" data-o="44000"><span class="ctv__img"><img src="img/ctv-vitkovice-800.webp" srcset="img/ctv-vitkovice-480.webp 480w, img/ctv-vitkovice-800.webp 800w, img/ctv-vitkovice-1200.webp 1200w" sizes="(max-width: 620px) 112px, (max-width: 1080px) 46vw, 31vw" width="1200" height="900" alt="Vysoké pece Dolní oblasti Vítkovice" loading="lazy"></span><b>Vítkovice</b><span>Bývalé železárny, Dolní oblast je národní kulturní památka.</span><em>44&nbsp;000&nbsp;Kč/m²</em><i style="--p:.71" aria-hidden="true"></i><span class="ctv__go">Spočítat cenu</span></a></li>
     </ol>
     <p class="ctv__ft">Mariánské Hory, Slezskou Ostravu, Svinov, Krásné Pole a&nbsp;Hrabovou oceníme po prohlídce. <span>Ceny za m² jsou ukázková data, kancelář je doplní z&nbsp;katastru.</span></p>
+    <p class="ctv__kr">Fotky čtvrtí (Wikimedia Commons): Oleksandr Dede, CC BY-SA 4.0 · Marek Ślusarczyk (Tupungato), CC BY 3.0 (Poruba, Ostrava-Jih) · viandisto, CC BY 3.0 · Olos88, CC0 · Palickap, CC BY-SA 4.0.</p>
   </div>
 </section>
 
@@ -431,5 +464,6 @@
   <p>Náhled v32: znění závazků je ukázkové, potvrdí ho Simona.</p>
 </section>
 <script src="v32.js" defer></script>
+<script src="cena-anim.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,18 @@
+# Fotky ostravských čtvrtí (Wikimedia Commons) – 2026-12-15
+
+Soubory: `v32/img/ctv-<slug>-{480,800,1200}.webp` (ořez 4:3, WebP q78, 800 px všude pod 160 KB). Kontaktní list: `09-pokusy/render-v32/ctv-foto-list.jpg`. Originály: scratchpad `ctv-dl/<slug>/orig.jpg`.
+Licence a autor ověřeny přes Commons API (imageinfo extmetadata) 2026-12-15. Žádné AI, NC ani ND.
+
+| slug | stav | soubor na Commons | URL | autor | licence | co je na fotce | kredit |
+|---|---|---|---|---|---|---|---|
+| centrum | hotovo (kompromis: Moravská Ostrava, ne přímo Masarykovo nám.) | File:Ostrava, Stadler Tango NF2 č. 1733 View from Tieto Towers.jpg (5568x3276) | https://commons.wikimedia.org/wiki/File:Ostrava,_Stadler_Tango_NF2_%C4%8D._1733_View_from_Tieto_Towers.jpg | Oleksandr Dede | CC BY-SA 4.0 | Pohled z výšky (podle názvu z Tieto Towers) na bloky činžovních domů a tramvaj Stadler Tango; přesná ulice NEOVĚŘENO (popis na Commons je jen název). | Foto: Oleksandr Dede, CC BY-SA 4.0 |
+| poruba | hotovo (letadlo, lehká dymka; upraven kontrast a sytost) | File:004 Poruba and Svinov district of Ostrava, Czech Republic - aerial view.jpg (2400x1600) | https://commons.wikimedia.org/wiki/File:004_Poruba_and_Svinov_district_of_Ostrava,_Czech_Republic_-_aerial_view.jpg | Marek Ślusarczyk (Tupungato) | CC BY 3.0 | Letecký pohled na čtvrti Poruba a Svinov v Ostravě (popis Commons). | Foto: Marek Ślusarczyk (Tupungato), CC BY 3.0 |
+| zabreh | hotovo s výhradou: NEOVĚŘENO, že jde přesně o Zábřeh (Commons: "Ostrava-Jih"); upraven kontrast a sytost | File:005 Ostrava Jih, Czech Republic - aerial view.jpg (2592x1728) | https://commons.wikimedia.org/wiki/File:005_Ostrava_Jih,_Czech_Republic_-_aerial_view.jpg | Marek Ślusarczyk (Tupungato) | CC BY 3.0 | Letecký pohled na městský obvod Ostrava-Jih, uprostřed velký les se sídlištěm (popis Commons: "Ostrava-Jih district"). Pojmenování lesa jako Bělský les a konkrétní sídliště NEOVĚŘENO. | Foto: Marek Ślusarczyk (Tupungato), CC BY 3.0 |
+| vyskovice | hotovo (slabší: ne z výšky, 1600 px zdroj) | File:Výškovice - panoramio.jpg (1600x1200) | https://commons.wikimedia.org/wiki/File:V%C3%BD%C5%A1kovice_-_panoramio.jpg | viandisto | CC BY 3.0 | Panelová a cihlová sídliště za polem (popis Commons je jen "Výškovice"; v kategorii Výškovice (Ostrava)). Les na záběru není. Lepší letecký záběr Výškovic NEOVĚŘENO (nenalezen), náhrada: crop z 005 Ostrava Jih. | Foto: viandisto, CC BY 3.0 |
+| hrabuvka | hotovo (z mostu/nadhledu, ne letecké) | File:Hrabůvka, Ostrava.jpg (4032x3024) | https://commons.wikimedia.org/wiki/File:Hrabůvka,_Ostrava.jpg | Olos88 | CC0 | Pohled na čtvrť Hrabůvka: široká silnice s tramvajovou tratí a panelovými věžáky; popis: na místě do 1959 fungovalo letiště Hrabůvka. | Foto: Olos88, CC0 (kredit není povinný) |
+| vitkovice | hotovo (u země, ne z výšky) | File:Ostrava, Dolní oblast Vítkovice, vysoká pec č. 4 a GONG.jpg (4608x3456) | https://commons.wikimedia.org/wiki/File:Ostrava,_Dolní_oblast_Vítkovice,_vysoká_pec_č._4_a_GONG.jpg | Palickap | CC BY-SA 4.0 | Vysoké pece a potrubní mosty Dolní oblasti Vítkovice za slunečného dne (podle názvu pec č. 4 a GONG; Gong v záběru NEOVĚŘENO, popis je jen "Ostrava, Czechia"). | Foto: Palickap, CC BY-SA 4.0 |
+
+## Slabá místa
+- Letecké záběry Poruby a Jihu jsou z letadla (Tupungato), s dymkou; upraveno ffmpeg eq (kontrast/sytost), ostrost je omezená zdrojem (2400/2592 px).
+- Nenalezeno v kvalitě: letecký záběr Výškovic, Zábřehu, Bolt Tower z výšky, Masarykovo nám. z výšky (výhledy z věže Nové radnice jsou zamlžené).
+- Nejsou použity autorské úpravy kromě ořezu 4:3 a tonální korekce u poruba/zabreh.
