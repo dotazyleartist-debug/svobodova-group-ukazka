@@ -1,0 +1,51 @@
+/* v32 kolo 6: sekce „Vše zařídíme za vás“ – dvě dráhy po fázích prodeje: Zařídíme my (hustá) × Uděláte vy (téměř prázdná). Bez ikon, bez karet. */
+.vz { background: #fff; }
+.vz__hd { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gap); align-items: end; margin-bottom: clamp(40px, 5vw, 64px); }
+.vz__hd > div { grid-column: 1 / 8; }
+.vz__hd h2 { max-width: 18ch; }
+.vz__hd > p { grid-column: 9 / 13; color: var(--ink-2); }
+/* Hlavička drah: velká čísla – sdělení na první pohled */
+.vz__k, .vz__ph { display: grid; grid-template-columns: 3fr 6fr 3fr; column-gap: var(--gap); }
+.vz__k { align-items: end; padding-bottom: 20px; border-bottom: 2px solid var(--ink); }
+.vz__k > p { display: grid; gap: 4px; }
+.vz__k > p:first-child { grid-column: 2; }
+.vz__k b { font-size: var(--t76); font-weight: 650; letter-spacing: -.045em; line-height: .95; font-variant-numeric: tabular-nums; }
+.vz__k span { font-size: var(--t16); font-weight: 600; color: var(--ink-2); }
+.vz__k .vz__kv { padding: 0 24px; }
+.vz__k .vz__kv b { color: var(--acc); }
+/* Fáze */
+.vz__ph { border-bottom: 1px solid var(--line-2); }
+.vz__pt { padding: 26px 0; font-size: var(--t20); font-weight: 650; letter-spacing: -.015em; line-height: 1.25; }
+.vz__pt small { display: block; font-size: var(--t14); font-weight: 600; color: var(--acc); letter-spacing: 0; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+.vz__my { list-style: none; }
+.vz__my li { display: grid; grid-template-columns: minmax(0, 15ch) minmax(0, 1fr); gap: 4px 24px; padding: 22px 0; }
+.vz__my li + li { border-top: 1px solid var(--line); }
+.vz__my b { font-weight: 650; font-size: var(--t18); letter-spacing: -.01em; line-height: 1.35; }
+.vz__my span { color: var(--ink-2); font-size: var(--t16); line-height: 1.5; }
+.vz__my em { font-style: normal; font-size: var(--t14); font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+/* Dráha „vy“: souvislý tónovaný pruh přes všechny fáze */
+.vz__vy { background: var(--acc-bg); padding: 24px; }
+.vz__vy p { font-size: var(--t16); color: var(--ink-2); line-height: 1.45; }
+.vz__vy p b { display: block; color: var(--ink); font-size: var(--t18); font-weight: 650; letter-spacing: -.01em; margin-bottom: 4px; }
+.vz__vy--a p b { color: var(--acc-h); }
+.vz__vy--a { box-shadow: inset 3px 0 0 var(--acc); }
+.vz__ft { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: 40px; }
+.vz__ft p { max-width: 62ch; color: var(--ink-2); }
+.vz__ft p b { color: var(--ink); }
+.vz__note { margin-top: 20px; font-size: var(--t14); color: var(--ink-2); }
+@media (max-width: 1060px) {
+  .vz__k, .vz__ph { grid-template-columns: 2fr 6fr 3fr; }
+  .vz__my li { grid-template-columns: 1fr; }
+}
+@media (max-width: 960px) { .vz__hd { display: block; } .vz__hd > p { margin-top: 20px; } }
+@media (max-width: 760px) {
+  .vz__k { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .vz__k > p:first-child { grid-column: 1; }
+  .vz__k .vz__kv { padding: 0; }
+  .vz__ph { display: block; padding-bottom: 24px; }
+  .vz__pt { padding: 24px 0 4px; }
+  .vz__my li { padding: 16px 0; }
+  .vz__vy { padding: 16px 18px; margin-top: 4px; border-radius: 12px; }
+  .vz__vy:not(.vz__vy--a) { background: none; padding: 8px 0 0; border-radius: 0; }
+  .vz__vy:not(.vz__vy--a) p b { display: inline; font-size: var(--t16); margin: 0 4px 0 0; }
+}
