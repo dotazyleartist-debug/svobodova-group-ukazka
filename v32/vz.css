@@ -33,6 +33,13 @@
 .vz__ft p { max-width: 62ch; color: var(--ink-2); }
 .vz__ft p b { color: var(--ink); }
 .vz__note { margin-top: 20px; font-size: var(--t14); color: var(--ink-2); }
+
+/* Štítky u úkonů: platíte zvlášť (fakt) × ukázka (kancelář nepotvrdila) */
+.vz__my span em { display: inline-block; margin: 6px 6px 0 0; padding: 2px 8px; border-radius: 6px; font-size: var(--t14); line-height: 1.5; }
+.vz__my .vz__z { background: var(--bg-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+.vz__my .vz__d { background: none; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); font-weight: 500; }
+.vz__vy p + p { margin-top: 18px; }
+.vz__act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
 @media (max-width: 1060px) {
   .vz__k, .vz__ph { grid-template-columns: 2fr 6fr 3fr; }
   .vz__my li { grid-template-columns: 1fr; }
@@ -49,3 +56,9 @@
   .vz__vy:not(.vz__vy--a) { background: none; padding: 8px 0 0; border-radius: 0; }
   .vz__vy:not(.vz__vy--a) p b { display: inline; font-size: var(--t16); margin: 0 4px 0 0; }
 }
+
+/* k6 design-eye: DEMO štítek ztlumený, vždy na vlastním řádku; mobil: krok „vy“ hned pod názvem fáze */
+.vz__my span em.vz__d { display: block; width: max-content; max-width: 100%; margin-top: 6px; padding: 0; box-shadow: none; font-size: var(--t14); font-weight: 500; color: var(--ink-2); }
+.vz__my span em.vz__d::before { content: "Ukázka: "; font-weight: 600; }
+@media (min-width: 961px) { .vz__hd h2 { max-width: none; } }
+@media (max-width: 760px) { .vz__ph { display: flex; flex-direction: column; } .vz__pt { order: 0; } .vz__vy { order: 1; margin: 4px 0 8px; } .vz__my { order: 2; } }
