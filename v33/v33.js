@@ -192,4 +192,52 @@
     document.getElementById("form-msg").textContent =
       "Děkujeme. Toto je ukázka webu, zpráva se zatím nikam neodeslala. Volejte prosím +420 737 788 133.";
   });
+
+  /* --- v33-top: odhalení při scrollu (jen s JS a bez reduced-motion) --- */
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calm && "IntersectionObserver" in window) {
+    const sel = ".sec__head, .phead .wrap, .cards > li, .mag > li, .svc > li, .ide__list > li, .ide__in, .dev__full, .facts, .story, .gal, .dblock, .lok > *, .agents__in > *, .srv__i, .stats > li, .refs > li, .phil > li, .duo > article, .studio__in > *, .split > *, .kon > *";
+    const els = [...document.querySelectorAll(sel)];
+    const rio = new IntersectionObserver((es) => es.forEach((en) => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add("is-in");
+      rio.unobserve(en.target);
+    }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    els.forEach((el) => {
+      const sib = el.parentElement ? [...el.parentElement.children].filter((c) => els.includes(c)) : [];
+      el.style.setProperty("--d", Math.min(sib.indexOf(el), 5) * 80 + "ms");
+      el.classList.add("rv");
+      rio.observe(el);
+    });
+    document.documentElement.classList.add("has-rv");
+  }
+
+  /* --- v33-top: fotoprohlídka v hero detailu (play, časová osa, celá obrazovka) --- */
+  const tour = document.querySelector("[data-tour]");
+  if (tour) {
+    const slides = [...tour.querySelectorAll(".tour__s")];
+    const play = tour.querySelector(".tour__play"), bar = tour.querySelector(".tour__bar i"), time = tour.querySelector(".tour__t");
+    const per = 6000, total = slides.length * per, fmt = (ms) => { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+    let t0 = 0, acc = 0, raf = 0, on = false, cur = 0;
+    time.textContent = "0:00 / " + fmt(total);
+    const show = (i) => { if (i === cur) return; slides[cur].classList.remove("is-on"); slides[i].classList.add("is-on"); cur = i; };
+    const tick = (now) => {
+      const t = Math.min(acc + now - t0, total);
+      bar.style.transform = "scaleX(" + t / total + ")";
+      time.textContent = fmt(t) + " / " + fmt(total);
+      show(Math.min(Math.floor(t / per), slides.length - 1));
+      if (t >= total) { stop(); acc = 0; return; }
+      raf = requestAnimationFrame(tick);
+    };
+    const stop = () => { if (on) acc += performance.now() - t0; on = false; cancelAnimationFrame(raf); tour.classList.remove("is-playing"); play.setAttribute("aria-label", "Spustit fotoprohlídku"); play.setAttribute("aria-pressed", "false"); };
+    play.addEventListener("click", () => {
+      if (on) return stop();
+      on = true; t0 = performance.now(); tour.classList.add("is-playing");
+      play.setAttribute("aria-label", "Pozastavit fotoprohlídku"); play.setAttribute("aria-pressed", "true");
+      raf = requestAnimationFrame(tick);
+    });
+    tour.querySelector("[data-fs]")?.addEventListener("click", () => {
+      if (document.fullscreenElement) document.exitFullscreen(); else tour.requestFullscreen?.();
+    });
+  }
 })();

@@ -75,10 +75,14 @@
 </header>
 
 <main id="obsah">
-<section class="dhero" aria-labelledby="d-h">
-    <picture class="dhero__img">
-      <img src="img/det-hero-1440.webp" srcset="img/det-hero-1024.webp 1024w, img/det-hero-1440.webp 1440w" sizes="100vw" width="1440" height="422" alt="Večerní obývací pokoj s pohovkou, jídelním stolem a prosklenou lodžií s výhledem na Porubu">
-    </picture>
+<section class="dhero" aria-labelledby="d-h" data-tour>
+    <div class="dhero__img">
+      <div class="tour__s is-on"><img src="img/t-byt-obyvak-1400.webp" srcset="img/t-byt-obyvak-800.webp 800w, img/t-byt-obyvak-1400.webp 1400w, img/t-byt-obyvak-2400.webp 2400w" sizes="100vw" width="2400" height="1600" alt="Obývací pokoj za soumraku s pohovkou, travertinovým stolkem a fialovými hortenziemi"></div>
+      <div class="tour__s" aria-hidden="true"><img src="img/t-byt-kuchyn-1400.webp" srcset="img/t-byt-kuchyn-800.webp 800w, img/t-byt-kuchyn-1400.webp 1400w, img/t-byt-kuchyn-2400.webp 2400w" sizes="100vw" width="2400" height="1600" alt="" loading="lazy"></div>
+      <div class="tour__s" aria-hidden="true"><img src="img/t-byt-loznice-1400.webp" srcset="img/t-byt-loznice-800.webp 800w, img/t-byt-loznice-1400.webp 1400w" sizes="100vw" width="2400" height="1600" alt="" loading="lazy"></div>
+      <div class="tour__s" aria-hidden="true"><img src="img/t-byt-koupelna-1400.webp" srcset="img/t-byt-koupelna-800.webp 800w, img/t-byt-koupelna-1400.webp 1400w" sizes="100vw" width="2400" height="1600" alt="" loading="lazy"></div>
+    </div>
+    <button type="button" class="tour__play" aria-label="Spustit fotoprohlídku" aria-pressed="false"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
     <div class="wrap dhero__in">
       <nav class="crumbs" aria-label="Drobečková navigace"><a href="./">Úvod</a><span aria-hidden="true">/</span><a href="nemovitosti.html?typ=prodej">Prodej</a><span aria-hidden="true">/</span><span aria-current="page">Byt 2+kk, Poruba</span></nav>
       <p class="eyebrow">Ostrava – Poruba</p>
@@ -86,11 +90,13 @@
       <span class="dhero__line" aria-hidden="true"></span>
       <p class="dhero__lead">Moderní byt 2+kk s&nbsp;lodžií plný atmosféry.</p>
     </div>
+    <div class="tour__ctl"><div class="wrap"><span class="tour__lbl">Fotoprohlídka</span><span class="tour__t" aria-live="off">0:00</span><span class="tour__bar" aria-hidden="true"><i></i></span></div></div>
     <div class="dhero__tools">
       <button type="button" class="ibtn" data-oblibit aria-pressed="false" aria-label="Uložit do oblíbených"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20Z"/></svg></button>
       <button type="button" class="ibtn" data-sdilet aria-label="Sdílet odkaz na nabídku"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="m8.7 10.8 6.6-4M8.7 13.2l6.6 4"/></svg></button>
+      <button type="button" class="ibtn" data-fs aria-label="Celá obrazovka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
     </div>
-    <p class="hero__note">Ukázková nabídka, vizuál z&nbsp;prezentace klientky</p>
+    <p class="hero__note">Ukázková nabídka, ilustrační vizualizace</p>
   </section>
 
   <nav class="dnav" aria-label="Části nabídky">
@@ -130,7 +136,7 @@
           <p>Hledáte moderní bydlení na skvělé adrese? Tento byt 2+kk v&nbsp;družstevním vlastnictví bez možnosti převodu do osobního nabízí ideální kombinaci komfortu, lokality a&nbsp;skvělé dostupnosti.</p>
           <p>Rekonstrukce v&nbsp;nadčasovém stylu, praktická dispozice a&nbsp;lodžie s&nbsp;příjemným výhledem dělají z&nbsp;této nabídky skvělý start, ať už pro vlastní bydlení, nebo jako chytrou investici.</p>
         </div>
-        <figure class="story__img"><img src="img/det-kuchyn.webp" width="511" height="216" alt="Kuchyňská linka s podsvícením a váza s fialovými hortenziemi" loading="lazy"></figure>
+        <figure class="story__img"><img src="img/t-byt-kuchyn-1400.webp" srcset="img/t-byt-kuchyn-800.webp 800w, img/t-byt-kuchyn-1400.webp 1400w, img/t-byt-kuchyn-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 55vw" width="2400" height="1600" alt="Kuchyně s tmavými dubovými dvířky, kamennou deskou a podsvícením linky" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -139,10 +145,11 @@
     <div class="wrap">
       <h2 class="vh" id="h-gal">Fotogalerie</h2>
       <div class="gal">
-        <button type="button" class="gal__i gal__i--big" data-dlg="galerie-dlg"><img src="img/det-obyvak.webp" width="345" height="141" alt="Obývací pokoj s televizní stěnou a prosklenou lodžií" loading="lazy"></button>
-        <button type="button" class="gal__i" data-dlg="galerie-dlg"><img src="img/det-loznice.webp" width="216" height="141" alt="Ložnice s čalouněným čelem a nepřímým osvětlením" loading="lazy"></button>
-        <button type="button" class="gal__i" data-dlg="galerie-dlg"><img src="img/det-koupelna.webp" width="204" height="141" alt="Koupelna s kulatým podsvíceným zrcadlem" loading="lazy"></button>
-        <button type="button" class="gal__all" data-dlg="galerie-dlg"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11a2 2 0 0 1 2-2h4l2-3h8l2 3h4a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="16" cy="17" r="5"/></svg><span>Zobrazit celou galerii</span><small>(5 fotografií)</small></button>
+        <button type="button" class="gal__i gal__i--big" data-dlg="galerie-dlg"><img src="img/t-byt-obyvak-1400.webp" srcset="img/t-byt-obyvak-800.webp 800w, img/t-byt-obyvak-1400.webp 1400w, img/t-byt-obyvak-2400.webp 2400w" sizes="(max-width: 900px) 50vw, 60vw" width="2400" height="1600" alt="Obývací pokoj za soumraku s pohovkou, travertinovým stolkem a fialovými hortenziemi" loading="lazy"></button>
+        <button type="button" class="gal__i" data-dlg="galerie-dlg"><img src="img/t-byt-loznice-1400.webp" srcset="img/t-byt-loznice-800.webp 800w, img/t-byt-loznice-1400.webp 1400w" sizes="(max-width: 900px) 50vw, 33vw" width="2400" height="1600" alt="Ložnice s lněným povlečením a podsvícenou stěnou z dubových lamel" loading="lazy"></button>
+        <button type="button" class="gal__i" data-dlg="galerie-dlg"><img src="img/t-byt-koupelna-1400.webp" srcset="img/t-byt-koupelna-800.webp 800w, img/t-byt-koupelna-1400.webp 1400w" sizes="(max-width: 900px) 50vw, 33vw" width="2400" height="1600" alt="Koupelna s kulatým podsvíceným zrcadlem a travertinovým umyvadlem" loading="lazy"></button>
+        <button type="button" class="gal__i" data-dlg="galerie-dlg"><img src="img/t-byt-kuchyn-1400.webp" srcset="img/t-byt-kuchyn-800.webp 800w, img/t-byt-kuchyn-1400.webp 1400w, img/t-byt-kuchyn-2400.webp 2400w" sizes="(max-width: 900px) 50vw, 33vw" width="2400" height="1600" alt="Kuchyně s tmavými dubovými dvířky, kamennou deskou a podsvícením linky" loading="lazy"></button>
+        <button type="button" class="gal__all" data-dlg="galerie-dlg"><img class="gal__bg" src="img/t-byt-obyvak-800.webp" width="800" height="533" alt="" loading="lazy"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11a2 2 0 0 1 2-2h4l2-3h8l2 3h4a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="16" cy="17" r="5"/></svg><span>Zobrazit celou galerii</span><small>(4 fotografie)</small></button>
       </div>
     </div>
   </section>
@@ -233,18 +240,17 @@
         <li class="card"><a href="nemovitosti.html?typ=prodej"><span class="card__img"><img class="warm" src="img/ostrava-vily-1300-800.webp" width="800" height="554" alt="Rodinné domy v zeleni" loading="lazy"></span><span class="card__meta">Pražmo</span><strong class="card__t">Dům 5+1 | 160&nbsp;m²</strong><span class="card__price">6&nbsp;600&nbsp;000&nbsp;Kč</span></a></li>
         <li class="card"><a href="nemovitosti.html?typ=prodej"><span class="card__img"><img class="warm" src="img/d-byt-1-480.webp" width="480" height="360" alt="Obývací pokoj s červeným křeslem" loading="lazy"></span><span class="card__meta">Ostrava – Poruba</span><strong class="card__t">3+1 | 74&nbsp;m²</strong><span class="card__price">5&nbsp;150&nbsp;000&nbsp;Kč</span></a></li>
       </ul>
-      <p class="note note--mt">Ukázková data: nabídka, ceny a&nbsp;parametry jsou ilustrační, fotografie interiéru pocházejí z&nbsp;vizuálu klientky.</p>
+      <p class="note note--mt">Ukázková data: nabídka, ceny a&nbsp;parametry jsou ilustrační, fotografie jsou ilustrační vizualizace.</p>
     </div>
   </section>
 
   <dialog class="dlg dlg--gal" id="galerie-dlg" aria-labelledby="dlg-gal-h">
     <div class="dlg__head"><h2 id="dlg-gal-h">Fotogalerie</h2><button type="button" class="dlg__x" aria-label="Zavřít">×</button></div>
     <div class="dlg__grid">
-      <img src="img/det-hero-1440.webp" width="1440" height="422" alt="Obývací pokoj s lodžií večer" loading="lazy">
-      <img src="img/det-kuchyn.webp" width="511" height="216" alt="Kuchyně s podsvícenou linkou" loading="lazy">
-      <img src="img/det-obyvak.webp" width="345" height="141" alt="Obývací pokoj s televizní stěnou" loading="lazy">
-      <img src="img/det-loznice.webp" width="216" height="141" alt="Ložnice" loading="lazy">
-      <img src="img/det-koupelna.webp" width="204" height="141" alt="Koupelna" loading="lazy">
+      <img src="img/t-byt-obyvak-1400.webp" srcset="img/t-byt-obyvak-800.webp 800w, img/t-byt-obyvak-1400.webp 1400w, img/t-byt-obyvak-2400.webp 2400w" sizes="(max-width: 700px) 100vw, 1100px" width="2400" height="1600" alt="Obývací pokoj za soumraku s pohovkou, travertinovým stolkem a fialovými hortenziemi" loading="lazy">
+      <img src="img/t-byt-kuchyn-1400.webp" srcset="img/t-byt-kuchyn-800.webp 800w, img/t-byt-kuchyn-1400.webp 1400w, img/t-byt-kuchyn-2400.webp 2400w" sizes="(max-width: 700px) 100vw, 1100px" width="2400" height="1600" alt="Kuchyně s tmavými dubovými dvířky, kamennou deskou a podsvícením linky" loading="lazy">
+      <img src="img/t-byt-loznice-1400.webp" srcset="img/t-byt-loznice-800.webp 800w, img/t-byt-loznice-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 1100px" width="2400" height="1600" alt="Ložnice s lněným povlečením a podsvícenou stěnou z dubových lamel" loading="lazy">
+      <img src="img/t-byt-koupelna-1400.webp" srcset="img/t-byt-koupelna-800.webp 800w, img/t-byt-koupelna-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 1100px" width="2400" height="1600" alt="Koupelna s kulatým podsvíceným zrcadlem a travertinovým umyvadlem" loading="lazy">
     </div>
   </dialog>
   <dialog class="dlg" id="pudorys-dlg" aria-labelledby="dlg-pud-h">
